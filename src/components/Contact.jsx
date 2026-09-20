@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight, Mail } from "lucide-react";
+import { ArrowUpRight, Mail, Phone } from "lucide-react";
 
 const whatsappNumber = "201278699198";
 
@@ -51,14 +51,43 @@ export default function Contact() {
           </a>
           <a
             className="flex items-center gap-2 text-[13px] font-normal leading-normal tracking-normal"
+            href="tel:+201278699198"
+          >
+            <Phone size={15} /> 01278699198
+          </a>
+          <a
+            className="flex items-center gap-2 text-[13px] font-normal leading-normal tracking-normal"
             href="https://wa.me/201278699198"
             target="_blank"
             rel="noreferrer"
           >
             <span aria-hidden="true">◉</span> 01278699198 · WhatsApp
           </a>
+          <a
+            className="flex items-center gap-2"
+            href="https://github.com/Abdallah-Ayman8/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <span aria-hidden="true">GH</span> GitHub
+          </a>
+          <a
+            className="flex items-center gap-2"
+            href="https://www.linkedin.com/in/abdallah-ayman-727811280/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <span aria-hidden="true">in</span> LinkedIn
+          </a>
+          <a
+            className="flex items-center gap-2"
+            href="https://www.facebook.com/abdallah.ayman.291025"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <span aria-hidden="true">f</span> Facebook
+          </a>
           <a href="#contact">◉ Available for meaningful projects</a>
-          <a href="#contact">◌ Start a conversation</a>
         </div>
       </div>
       <form

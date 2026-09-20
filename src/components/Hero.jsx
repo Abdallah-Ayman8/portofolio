@@ -15,6 +15,7 @@ const technologies = [
   "Vercel",
   "Netlify",
 ];
+const marqueeTechnologies = [...technologies, ...technologies];
 
 export default function Hero() {
   return (
@@ -117,15 +118,15 @@ export default function Hero() {
       <div
         className={`absolute bottom-0 z-[3] w-full overflow-hidden border-t border-white/10 py-3 text-[11px] text-[#bcb1a9] ${sans}`}
       >
-        <div className="flex w-max animate-[book-call-marquee_22s_linear_infinite] motion-reduce:animate-none">
+        <div className="flex w-max whitespace-nowrap animate-[book-call-marquee_22s_linear_infinite] motion-reduce:animate-none">
           {[0, 1].map((track) => (
             <div
               className="flex shrink-0 items-center"
               aria-hidden={track === 1 ? "true" : undefined}
               key={track}
             >
-              {technologies.map((technology) => (
-                <span className="shrink-0" key={technology}>
+              {marqueeTechnologies.map((technology, index) => (
+                <span className="shrink-0" key={`${technology}-${index}`}>
                   {technology}
                   <b className="px-3 text-[#ff5b1b]">✳</b>
                 </span>

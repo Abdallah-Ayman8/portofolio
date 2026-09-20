@@ -1,4 +1,4 @@
-import { ArrowUpRight, Mail } from "lucide-react";
+import { ArrowUpRight, Mail, Phone } from "lucide-react";
 
 const links = ["Work", "About", "Experience", "Services", "Contact"];
 
@@ -6,14 +6,14 @@ export default function Footer() {
   return (
     <>
       <div className="overflow-hidden border-y border-[#201f1c] bg-[#0f0f0e] py-4 text-[40px] tracking-[-.07em] max-md:text-[30px]">
-        <div className="flex w-max animate-[book-call-marquee_18s_linear_infinite] motion-reduce:animate-none">
+        <div className="flex w-max whitespace-nowrap animate-[book-call-marquee_18s_linear_infinite] motion-reduce:animate-none">
           {[0, 1].map((track) => (
             <div
               className="flex shrink-0"
               aria-hidden={track === 1 ? "true" : undefined}
               key={track}
             >
-              {[1, 2, 3].map((item) => (
+              {Array.from({ length: 8 }, (_, item) => (
                 <span
                   className="mr-7 inline-flex shrink-0 items-center gap-3"
                   key={item}
@@ -41,17 +41,37 @@ export default function Footer() {
           <div className="mt-4 flex gap-2">
             <a
               className="grid h-8 w-8 place-items-center rounded-lg border border-[#292824] bg-[#0b0b0a] transition-colors hover:border-[#ff5b1b]"
-              href="#contact"
+              href="https://github.com/Abdallah-Ayman8/"
+              target="_blank"
+              rel="noreferrer"
               aria-label="GitHub"
             >
               GH
             </a>
             <a
               className="grid h-8 w-8 place-items-center rounded-lg border border-[#292824] bg-[#0b0b0a] transition-colors hover:border-[#ff5b1b]"
-              href="#contact"
+              href="https://www.linkedin.com/in/abdallah-ayman-727811280/"
+              target="_blank"
+              rel="noreferrer"
               aria-label="LinkedIn"
             >
               in
+            </a>
+            <a
+              className="grid h-8 w-8 place-items-center rounded-lg border border-[#292824] bg-[#0b0b0a] transition-colors hover:border-[#ff5b1b]"
+              href="https://www.facebook.com/abdallah.ayman.291025"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Facebook"
+            >
+              f
+            </a>
+            <a
+              className="grid h-8 w-8 place-items-center rounded-lg border border-[#292824] bg-[#0b0b0a] transition-colors hover:border-[#ff5b1b]"
+              href="tel:+201278699198"
+              aria-label="Call Abdallah"
+            >
+              <Phone size={16} />
             </a>
             <a
               className="grid h-8 w-8 place-items-center rounded-lg border border-[#292824] bg-[#0b0b0a] transition-colors hover:border-[#ff5b1b]"
@@ -62,7 +82,7 @@ export default function Footer() {
             </a>
           </div>
         </div>
-        <div className="grid content-start gap-[11px] rounded-lg border border-[#292824] bg-[#0b0b0a] p-4 max-md:absolute max-md:right-5 max-md:top-14 max-sm:right-5 max-sm:p-3 max-[380px]:static max-[380px]:mt-8">
+        <div className="grid content-start gap-[11px] rounded-lg border border-[#292824] p-4 max-md:absolute max-md:right-5 max-md:top-14 max-sm:right-5 max-sm:p-3 max-[380px]:static max-[380px]:mt-8">
           {links.map((link) => (
             <a key={link} href={`#${link.toLowerCase()}`}>
               {link}
