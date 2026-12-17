@@ -1,4 +1,5 @@
 import Image from "next/image";
+import CardAction from "./CardAction";
 import { projects } from "./portfolioData";
 
 const button =
@@ -48,25 +49,28 @@ export default function Work() {
               {project.stack}
             </p>
             <div className="mt-4 flex flex-wrap items-center gap-2.5">
-              <a
+              <CardAction
                 className={button}
                 href={project.demoUrl}
-                aria-label={`${project.title} live demo`}
+                ariaLabel={`${project.title} live demo`}
               >
                 Live demo ↗
-              </a>
+              </CardAction>
               {project.sourceUrl ? (
-                <a
+                <CardAction
                   className={button}
                   href={project.sourceUrl}
-                  aria-label={`${project.title} source code`}
+                  ariaLabel={`${project.title} source code`}
                 >
                   Source ↗
-                </a>
+                </CardAction>
               ) : (
-                <span className={quietButton} title="The repository is private">
+                <CardAction
+                  className={quietButton}
+                  title="The repository is private"
+                >
                   Source private
-                </span>
+                </CardAction>
               )}
             </div>
           </article>

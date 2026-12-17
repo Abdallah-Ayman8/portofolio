@@ -108,6 +108,43 @@ a:focus-visible {
   color: #0f0b09;
 }
 
+/* Touch screens have no hover, so a press fills the button the same way. The
+   state ends when the finger lifts, so nothing stays filled after a tap. */
+@media (hover: none) {
+  .card-button:active {
+    color: #0f0b09;
+    transition: none;
+  }
+
+  .card-button:active::before {
+    clip-path: inset(0 0 0 0 round 9999px);
+    transition: none;
+  }
+}
+
+/* Touch press, set by the button component: a phone has no hover, so the fill
+   comes in while the finger is down and sweeps back out on release. */
+.card-button.is-pressed {
+  color: #0f0b09;
+  transition: none;
+}
+
+.card-button.is-pressed::before {
+  clip-path: inset(0 0 0 0 round 9999px);
+  transition: none;
+}
+
+/* High-contrast mode replaces the fill and the label colour with system
+   colours, so the border carries the hover and press state instead. */
+@media (forced-colors: active) {
+  .card-button:hover,
+  .card-button:active,
+  .card-button.is-pressed,
+  .card-button:focus-visible {
+    border-color: Highlight;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .card-button {
     transition: none;
@@ -115,5 +152,32 @@ a:focus-visible {
 
   .card-button::before {
     transition: none;
+  }
+}
+
+/* Without clip-path the sweep would leave a solid fill under cream text, so
+   those browsers get a plain fade instead. */
+@supports not (clip-path: inset(0 0 0 0 round 9999px)) {
+  .fill-button::before {
+    clip-path: none;
+    opacity: 0;
+    transition: opacity 200ms ease;
+  }
+
+  @media (hover: hover) {
+    .fill-button:hover::before {
+      opacity: 1;
+    }
+  }
+
+  .fill-button:focus-visible::before,
+  .fill-button:active::before {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fill-button::before {
+      transition: none;
+    }
   }
 }
