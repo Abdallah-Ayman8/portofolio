@@ -5,10 +5,11 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 const links = ["Work", "About", "Experience", "Services", "Contact"];
-const sans = "font-[var(--font-geist-sans)]";
+const sans = "font-[family-name:var(--font-geist-sans)]";
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuButton = useRef(null);
   const [scrolled, setScrolled] = useState(false);
   const [isScrolling, setIsScrolling] = useState(false);
   const scrollTimeout = useRef(null);
@@ -33,7 +34,7 @@ export default function Header() {
     <motion.header
       initial={{ y: -80, opacity: 0 }}
       animate={{
-        y: isScrolling ? -88 : 0,
+        y: isScrolling && !menuOpen ? -88 : 0,
         x: scrolled ? "-50%" : "0%",
         opacity: 1,
       }}
@@ -41,6 +42,13 @@ export default function Header() {
       className={`fixed z-50 backdrop-blur-xl backdrop-saturate-150 transition-[background-color,box-shadow,border-radius,top,width] duration-300 ${scrolled ? "left-1/2 top-3 w-[calc(100%-24px)] max-w-[1080px] rounded-2xl bg-[#0b0b0a99] shadow-[0_12px_35px_#00000055] backdrop-blur-2xl backdrop-saturate-200" : "left-0 top-0 w-full bg-[#0b0b0a99]"}`}
     >
       <nav
+        aria-label="Main"
+        onKeyDown={(event) => {
+          if (event.key === "Escape" && menuOpen) {
+            setMenuOpen(false);
+            menuButton.current?.focus();
+          }
+        }}
         className={`relative z-10 mx-auto flex h-16 items-center justify-between text-[12px] text-[#fff8ef] drop-shadow-[0_1px_2px_#00000099] ${scrolled ? "w-full px-5 sm:px-6" : "w-[min(100%-48px,1080px)]"} ${sans}`}
       >
         <a
@@ -53,6 +61,7 @@ export default function Header() {
           Abdallah Ayman
         </a>
         <div
+          id="main-navigation"
           className={`${menuOpen ? "flex" : "hidden"} absolute left-0 right-0 top-[53px] flex-col gap-[18px] rounded-lg border border-[#70402c] bg-[#100c0af5] p-[18px] text-[#fff8ef] shadow-[0_16px_35px_#00000055] lg:static lg:flex lg:flex-row lg:gap-[27px] lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none`}
         >
           {links.map((link) => (
@@ -78,6 +87,9 @@ export default function Header() {
         <button
           className="block border-0 bg-transparent p-2 text-white lg:hidden"
           aria-label="Toggle navigation"
+          aria-controls="main-navigation"
+          aria-expanded={menuOpen}
+          ref={menuButton}
           onClick={() => setMenuOpen(!menuOpen)}
         >
           {menuOpen ? <X size={20} /> : <Menu size={20} />}
