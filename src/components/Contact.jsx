@@ -31,7 +31,7 @@ export default function Contact() {
             </a>
           ))}
         </div>
-        <p className="mono-label col-span-12 mt-1 text-[11.5px] normal-case tracking-[.02em]">
+        <p className="mono-note col-span-12 mt-1">
           // No form here. Each row opens your own mail or chat app, and I
           answer within a day.
         </p>

@@ -3,7 +3,7 @@ const link =
 
 export default function Header() {
   return (
-    <header className="border-b border-[#2b2521]">
+    <header id="top" className="border-b border-[#2b2521]">
       <div className="shell flex items-center justify-between gap-6 py-5">
         <a
           href="#top"

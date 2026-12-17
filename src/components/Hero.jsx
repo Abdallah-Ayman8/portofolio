@@ -14,8 +14,8 @@ const strip = [
 export default function Hero() {
   return (
     <section
-      id="top"
-      className="bg-[#0f0b09] bg-[radial-gradient(52%_100%_at_88%_-14%,rgba(122,26,7,.5),rgba(15,11,9,0)_68%)]"
+      id="about"
+      className="scroll-mt-6 bg-[#0f0b09] bg-[radial-gradient(52%_100%_at_88%_-14%,rgba(122,26,7,.5),rgba(15,11,9,0)_68%)]"
     >
       <div className="shell grid grid-cols-12 gap-x-6 gap-y-0 pt-[52px] sm:pt-[82px]">
         <h1 className="col-span-12 text-[clamp(2.1rem,5.6vw,4.6rem)] font-semibold leading-[.98] tracking-[-.045em] lg:col-span-8">
