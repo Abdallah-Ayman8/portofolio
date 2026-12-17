@@ -16,7 +16,7 @@ export default function Work() {
         <div className="grid gap-5">
           {projects.map((project) => (
             <article className="grid min-w-0 overflow-hidden rounded-2xl border border-[#39312c] bg-[#141210] md:grid-cols-2" key={project.title}>
-              <div className="relative aspect-[16/9] min-w-0 overflow-hidden bg-[#201812] md:h-full md:min-h-60">
+              <div className="relative aspect-[16/9] w-full min-w-0 overflow-hidden bg-[#201812] md:aspect-auto md:min-h-60">
                 <Image
                   src={project.image}
                   alt=""
