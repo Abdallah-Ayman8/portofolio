@@ -31,11 +31,11 @@ export default function Work() {
                 <h3 className="mt-1 text-2xl font-semibold tracking-tight text-[#fff6f0] lg:text-3xl">{project.title}</h3>
                 <p className="mt-3 max-w-[45ch] text-sm leading-relaxed text-[#ddd2cb] sm:text-base">{project.description}</p>
                 <div className="mt-5 flex flex-wrap items-center gap-2">
-                  <a className={`${action} bg-[#f1eee8] text-[#191715] hover:bg-[#ffcab0]`} href={project.demoUrl} aria-label={`${project.title} live demo`}>
+                  <a className={`${action} fill-button bg-[#f1eee8] text-[#191715]`} href={project.demoUrl} aria-label={`${project.title} live demo`}>
                     Live demo <ArrowUpRight aria-hidden="true" size={16} />
                   </a>
                   {project.sourceUrl ? (
-                    <a className={`${action} border border-[#77665d] text-[#f1eee8] hover:border-[#ffb38f]`} href={project.sourceUrl} aria-label={`${project.title} source code`}>
+                    <a className={`${action} fill-button fill-button--outline border border-[#77665d] text-[#f1eee8] hover:border-[#ffb38f]`} href={project.sourceUrl} aria-label={`${project.title} source code`}>
                       <Code2 aria-hidden="true" size={16} /> Source code
                     </a>
                   ) : (

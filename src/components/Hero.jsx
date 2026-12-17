@@ -18,7 +18,7 @@ export default function Hero() {
             I&apos;m a second-year Computer Science student at SHA Academy. I build web apps with React, Next.js and Tailwind CSS.
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-2.5 font-[family-name:var(--font-geist-sans)] sm:gap-3">
-            <a className={`${button} bg-[#f1eee8] text-[#191715] hover:bg-[#ffcab0]`} href="#work">
+            <a className={`${button} fill-button bg-[#f1eee8] text-[#191715]`} href="#work">
               View projects <ArrowUpRight aria-hidden="true" size={16} />
             </a>
             <a className="inline-flex min-h-11 items-center whitespace-nowrap text-sm text-[#ffe0d2] underline decoration-[#efb49b] underline-offset-4 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ffb38f] sm:ml-1" href={`mailto:${contactEmail}`}>

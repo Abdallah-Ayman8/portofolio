@@ -89,7 +89,7 @@ export default function Header() {
         <div className="hidden items-center gap-5 text-[#fff0e5] lg:flex">
           <span>Front-End Developer · SHA Academy </span>
           <a
-            className="inline-flex items-center gap-[9px] rounded-full bg-[#f1eee8] px-[15px] py-[10px] text-[#131210]"
+            className="fill-button inline-flex items-center gap-[9px] rounded-full bg-[#f1eee8] px-[15px] py-[10px] text-[#131210] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ffb38f]"
             href="#contact"
           >
             Let&apos;s connect <ArrowUpRight size={13} />
