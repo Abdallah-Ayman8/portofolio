@@ -87,7 +87,7 @@ export default function Work() {
                   </div>
                 )}
                 {index === 2 && (
-                  <div className="absolute bottom-[18px] left-[18px] z-10 w-fit rounded-full border border-[#c8a24a]/60 bg-[#0a0a0ccc] px-3 py-2 text-[10px] text-white shadow-xl backdrop-blur-sm">
+                  <div className="relative z-10 mt-auto w-fit rounded-full border border-white/50 bg-[#0a0a0ccc] px-3 py-2 text-[10px] text-white shadow-xl backdrop-blur-sm">
                     EN / AR · Cart · WhatsApp checkout
                   </div>
                 )}
