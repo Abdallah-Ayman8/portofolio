@@ -91,25 +91,6 @@ export default function Work() {
                     EN / AR · Cart · WhatsApp checkout
                   </div>
                 )}
-                <strong className="mt-8 block text-[17px]">
-                          Explore
-                        </strong>
-                      </div>
-                      <div className="h-20 rounded-md border border-[#5685a2] bg-[#15314c] p-2">
-                        <span className="text-[9px] text-[#91c3e0]">
-                          Cursor
-                        </span>
-                        <div className="mt-5 h-1 rounded-full bg-[#9cff3d]" />
-                      </div>
-                      <div className="h-20 rounded-md border border-[#5685a2] bg-[#10253b] p-2">
-                        <span className="text-[9px] text-[#91c3e0]">FPS</span>
-                        <strong className="mt-5 block text-[20px] text-[#9cff3d]">
-                          60
-                        </strong>
-                      </div>
-                    </div>
-                  </div>
-                )}
                 <strong
                   className={`relative z-10 max-w-[280px] whitespace-pre-line text-[28px] font-semibold leading-none tracking-[-.06em] ${index === 2 ? "absolute left-5 top-16 text-[42px] text-[#efffe4] [text-shadow:3px_3px_#1045aa]" : "sr-only"}`}
                 >
