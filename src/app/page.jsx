@@ -13,14 +13,12 @@ export default function Home() {
   return (
     <main>
       <Hero />
+      <Work />
       <MotionReveal>
         <About />
       </MotionReveal>
       <MotionReveal delay={0.04}>
         <Approach />
-      </MotionReveal>
-      <MotionReveal delay={0.06}>
-        <Work />
       </MotionReveal>
       <MotionReveal delay={0.08}>
         <Services />

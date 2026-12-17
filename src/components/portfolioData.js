@@ -1,24 +1,30 @@
 export const projects = [
   {
+    title: "PRIME STEP",
+    type: "Bilingual footwear store",
+    image: "/primestep-hero.svg",
+    eager: true,
+    demoUrl: "https://primestep-ashen.vercel.app/en",
+    description:
+      "I built a footwear storefront for shoppers in Egypt, with size selection, a cart and WhatsApp checkout. The English and Arabic versions set the page direction for each language so the Arabic layout reads right to left.",
+  },
+  {
     title: "RecipeLab",
     type: "Recipe discovery app",
-    className: "project-lime",
-    label: "RECIPELAB",
+    image: "/recipelab-hero.png",
+    demoUrl: "https://recipe-lab-eta.vercel.app/",
+    sourceUrl: "https://github.com/Abdallah-Ayman8/RecipeLab",
+    description:
+      "I built RecipeLab for home cooks who want to browse recipes and open their ingredients and instructions. I stored favorite recipe IDs in the browser so people can come back to their list without an account.",
   },
   {
     title: "Bookify",
     type: "Book discovery app",
-    className: "project-blue",
-    label: "BOOKIFY",
-  },
-  {
-    title: "PRIME STEP",
-    type: "Bilingual e-commerce shoe store",
-    className: "project-prime-step",
-    label: "PRIME STEP",
+    image: "/bookify-hero.png",
+    demoUrl: "https://bookify-two-psi.vercel.app/search",
+    sourceUrl: "https://github.com/Abdallah-Ayman8/Bookify",
     description:
-      "Premium EN/AR shoe store with RTL, dark/light mode, diagonal language animation, shop filters, Redux Toolkit cart, governorate shipping, cash on delivery and WhatsApp checkout. Built with Next.js, React, Tailwind CSS, Redux Toolkit and Sanity CMS.",
-    url: "https://primestep-ashen.vercel.app",
+      "I built Bookify for readers who want to find their next book and keep a personal reading list. Search uses the Google Books API, and the library saves books in local storage so the list stays on the same device.",
   },
 ];
 
