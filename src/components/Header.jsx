@@ -1,5 +1,5 @@
 const link =
-  "mono-label inline-flex min-h-11 items-center transition-colors hover:text-[#ff6a2b] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff6a2b]";
+  "mono-label min-h-11 items-center transition-colors hover:text-[#ff6a2b]";
 
 export default function Header() {
   return (
@@ -17,17 +17,17 @@ export default function Header() {
           </span>
         </a>
         <nav aria-label="Main" className="flex items-center gap-6 sm:gap-[26px]">
-          <a className={`${link} hidden sm:inline-flex`} href="#work">
+          <a className={`${link} hidden sm:flex`} href="#work">
             Work
           </a>
-          <a className={`${link} hidden sm:inline-flex`} href="#about">
+          <a className={`${link} hidden sm:flex`} href="#about">
             About
           </a>
-          <a className={`${link} hidden sm:inline-flex`} href="#contact">
+          <a className={`${link} hidden sm:flex`} href="#contact">
             Contact
           </a>
           <a
-            className={`${link} gap-2 whitespace-nowrap text-[#f4eee6]`}
+            className={`${link} flex gap-2 whitespace-nowrap text-[#f4eee6]`}
             href="#contact"
           >
             <span
