@@ -61,7 +61,7 @@ export default function Hero() {
           </div>
           <div className="flex gap-2">
             <div className="w-[106px] rounded-[7px] border border-[#8e4025] bg-[#7b260f88] p-3">
-              <strong className="block text-[25px]">2</strong>
+              <strong className="block text-[25px]">3</strong>
               <small className="mt-[3px] block text-[9px] leading-[1.3] text-[#c99784]">
                 Featured applications
               </small>
