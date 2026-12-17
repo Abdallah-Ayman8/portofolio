@@ -80,3 +80,40 @@ a:focus-visible {
   outline: 2px solid #ff6a2b;
   outline-offset: 4px;
 }
+
+.btn-mono {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.card-button {
+  --button-fill: #f4eee6;
+  color: #f4eee6;
+  transition: color 140ms ease;
+}
+
+.card-button::before {
+  transition-duration: 300ms;
+}
+
+@media (hover: hover) {
+  .card-button:hover {
+    color: #0f0b09;
+  }
+}
+
+.card-button:focus-visible {
+  color: #0f0b09;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-button {
+    transition: none;
+  }
+
+  .card-button::before {
+    transition: none;
+  }
+}

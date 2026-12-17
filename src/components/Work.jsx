@@ -1,8 +1,14 @@
 import Image from "next/image";
 import { projects } from "./portfolioData";
 
-const action =
-  "mono-label inline-flex min-h-11 items-center transition-colors hover:text-[#ff6a2b] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff6a2b]";
+const button =
+  "card-button fill-button btn-mono inline-flex min-h-11 items-center rounded-full border border-[#f4eee6] px-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff6a2b]";
+
+const quietButton =
+  "btn-mono inline-flex min-h-11 items-center rounded-full border border-[#3a332e] px-4 text-[#8a7d73]";
+
+const textLink =
+  "mono-label inline-flex min-h-11 items-center text-[#ff6a2b] transition-colors hover:text-[#f4eee6] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff6a2b]";
 
 export default function Work() {
   return (
@@ -41,9 +47,9 @@ export default function Work() {
             <p className="mono-label mt-2.5 text-[10.5px] leading-[1.7]">
               {project.stack}
             </p>
-            <div className="mt-3 flex flex-wrap items-center gap-5 sm:mt-2.5">
+            <div className="mt-4 flex flex-wrap items-center gap-2.5">
               <a
-                className={`${action} text-[#ff6a2b]`}
+                className={button}
                 href={project.demoUrl}
                 aria-label={`${project.title} live demo`}
               >
@@ -51,14 +57,16 @@ export default function Work() {
               </a>
               {project.sourceUrl ? (
                 <a
-                  className={`${action} text-[#ff6a2b]`}
+                  className={button}
                   href={project.sourceUrl}
                   aria-label={`${project.title} source code`}
                 >
                   Source ↗
                 </a>
               ) : (
-                <span className="mono-label text-[10.5px]">Source private</span>
+                <span className={quietButton} title="The repository is private">
+                  Source private
+                </span>
               )}
             </div>
           </article>
@@ -71,7 +79,7 @@ export default function Work() {
             small experiments, sit on GitHub.
           </p>
           <a
-            className={`${action} mt-1.5 text-[#ff6a2b]`}
+            className={`${textLink} mt-1.5`}
             href="https://github.com/Abdallah-Ayman8/"
           >
             github.com/Abdallah-Ayman8 ↗
