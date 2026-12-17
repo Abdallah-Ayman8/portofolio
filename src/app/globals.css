@@ -1,13 +1,34 @@
 @import "tailwindcss";
 
-@keyframes book-call-marquee {
-  from {
-    transform: translateX(0);
-  }
+html {
+  scroll-behavior: smooth;
+}
 
-  to {
-    transform: translateX(-50%);
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
+}
+
+.shell {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: 26px;
+}
+
+@media (min-width: 640px) {
+  .shell {
+    padding-inline: 56px;
+  }
+}
+
+.mono-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #7d7068;
 }
 
 .fill-button {

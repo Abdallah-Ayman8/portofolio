@@ -1,20 +1,23 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const inter = Inter({
+  variable: "--font-sans",
   subsets: ["latin"],
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const jetbrains = JetBrains_Mono({
+  variable: "--font-mono",
   subsets: ["latin"],
+  weight: ["400", "500"],
+  display: "swap",
 });
 
 export const metadata = {
   title: "Abdallah Ayman | Front-End Developer",
   description:
-    "Abdallah Ayman is a Front-End Developer and Computer Science student building modern, responsive and user-focused web experiences with React, Next.js and Tailwind CSS.",
+    "Abdallah Ayman is a front-end developer in Giza, Egypt, building web apps with React, Next.js and Tailwind CSS. Three live projects, with code where the repo is public.",
   icons: {
     icon: [{ url: "/profile.png?v=6", type: "image/png" }],
     shortcut: [{ url: "/profile.png?v=6", type: "image/png" }],
@@ -25,9 +28,9 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full scroll-smooth antialiased`}
+      className={`${inter.variable} ${jetbrains.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-[#0b0b0a] font-serif text-[#f1eee8]">
+      <body className="min-h-full bg-[#0f0b09] font-[family-name:var(--font-sans)] text-[#f4eee6]">
         {children}
       </body>
     </html>
