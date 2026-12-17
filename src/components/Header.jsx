@@ -60,6 +60,17 @@ export default function Header() {
           </span>{" "}
           Abdallah Ayman
         </a>
+        <button
+          type="button"
+          className="block border-0 bg-transparent p-2 text-white lg:hidden"
+          aria-label="Toggle navigation"
+          aria-controls="main-navigation"
+          aria-expanded={menuOpen}
+          ref={menuButton}
+          onClick={() => setMenuOpen(!menuOpen)}
+        >
+          {menuOpen ? <X size={20} /> : <Menu size={20} />}
+        </button>
         <div
           id="main-navigation"
           className={`${menuOpen ? "flex" : "hidden"} absolute left-0 right-0 top-[53px] flex-col gap-[18px] rounded-lg border border-[#70402c] bg-[#100c0af5] p-[18px] text-[#fff8ef] shadow-[0_16px_35px_#00000055] lg:static lg:flex lg:flex-row lg:gap-[27px] lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none`}
@@ -84,16 +95,6 @@ export default function Header() {
             Let&apos;s connect <ArrowUpRight size={13} />
           </a>
         </div>
-        <button
-          className="block border-0 bg-transparent p-2 text-white lg:hidden"
-          aria-label="Toggle navigation"
-          aria-controls="main-navigation"
-          aria-expanded={menuOpen}
-          ref={menuButton}
-          onClick={() => setMenuOpen(!menuOpen)}
-        >
-          {menuOpen ? <X size={20} /> : <Menu size={20} />}
-        </button>
       </nav>
       <motion.div
         className={`${scrolled ? "hidden" : "absolute bottom-0 left-0 right-0 h-px rounded-b-2xl bg-[#ff5b1b]"}`}
