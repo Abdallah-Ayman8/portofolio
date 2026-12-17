@@ -9,6 +9,7 @@ const screens = [
 const headlines = [
   "Recipe discovery,\nmade simple.",
   "Find your next\ngreat read.",
+  "PRIME\nSTEP",
   "BUILD\nLEARN\nSHIP",
 ];
 
@@ -47,7 +48,7 @@ export default function Work() {
               key={project.title}
             >
               <div
-                className={`relative flex h-[310px] flex-col justify-between overflow-hidden rounded-[5px] p-[18px] font-[var(--font-geist-sans)] max-sm:h-[240px] ${index === 0 ? "bg-[url('/recipelab-hero.png')] bg-cover bg-center" : index === 1 ? "bg-[url('/bookify-hero.png')] bg-cover bg-center" : screens[index]}`}
+                className={`relative flex h-[310px] flex-col justify-between overflow-hidden rounded-[5px] p-[18px] font-[var(--font-geist-sans)] max-sm:h-[240px] ${index === 0 ? "bg-[url('/recipelab-hero.png')] bg-cover bg-center" : index === 1 ? "bg-[url('/bookify-hero.png')] bg-cover bg-center" : screens[index % screens.length]}`}
               >
                 {(index === 0 || index === 1) && (
                   <div
@@ -86,15 +87,11 @@ export default function Work() {
                   </div>
                 )}
                 {index === 2 && (
-                  <div className="relative z-10 mx-auto mt-auto w-[88%] rounded-xl border border-[#aaff55]/60 bg-[#08151ddd] p-3 shadow-[0_0_40px_#8cff3d44] backdrop-blur-sm">
-                    <div className="mb-3 flex items-center justify-between text-[9px] uppercase tracking-[.15em] text-[#b4d9b9]">
-                      <span>Interaction lab</span>
-                      <span className="text-[#9cff3d]">● recording</span>
-                    </div>
-                    <div className="grid grid-cols-[1.4fr_1fr_1fr] gap-2">
-                      <div className="h-20 rounded-md bg-[linear-gradient(135deg,#aaff4a,#275942)] p-2 text-[9px] text-[#102214]">
-                        <span>Motion / 01</span>
-                        <strong className="mt-8 block text-[17px]">
+                  <div className="relative z-10 mt-auto w-fit rounded-full border border-[#c8a24a]/60 bg-[#0a0a0ccc] px-3 py-2 text-[10px] text-white shadow-xl backdrop-blur-sm">
+                    EN / AR · Cart · WhatsApp checkout
+                  </div>
+                )}
+                <strong className="mt-8 block text-[17px]">
                           Explore
                         </strong>
                       </div>
@@ -132,17 +129,17 @@ export default function Work() {
                       ? "https://recipe-lab-eta.vercel.app/"
                       : project.title === "Bookify"
                         ? "https://bookify-two-psi.vercel.app/"
-                        : "#contact"
+                        : "https://primestep-ashen.vercel.app"
                   }
                   aria-label={`View ${project.title}`}
                   className="grid h-[27px] w-[27px] place-items-center rounded-full border border-[#292824]"
                   target={
-                    ["RecipeLab", "Bookify"].includes(project.title)
+                    ["RecipeLab", "Bookify", "PRIME STEP"].includes(project.title)
                       ? "_blank"
                       : undefined
                   }
                   rel={
-                    ["RecipeLab", "Bookify"].includes(project.title)
+                    ["RecipeLab", "Bookify", "PRIME STEP"].includes(project.title)
                       ? "noreferrer"
                       : undefined
                   }

@@ -12,6 +12,15 @@ export const projects = [
     label: "BOOKIFY",
   },
   {
+    title: "PRIME STEP",
+    type: "Bilingual e-commerce shoe store",
+    className: "project-prime-step",
+    label: "PRIME STEP",
+    description:
+      "Premium EN/AR shoe store with RTL, dark/light mode, diagonal language animation, shop filters, Redux Toolkit cart, governorate shipping, cash on delivery and WhatsApp checkout. Built with Next.js, React, Tailwind CSS, Redux Toolkit and Sanity CMS.",
+    url: "https://primestep-ashen.vercel.app",
+  },
+  {
     title: "UI Experiments",
     type: "Interactive front-end",
     className: "project-game",
