@@ -48,9 +48,9 @@ export default function Work() {
               key={project.title}
             >
               <div
-                className={`relative flex h-[310px] flex-col justify-between overflow-hidden rounded-[5px] p-[18px] font-[var(--font-geist-sans)] max-sm:h-[240px] ${index === 0 ? "bg-[url('/recipelab-hero.png')] bg-cover bg-center" : index === 1 ? "bg-[url('/bookify-hero.png')] bg-cover bg-center" : screens[index % screens.length]}`}
+                className={`relative flex h-[310px] flex-col justify-between overflow-hidden rounded-[5px] p-[18px] font-[var(--font-geist-sans)] max-sm:h-[240px] ${index === 0 ? "bg-[url('/recipelab-hero.png')] bg-cover bg-center" : index === 1 ? "bg-[url('/bookify-hero.png')] bg-cover bg-center" : "bg-[url('/primestep-hero.svg')] bg-cover bg-center"}`}
               >
-                {(index === 0 || index === 1) && (
+                {(index === 0 || index === 1 || index === 2) && (
                   <div
                     className="absolute inset-0 bg-[#10170966]"
                     aria-hidden="true"
