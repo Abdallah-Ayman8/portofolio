@@ -28,14 +28,14 @@ html {
   font-size: 11px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #7d7068;
+  color: #8a7d73;
 }
 
 .mono-note {
   font-family: var(--font-mono);
   font-size: 11.5px;
   letter-spacing: 0.02em;
-  color: #7d7068;
+  color: #8a7d73;
 }
 
 .fill-button {

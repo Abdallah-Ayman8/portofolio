@@ -2,7 +2,7 @@ import Image from "next/image";
 import { projects } from "./portfolioData";
 
 const action =
-  "mono-label transition-colors hover:text-[#ff6a2b] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff6a2b]";
+  "mono-label inline-flex min-h-11 items-center transition-colors hover:text-[#ff6a2b] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff6a2b]";
 
 export default function Work() {
   return (
@@ -41,7 +41,7 @@ export default function Work() {
             <p className="mono-label mt-2.5 text-[10.5px] leading-[1.7]">
               {project.stack}
             </p>
-            <div className="mt-3.5 flex flex-wrap items-center gap-5">
+            <div className="mt-3 flex flex-wrap items-center gap-5 sm:mt-2.5">
               <a
                 className={`${action} text-[#ff6a2b]`}
                 href={project.demoUrl}
@@ -71,7 +71,7 @@ export default function Work() {
             small experiments, sit on GitHub.
           </p>
           <a
-            className={`${action} mt-2.5 inline-block text-[#ff6a2b]`}
+            className={`${action} mt-1.5 text-[#ff6a2b]`}
             href="https://github.com/Abdallah-Ayman8/"
           >
             github.com/Abdallah-Ayman8 ↗

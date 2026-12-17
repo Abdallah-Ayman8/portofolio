@@ -14,13 +14,46 @@ const jetbrains = JetBrains_Mono({
   display: "swap",
 });
 
+const title = "Abdallah Ayman | Front-End Developer";
+const description =
+  "Abdallah Ayman is a front-end developer in Giza, Egypt, building web apps with React, Next.js and Tailwind CSS. Three live projects, with code where the repo is public.";
+
 export const metadata = {
-  title: "Abdallah Ayman | Front-End Developer",
-  description:
-    "Abdallah Ayman is a front-end developer in Giza, Egypt, building web apps with React, Next.js and Tailwind CSS. Three live projects, with code where the repo is public.",
+  metadataBase: new URL("https://portofolio-tau-coral-97.vercel.app"),
+  title,
+  description,
+  alternates: {
+    canonical: "/",
+  },
   icons: {
-    icon: [{ url: "/profile.png?v=6", type: "image/png" }],
-    shortcut: [{ url: "/profile.png?v=6", type: "image/png" }],
+    icon: [
+      { url: "/icon-32.png", sizes: "32x32", type: "image/png" },
+      { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    shortcut: "/icon-32.png",
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: "Abdallah Ayman",
+    title,
+    description,
+    locale: "en_US",
+    images: [
+      {
+        url: "/og.png",
+        width: 1200,
+        height: 630,
+        alt: "Abdallah Ayman, front-end developer in Giza, Egypt",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: ["/og.png"],
   },
 };
 
