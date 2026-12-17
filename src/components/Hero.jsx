@@ -1,4 +1,4 @@
-import { ArrowUpRight, Download } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import Header from "./Header";
 
 const contactEmail = "abdallahayman.dev@gmail.com";
@@ -20,10 +20,6 @@ export default function Hero() {
           <div className="mt-6 flex flex-wrap items-center gap-2.5 font-[family-name:var(--font-geist-sans)] sm:gap-3">
             <a className={`${button} bg-[#f1eee8] text-[#191715] hover:bg-[#ffcab0]`} href="#work">
               View projects <ArrowUpRight aria-hidden="true" size={16} />
-            </a>
-            {/* TODO: add the approved CV PDF at public/cv.pdf before publishing. */}
-            <a className={`${button} border border-[#efb49b] text-[#fff6f0] hover:bg-white/10`} href="/cv.pdf" download="Abdallah Ayman Frontend.pdf">
-              Download CV <Download aria-hidden="true" size={16} />
             </a>
             <a className="inline-flex min-h-11 items-center whitespace-nowrap text-sm text-[#ffe0d2] underline decoration-[#efb49b] underline-offset-4 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ffb38f] sm:ml-1" href={`mailto:${contactEmail}`}>
               {contactEmail}
