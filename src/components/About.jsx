@@ -36,7 +36,7 @@ export default function About() {
           <div className="mt-[25px] grid grid-cols-4 rounded-lg border border-[#292824] max-md:grid-cols-2 max-[380px]:grid-cols-1">
             {[
               ["2nd", "Year Computer Science student"],
-              ["2", "Featured projects"],
+              ["3", "Featured projects"],
               ["6+", "Core technologies"],
               ["∞", "Things left to learn"],
             ].map(([value, label]) => (
