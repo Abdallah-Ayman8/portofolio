@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import CardAction from "./CardAction";
 import { projects } from "./portfolioData";
+import LivePreview from "./LivePreview";
 
 const button =
   "card-button fill-button btn-mono inline-flex min-h-11 items-center rounded-full border border-[#f4eee6] px-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff6a2b]";
@@ -26,6 +27,9 @@ export default function Work() {
         {projects.map((project) => (
           <article key={project.title} className="flex flex-col">
             <div className="relative aspect-[3/2] overflow-hidden border border-[#2b2521] bg-[#0b0806]">
+              {project.slug === "primestep" ? (
+                <LivePreview src={project.demoUrl} title={project.title} />
+              ) : (
               <Image
                 src={project.image}
                 alt=""
@@ -34,6 +38,7 @@ export default function Work() {
                 loading={project.eager ? "eager" : "lazy"}
                 className="object-cover object-left-top"
               />
+              )}
               {project.badge && (
                 <span className="absolute bottom-[14px] left-[14px] z-10 rounded-full border border-white/50 bg-[#0a0a0ccc] px-3 py-2 text-[10px] text-white shadow-xl backdrop-blur-sm">
                   {project.badge}
