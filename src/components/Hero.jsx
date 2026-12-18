@@ -6,7 +6,7 @@ const cvButton =
 
 const spec = [
   ["Based", "Qalyub, Egypt"],
-  ["Status", "Open to junior roles and freelance in Egypt"],
+  ["Status", "Open to junior roles and freelance"],
   ["Experience", "EagleHit, junior React front-end developer, 2026"],
   ...(availability.arrangement ? [["Work mode", availability.arrangement]] : []),
   ...(availability.startDate ? [["Available", availability.startDate]] : []),
