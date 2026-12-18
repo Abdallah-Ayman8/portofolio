@@ -99,7 +99,7 @@ export default function CvPage() {
             >
               Download PDF<span aria-hidden="true"> ↓</span>
             </CardAction>
-            <p className="mono-note max-w-[36ch] text-[11.5px]">
+            <p className="mono-note print-hide max-w-[36ch] text-[11.5px]">
               One page, A4. This is the file to attach to an application.
             </p>
           </div>
@@ -237,7 +237,7 @@ export default function CvPage() {
             </CardAction>
             <a
               href="/#contact"
-              className="mono-label ml-auto inline-flex min-h-11 items-center text-[#ff6a2b] transition-colors hover:text-[#f4eee6] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff6a2b]"
+              className="mono-label print-hide ml-auto inline-flex min-h-11 items-center text-[#ff6a2b] transition-colors hover:text-[#f4eee6] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff6a2b]"
             >
               Get in touch ↗
             </a>

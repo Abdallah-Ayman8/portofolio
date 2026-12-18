@@ -205,8 +205,20 @@ a:focus-visible {
   }
 
   .cv-page .card-button,
-  .cv-page .mono-note {
+  .cv-page .print-hide {
     display: none !important;
+  }
+
+  /* links read in their real case on paper, and show where they go */
+  .cv-page a.mono-label {
+    text-transform: none !important;
+    letter-spacing: 0.02em !important;
+    min-height: 0 !important;
+  }
+
+  .cv-page a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 8.5pt;
   }
 
   .cv-page section {
