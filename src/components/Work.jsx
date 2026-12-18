@@ -31,7 +31,7 @@ export default function Work() {
                 <LivePreview
                   src={project.demoUrl}
                   title={project.title}
-                  href={`/work/${project.slug}`}
+                  href={project.demoUrl}
                   poster={project.image}
                   eager={project.eager}
                 />
@@ -77,6 +77,13 @@ export default function Work() {
                 ariaLabel={`${project.title} live demo`}
               >
                 Live demo ↗
+              </CardAction>
+              <CardAction
+                className={button}
+                href={`/work/${project.slug}`}
+                ariaLabel={`${project.title} case study`}
+              >
+                Case study ↗
               </CardAction>
               {project.sourceUrl ? (
                 <CardAction

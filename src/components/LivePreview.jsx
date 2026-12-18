@@ -6,8 +6,9 @@ import { useEffect, useRef, useState } from "react";
 
 // The preview is a picture of the live site, not a window into it: the frame
 // never takes the pointer or the keyboard, and one real link over the whole
-// card carries the click. That keeps the page's own scrolling, keeps the
-// keyboard out of a foreign document, and keeps a screen reader on one page.
+// card carries the click, straight to the live project. That keeps the page's
+// own scrolling, keeps the keyboard out of a foreign document, and keeps a
+// screen reader on one page.
 export default function LivePreview({
   src,
   title,
@@ -77,7 +78,7 @@ export default function LivePreview({
       )}
       <Link
         href={href}
-        aria-label={`${title}: read the case study`}
+        aria-label={`${title}: open the live site`}
         className="absolute inset-0 z-20 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff6a2b]"
       />
     </div>
