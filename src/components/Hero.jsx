@@ -2,7 +2,7 @@ import CardAction from "./CardAction";
 import { availability } from "./portfolioData";
 
 const cvButton =
-  "card-button fill-button btn-mono mt-7 inline-flex min-h-11 items-center rounded-full border border-[#f4eee6] px-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff6a2b]";
+  "card-button fill-button btn-mono inline-flex min-h-11 items-center rounded-full border border-[#f4eee6] px-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff6a2b]";
 
 const spec = [
   ["Based", "Giza, Egypt"],
@@ -40,9 +40,18 @@ export default function Hero() {
               cleanly, and load without making people wait. Three projects
               below, all live.
             </p>
-            <CardAction className={cvButton} href="/cv">
-              Show CV<span aria-hidden="true"> →</span>
-            </CardAction>
+            <div className="mt-7 flex flex-wrap items-center gap-2.5">
+              <CardAction
+                className={cvButton}
+                href="/Abdallah-Ayman-CV.pdf"
+                download="Abdallah-Ayman-CV.pdf"
+              >
+                Download CV<span aria-hidden="true"> ↓</span>
+              </CardAction>
+              <CardAction className={cvButton} href="/cv">
+                Show CV<span aria-hidden="true"> →</span>
+              </CardAction>
+            </div>
           </div>
 
           <div className="lg:pt-2">
