@@ -15,8 +15,8 @@ export const projects = [
     eager: true,
     demoUrl: "https://primestep-ashen.vercel.app/en",
     description:
-      "Bilingual footwear store in Egypt: size selection, cart and WhatsApp checkout, English and Arabic with a right-to-left layout.",
-    stack: "React · Tailwind CSS · Vercel",
+      "Bilingual footwear store for Egypt with a Sanity CMS backend: 20 products, categories, sale flags and bilingual content managed in Sanity Studio, Redux Toolkit cart, governorate shipping, cash on delivery and WhatsApp checkout — English and Arabic RTL, dark/light mode, SEO sitemap and structured data.",
+    stack: "Next.js · React · Redux Toolkit · Sanity CMS · Tailwind CSS · Vercel",
   },
   {
     slug: "recipelab",

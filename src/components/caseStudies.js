@@ -5,12 +5,12 @@ export const caseStudies = {
   primestep: {
     title: "PRIME STEP",
     tag: "Storefront",
-    stack: "Next.js · Tailwind CSS · Vercel",
+    stack: "Next.js · React · Redux Toolkit · Sanity CMS · Tailwind CSS · Vercel",
     intro:
       "PRIME STEP is a bilingual footwear store built for the Egyptian market. The same page has to work in English and in Arabic, and Arabic means right to left, not just different words.",
     body: [
       "The site ships both locales, switches with a link in the header, and sets the document direction so the layout mirrors instead of breaking. A theme toggle moves the storefront between light and dark.",
-      "Product pages carry size selection, and the cart finishes in a WhatsApp message with the order written out, so there is no payment step to build.",
+      "The backend is Sanity CMS: products, categories, prices, sizes, stock and sale flags are managed in Sanity Studio with bilingual EN/AR fields and served through GROQ queries with server caching, so the catalog updates without a redeploy. Product pages carry size selection, the Redux Toolkit cart persists in the browser, and checkout calculates governorate shipping with cash on delivery, finishing in a WhatsApp message with the full order written out.",
     ],
   },
   recipelab: {
