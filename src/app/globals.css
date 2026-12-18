@@ -135,6 +135,19 @@ a:focus-visible {
   /* the sweep in on a press runs a little slower than hover; the sweep back
      out uses the base 300ms */
   transition-duration: 420ms;
+  transition-timing-function: cubic-bezier(0, 0, 0.58, 1);
+}
+
+/* the fill arrives at a steady clip and settles into place; the sweep back out
+   keeps the curve the fill was designed with */
+.card-button:focus-visible::before {
+  transition-timing-function: cubic-bezier(0, 0, 0.58, 1);
+}
+
+@media (hover: hover) {
+  .card-button:hover::before {
+    transition-timing-function: cubic-bezier(0, 0, 0.58, 1);
+  }
 }
 
 /* High-contrast mode replaces the fill and the label colour with system
