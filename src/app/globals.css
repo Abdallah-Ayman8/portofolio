@@ -216,7 +216,7 @@ a:focus-visible {
     min-height: 0 !important;
   }
 
-  .cv-page a[href^="http"]::after {
+  .cv-page .mono-label a[href^="http"]::after {
     content: " (" attr(href) ")";
     font-size: 8.5pt;
   }
