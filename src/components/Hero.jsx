@@ -7,6 +7,7 @@ const cvButton =
 const spec = [
   ["Based", "Giza, Egypt"],
   ["Status", "Open to junior roles and freelance"],
+  ["Experience", "EagleHit, junior React front-end developer, 2026"],
   ...(availability.arrangement ? [["Work mode", availability.arrangement]] : []),
   ...(availability.startDate ? [["Available", availability.startDate]] : []),
   ["Stack", "React · Next.js · Tailwind · Git"],
@@ -50,9 +51,9 @@ export default function Hero() {
 
           <div className="lg:pt-2">
             <p className="text-[14.5px] leading-[1.6] text-[#a89a90]">
-              Second-year Computer Science student at SHA Academy
-              {availability.graduating ? `, graduating ${availability.graduating}` : ""}
-              , working in React, Next.js and Tailwind CSS.
+              Bachelor of Computer Science at SHA Academy, in progress
+              {availability.graduating ? `, graduating ${availability.graduating}` : ""}.
+              Working in React, Next.js and Tailwind CSS.
             </p>
             <dl className="mt-4">
               {spec.map(([key, value]) => (
