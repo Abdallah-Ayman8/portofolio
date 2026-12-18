@@ -115,13 +115,15 @@ a:focus-visible {
   transition-duration: 300ms;
 }
 
-/* Touch screens have no hover, so a press fills the button the same way. The
-   state ends when the finger lifts, so nothing stays filled after a tap. */
+/* Touch screens have no hover, so this carries the no-JS case, where the
+   pressed class never appears. It must not touch the transition: Chrome on
+   Android turns :active on about 100ms into a touch, after the sweep has
+   already started, and overriding the transition here snapped the fill to the
+   end mid-sweep. */
 @media (hover: none) {
-  .card-button:active .fill-wipe,
-  .card-button:active .fill-label-dark {
+  .card-button:active:not(.is-pressed) .fill-wipe,
+  .card-button:active:not(.is-pressed) .fill-label-dark {
     transform: translateX(0);
-    transition: none;
   }
 }
 
