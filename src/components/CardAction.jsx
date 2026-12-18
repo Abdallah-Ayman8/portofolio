@@ -6,9 +6,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 // fill finishes arriving and then sweeps back out instead of snapping away.
 const HOLD_AFTER_RELEASE = 450;
 
-// How long the fill stays put after an activation, in case the page it opens
-// never actually replaces this one (a download, a blocked popup).
-const HOLD_AFTER_ACTIVATION = 1500;
+// How long the fill stays put after an activation, in case the page it opens is
+// slow or never actually replaces this one.
+const HOLD_AFTER_ACTIVATION = 3000;
 
 // The card CTA. Hover fills it on a pointer device; a press or a tap fills it
 // the same way, and the fill holds through the release so the sweep is seen.
@@ -56,11 +56,12 @@ export default function CardAction({
   const activate = useCallback(() => {
     clearTimer();
     setPressed(true);
+    // a download keeps you on this page, so it behaves like a plain press
     timer.current = setTimeout(
       () => setPressed(false),
-      HOLD_AFTER_ACTIVATION,
+      download ? HOLD_AFTER_RELEASE : HOLD_AFTER_ACTIVATION,
     );
-  }, [clearTimer]);
+  }, [clearTimer, download]);
 
   const classes = pressed ? `${className} is-pressed` : className;
 
