@@ -42,6 +42,7 @@ html {
   --button-fill: #ffb38f;
   position: relative;
   isolation: isolate;
+  overflow: hidden;
 }
 
 .fill-button::before {
@@ -52,8 +53,9 @@ html {
   background: var(--button-fill);
   content: "";
   pointer-events: none;
-  clip-path: inset(0 100% 0 0 round 9999px);
-  transition: clip-path 560ms cubic-bezier(0.24, 0.72, 0.28, 1);
+  transform: translateX(-101%);
+  transition: transform 560ms cubic-bezier(0.24, 0.72, 0.28, 1);
+  will-change: transform;
 }
 
 .fill-button--outline {
@@ -62,12 +64,12 @@ html {
 
 @media (hover: hover) {
   .fill-button:hover::before {
-    clip-path: inset(0 0 0 0 round 9999px);
+    transform: translateX(0);
   }
 }
 
 .fill-button:focus-visible::before {
-  clip-path: inset(0 0 0 0 round 9999px);
+  transform: translateX(0);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -117,7 +119,7 @@ a:focus-visible {
   }
 
   .card-button:active::before {
-    clip-path: inset(0 0 0 0 round 9999px);
+    transform: translateX(0);
     transition: none;
   }
 }
@@ -131,7 +133,7 @@ a:focus-visible {
 }
 
 .card-button.is-pressed::before {
-  clip-path: inset(0 0 0 0 round 9999px);
+  transform: translateX(0);
   /* the sweep in on a press runs a little slower than hover; the sweep back
      out uses the base 300ms */
   transition-duration: 420ms;
@@ -168,33 +170,6 @@ a:focus-visible {
 
   .card-button::before {
     transition: none;
-  }
-}
-
-/* Without clip-path the sweep would leave a solid fill under cream text, so
-   those browsers get a plain fade instead. */
-@supports not (clip-path: inset(0 0 0 0 round 9999px)) {
-  .fill-button::before {
-    clip-path: none;
-    opacity: 0;
-    transition: opacity 200ms ease;
-  }
-
-  @media (hover: hover) {
-    .fill-button:hover::before {
-      opacity: 1;
-    }
-  }
-
-  .fill-button:focus-visible::before,
-  .fill-button:active::before {
-    opacity: 1;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .fill-button::before {
-      transition: none;
-    }
   }
 }
 
