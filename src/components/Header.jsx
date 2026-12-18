@@ -32,7 +32,6 @@ export default function Header({ absolute = false }) {
           <Link
             className={`${link} hidden min-[380px]:flex whitespace-nowrap`}
             href="/cv"
-            aria-label="Show Abdallah Ayman's CV"
           >
             Show CV
           </Link>

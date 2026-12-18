@@ -10,7 +10,7 @@ export const projects = [
     slug: "primestep",
     title: "PRIME STEP",
     tag: "Storefront",
-    image: "/primestep-hero.svg",
+    image: "/primestep-hero.webp",
     eager: true,
     demoUrl: "https://primestep-ashen.vercel.app/en",
     description:
