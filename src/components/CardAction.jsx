@@ -65,10 +65,25 @@ export default function CardAction({
 
   const classes = pressed ? `${className} is-pressed` : className;
 
+  // A fill button carries a second copy of its label inside the sliding fill,
+  // already in the filled colour. The wipe uncovers it as it arrives, so the
+  // label never has to change colour, which is what kept repainting it.
+  const fill = typeof className === "string" && className.includes("fill-button");
+  const content = fill ? (
+    <>
+      {children}
+      <span className="fill-wipe" aria-hidden="true">
+        <span className="fill-label-dark">{children}</span>
+      </span>
+    </>
+  ) : (
+    children
+  );
+
   if (!href) {
     return (
       <span className={classes} title={title}>
-        {children}
+        {content}
       </span>
     );
   }
@@ -87,7 +102,7 @@ export default function CardAction({
       onPointerLeave={release}
       onClick={activate}
     >
-      {children}
+      {content}
     </a>
   );
 }

@@ -41,24 +41,33 @@ html {
 .fill-button {
   --button-fill: #ffb38f;
   position: relative;
-  isolation: isolate;
   overflow: hidden;
 }
 
-.fill-button::before {
+/* The fill is one block that slides in from the left on the compositor. It
+   carries its own copy of the label in the filled colour, offset by exactly the
+   distance the block travels, so the wipe uncovers the text instead of
+   recolouring it. Nothing on the button repaints while it moves. */
+.fill-wipe {
   position: absolute;
-  z-index: -1;
-  /* a straight-edged block a hair wider than the button: the button's own
-     rounded overflow clips it to the capsule, so the leading edge is a clean
-     vertical line and the fill reaches the border at both ends */
   inset: -1px;
-  border-radius: 0;
+  overflow: hidden;
   background: var(--button-fill);
-  content: "";
   pointer-events: none;
   transform: translateX(-101%);
   transition: transform 560ms cubic-bezier(0.24, 0.72, 0.28, 1);
   will-change: transform;
+}
+
+.fill-label-dark {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #0f0b09;
+  transform: translateX(101%);
+  transition: transform 560ms cubic-bezier(0.24, 0.72, 0.28, 1);
 }
 
 .fill-button--outline {
@@ -66,17 +75,20 @@ html {
 }
 
 @media (hover: hover) {
-  .fill-button:hover::before {
+  .fill-button:hover .fill-wipe,
+  .fill-button:hover .fill-label-dark {
     transform: translateX(0);
   }
 }
 
-.fill-button:focus-visible::before {
+.fill-button:focus-visible .fill-wipe,
+.fill-button:focus-visible .fill-label-dark {
   transform: translateX(0);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .fill-button::before {
+  .fill-wipe,
+  .fill-label-dark {
     transition: none;
   }
 }
@@ -96,46 +108,27 @@ a:focus-visible {
 .card-button {
   --button-fill: #f4eee6;
   color: #f4eee6;
-  transition: color 140ms ease;
 }
 
-.card-button::before {
+.card-button .fill-wipe,
+.card-button .fill-label-dark {
   transition-duration: 300ms;
-}
-
-@media (hover: hover) {
-  .card-button:hover {
-    color: #0f0b09;
-  }
-}
-
-.card-button:focus-visible {
-  color: #0f0b09;
 }
 
 /* Touch screens have no hover, so a press fills the button the same way. The
    state ends when the finger lifts, so nothing stays filled after a tap. */
 @media (hover: none) {
-  .card-button:active {
-    color: #0f0b09;
-    transition: none;
-  }
-
-  .card-button:active::before {
+  .card-button:active .fill-wipe,
+  .card-button:active .fill-label-dark {
     transform: translateX(0);
     transition: none;
   }
 }
 
-/* Touch press, set by the button component: a phone has no hover, so the fill
-   comes in while the finger is down and sweeps back out on release. */
 /* A press fills the button with the same sweep as hover, and the fill holds
    through the release before it sweeps back out. */
-.card-button.is-pressed {
-  color: #0f0b09;
-}
-
-.card-button.is-pressed::before {
+.card-button.is-pressed .fill-wipe,
+.card-button.is-pressed .fill-label-dark {
   transform: translateX(0);
   /* the sweep in on a press runs a little slower than hover; the sweep back
      out uses the base 300ms */
@@ -145,12 +138,14 @@ a:focus-visible {
 
 /* the fill arrives at a steady clip and settles into place; the sweep back out
    keeps the curve the fill was designed with */
-.card-button:focus-visible::before {
+.card-button:focus-visible .fill-wipe,
+.card-button:focus-visible .fill-label-dark {
   transition-timing-function: cubic-bezier(0, 0, 0.58, 1);
 }
 
 @media (hover: hover) {
-  .card-button:hover::before {
+  .card-button:hover .fill-wipe,
+  .card-button:hover .fill-label-dark {
     transition-timing-function: cubic-bezier(0, 0, 0.58, 1);
   }
 }
@@ -158,6 +153,10 @@ a:focus-visible {
 /* High-contrast mode replaces the fill and the label colour with system
    colours, so the border carries the hover and press state instead. */
 @media (forced-colors: active) {
+  .fill-wipe {
+    display: none;
+  }
+
   .card-button:hover,
   .card-button:active,
   .card-button.is-pressed,
@@ -167,55 +166,8 @@ a:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .card-button {
+  .card-button .fill-wipe,
+  .card-button .fill-label-dark {
     transition: none;
-  }
-
-  .card-button::before {
-    transition: none;
-  }
-}
-
-/* Print: the CV page on paper, not the site around it. */
-@media print {
-  body {
-    background: #fff !important;
-  }
-
-  header,
-  footer {
-    display: none !important;
-  }
-
-  .cv-page,
-  .cv-page * {
-    color: #000 !important;
-    border-color: #b3b3b3 !important;
-    background: transparent !important;
-  }
-
-  .cv-page a {
-    text-decoration: none !important;
-  }
-
-  .cv-page .card-button,
-  .cv-page .print-hide {
-    display: none !important;
-  }
-
-  /* links read in their real case on paper, and show where they go */
-  .cv-page a.mono-label {
-    text-transform: none !important;
-    letter-spacing: 0.02em !important;
-    min-height: 0 !important;
-  }
-
-  .cv-page .mono-label a[href^="http"]::after {
-    content: " (" attr(href) ")";
-    font-size: 8.5pt;
-  }
-
-  .cv-page section {
-    break-inside: avoid;
   }
 }
