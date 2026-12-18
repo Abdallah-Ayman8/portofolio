@@ -1,8 +1,8 @@
 // Filled in once Abdallah confirms them. Empty strings are not rendered.
 export const availability = {
   graduating: "", // e.g. "2028"
-  arrangement: "", // e.g. "Remote, or on-site in Giza and Cairo"
-  startDate: "", // e.g. "March 2027"
+  arrangement: "Remote only",
+  startDate: "Immediately",
 };
 
 export const projects = [
