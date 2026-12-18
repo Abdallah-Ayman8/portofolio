@@ -112,7 +112,7 @@ a:focus-visible {
 
 .card-button .fill-wipe,
 .card-button .fill-label-dark {
-  transition-duration: 300ms;
+  transition-duration: 240ms;
 }
 
 /* Touch screens have no hover, so this carries the no-JS case, where the
@@ -133,8 +133,8 @@ a:focus-visible {
 .card-button.is-pressed .fill-label-dark {
   transform: translateX(0);
   /* the sweep in on a press runs a little slower than hover; the sweep back
-     out uses the base 300ms */
-  transition-duration: 420ms;
+     out uses the base 240ms */
+  transition-duration: 340ms;
   transition-timing-function: cubic-bezier(0, 0, 0.58, 1);
 }
 
