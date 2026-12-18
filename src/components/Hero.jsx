@@ -10,7 +10,10 @@ const spec = [
   ["Experience", "EagleHit, junior React front-end developer, 2026"],
   ...(availability.arrangement ? [["Work mode", availability.arrangement]] : []),
   ...(availability.startDate ? [["Available", availability.startDate]] : []),
-  ["Stack", "React · Next.js · Tailwind · Git"],
+  [
+    "Stack",
+    "HTML · CSS · JavaScript · TypeScript · React · Next.js · Tailwind CSS · Redux Toolkit · Axios · REST APIs · MUI · shadcn/ui · Git · GitHub",
+  ],
   ["Languages", "English · Arabic"],
 ];
 
