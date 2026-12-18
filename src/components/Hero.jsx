@@ -7,7 +7,7 @@ const cvButton =
 const spec = [
   ["Based", "Giza, Egypt"],
   ["Status", "Open to junior roles and freelance"],
-  ...(availability.arrangement ? [["Arrangement", availability.arrangement]] : []),
+  ...(availability.arrangement ? [["Work mode", availability.arrangement]] : []),
   ...(availability.startDate ? [["Available", availability.startDate]] : []),
   ["Stack", "React · Next.js · Tailwind · Git"],
   ["Languages", "English · Arabic"],
