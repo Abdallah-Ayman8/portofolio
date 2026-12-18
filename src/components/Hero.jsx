@@ -12,7 +12,7 @@ const spec = [
   ...(availability.startDate ? [["Available", availability.startDate]] : []),
   [
     "Stack",
-    "HTML · CSS · JavaScript · TypeScript · React · Next.js · Tailwind CSS · Redux Toolkit · Axios · REST APIs · MUI · shadcn/ui · Git · GitHub",
+    "HTML · CSS · JavaScript · TypeScript · React · Next.js · Tailwind CSS · Redux Toolkit · Axios · REST APIs · React Hook Form · Formik · Yup · MUI · shadcn/ui · Git · GitHub",
   ],
   ["Languages", "English · Arabic"],
 ];
