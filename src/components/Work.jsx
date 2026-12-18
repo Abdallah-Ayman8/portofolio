@@ -36,7 +36,12 @@ export default function Work() {
             </div>
             <div className="mt-4 flex items-baseline justify-between gap-3.5">
               <h3 className="text-[19px] font-semibold tracking-[-.015em]">
-                {project.title}
+                <a
+                  className="transition-colors hover:text-[#ff6a2b] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff6a2b]"
+                  href={`/work/${project.slug}`}
+                >
+                  {project.title}
+                </a>
               </h3>
               <span className="mono-label whitespace-nowrap text-[10.5px]">
                 {project.tag}

@@ -1,12 +1,13 @@
 const link =
   "mono-label min-h-11 items-center transition-colors hover:text-[#ff6a2b]";
 
-export default function Header() {
+export default function Header({ absolute = false }) {
+  const root = absolute ? "/" : "";
   return (
     <header id="top" className="border-b border-[#2b2521]">
       <div className="shell flex items-center justify-between gap-6 py-2.5 sm:py-5">
         <a
-          href="#top"
+          href={`${root}#top`}
           className="flex items-baseline gap-2.5 py-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff6a2b]"
         >
           <span className="text-[15px] font-semibold tracking-[-.01em]">
@@ -17,13 +18,13 @@ export default function Header() {
           </span>
         </a>
         <nav aria-label="Main" className="flex items-center gap-6 sm:gap-[26px]">
-          <a className={`${link} hidden sm:flex`} href="#work">
+          <a className={`${link} hidden sm:flex`} href={`${root}#work`}>
             Work
           </a>
-          <a className={`${link} hidden sm:flex`} href="#about">
+          <a className={`${link} hidden sm:flex`} href={`${root}#about`}>
             About
           </a>
-          <a className={`${link} hidden sm:flex`} href="#contact">
+          <a className={`${link} hidden sm:flex`} href={`${root}#contact`}>
             Contact
           </a>
           <a
@@ -36,7 +37,7 @@ export default function Header() {
           </a>
           <a
             className={`${link} flex gap-2 whitespace-nowrap text-[#f4eee6]`}
-            href="#contact"
+            href={`${root}#contact`}
           >
             <span
               aria-hidden="true"

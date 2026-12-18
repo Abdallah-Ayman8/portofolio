@@ -7,6 +7,7 @@ export const availability = {
 
 export const projects = [
   {
+    slug: "primestep",
     title: "PRIME STEP",
     tag: "Storefront",
     image: "/primestep-hero.svg",
@@ -17,6 +18,7 @@ export const projects = [
     stack: "React · Tailwind CSS · Vercel",
   },
   {
+    slug: "recipelab",
     title: "RecipeLab",
     tag: "Recipe search",
     image: "/recipelab-hero.png",
@@ -27,6 +29,7 @@ export const projects = [
     stack: "Next.js · Tailwind CSS · DummyJSON API",
   },
   {
+    slug: "bookify",
     title: "Bookify",
     tag: "Book search",
     image: "/bookify-hero.png",
