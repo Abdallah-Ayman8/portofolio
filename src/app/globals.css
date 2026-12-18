@@ -181,3 +181,35 @@ a:focus-visible {
     }
   }
 }
+
+/* Print: the CV page on paper, not the site around it. */
+@media print {
+  body {
+    background: #fff !important;
+  }
+
+  header,
+  footer {
+    display: none !important;
+  }
+
+  .cv-page,
+  .cv-page * {
+    color: #000 !important;
+    border-color: #b3b3b3 !important;
+    background: transparent !important;
+  }
+
+  .cv-page a {
+    text-decoration: none !important;
+  }
+
+  .cv-page .card-button,
+  .cv-page .mono-note {
+    display: none !important;
+  }
+
+  .cv-page section {
+    break-inside: avoid;
+  }
+}

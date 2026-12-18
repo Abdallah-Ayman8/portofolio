@@ -29,11 +29,10 @@ export default function Header({ absolute = false }) {
           </a>
           <a
             className={`${link} hidden min-[380px]:flex whitespace-nowrap`}
-            href="/Abdallah-Ayman-CV.pdf"
-            download="Abdallah-Ayman-CV.pdf"
-            aria-label="Download Abdallah Ayman's CV as a PDF"
+            href="/cv"
+            aria-label="Read Abdallah Ayman's CV"
           >
-            CV ↓
+            CV
           </a>
           <a
             className={`${link} flex gap-2 whitespace-nowrap text-[#f4eee6]`}
