@@ -108,12 +108,19 @@ export default function CvPage() {
 
           <Section title="Profile">
             <p className="max-w-[72ch] text-[15.5px] leading-[1.65] text-[#c9bdb3]">
-              Computer Science student at SHA Academy and front-end developer
-              focused on building clean, responsive web interfaces with React,
-              Next.js, and Tailwind CSS. Comfortable working across the full
-              front-end stack from semantic HTML and modern CSS to
-              component-driven JavaScript applications, with hands-on experience
-              shipping and deploying live projects.
+              Front-end developer focused on building clean, responsive web
+              interfaces with React, Next.js, TypeScript and Tailwind CSS,
+              alongside a Bachelor of Computer Science degree{" "}
+              <span className="text-[11px] tracking-[.02em] text-[#8a7d73]">
+                (in progress)
+              </span>{" "}
+              at SHA Academy. Comfortable across the front-end stack:
+              component-driven architecture, state management with Redux
+              Toolkit, REST API integration with Axios, form handling and
+              validation with React Hook Form, Formik and Yup, and UI built on
+              Material UI and shadcn/ui, with Git and GitHub for version
+              control. Hands-on experience shipping and deploying live projects
+              to Vercel.
             </p>
           </Section>
 
