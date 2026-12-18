@@ -124,14 +124,14 @@ a:focus-visible {
 
 /* Touch press, set by the button component: a phone has no hover, so the fill
    comes in while the finger is down and sweeps back out on release. */
+/* A press fills the button with the same sweep as hover, and the fill holds
+   through the release before it sweeps back out. */
 .card-button.is-pressed {
   color: #0f0b09;
-  transition: none;
 }
 
 .card-button.is-pressed::before {
   clip-path: inset(0 0 0 0 round 9999px);
-  transition: none;
 }
 
 /* High-contrast mode replaces the fill and the label colour with system

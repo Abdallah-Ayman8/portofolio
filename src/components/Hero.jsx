@@ -40,12 +40,8 @@ export default function Hero() {
               cleanly, and load without making people wait. Three projects
               below, all live.
             </p>
-            <CardAction
-              className={cvButton}
-              href="/Abdallah-Ayman-CV.pdf"
-              download="Abdallah-Ayman-CV.pdf"
-            >
-              Download CV<span aria-hidden="true"> ↓</span>
+            <CardAction className={cvButton} href="/cv">
+              Show CV<span aria-hidden="true"> →</span>
             </CardAction>
           </div>
 

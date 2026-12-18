@@ -1,10 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
-// The card CTA. Hover fills it on a pointer device; on a touch screen there is
-// no hover, so a press fills it for as long as the finger is down and the fill
-// sweeps back out when the finger lifts.
+// How long the filled state is held after the finger or button lifts, so the
+// fill finishes arriving and then sweeps back out instead of snapping away.
+const HOLD_AFTER_RELEASE = 320;
+
+// The card CTA. Hover fills it on a pointer device; a press or a tap fills it
+// the same way, and the fill holds through the release so the sweep is seen.
 export default function CardAction({
   href,
   className,
@@ -14,6 +17,27 @@ export default function CardAction({
   download,
 }) {
   const [pressed, setPressed] = useState(false);
+  const timer = useRef(null);
+
+  const clearTimer = useCallback(() => {
+    if (timer.current) {
+      clearTimeout(timer.current);
+      timer.current = null;
+    }
+  }, []);
+
+  useEffect(() => clearTimer, [clearTimer]);
+
+  const press = useCallback(() => {
+    clearTimer();
+    setPressed(true);
+  }, [clearTimer]);
+
+  const release = useCallback(() => {
+    clearTimer();
+    timer.current = setTimeout(() => setPressed(false), HOLD_AFTER_RELEASE);
+  }, [clearTimer]);
+
   const classes = pressed ? `${className} is-pressed` : className;
 
   if (!href) {
@@ -30,9 +54,12 @@ export default function CardAction({
       href={href}
       aria-label={ariaLabel}
       download={download}
-      onTouchStart={() => setPressed(true)}
-      onTouchEnd={() => setPressed(false)}
-      onTouchCancel={() => setPressed(false)}
+      onPointerDown={(event) => {
+        if (event.button === 0 || event.pointerType !== "mouse") press();
+      }}
+      onPointerUp={release}
+      onPointerCancel={release}
+      onPointerLeave={release}
     >
       {children}
     </a>

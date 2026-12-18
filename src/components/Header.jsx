@@ -30,9 +30,9 @@ export default function Header({ absolute = false }) {
           <a
             className={`${link} hidden min-[380px]:flex whitespace-nowrap`}
             href="/cv"
-            aria-label="Read Abdallah Ayman's CV"
+            aria-label="Show Abdallah Ayman's CV"
           >
-            CV
+            Show CV
           </a>
           <a
             className={`${link} flex gap-2 whitespace-nowrap text-[#f4eee6]`}
