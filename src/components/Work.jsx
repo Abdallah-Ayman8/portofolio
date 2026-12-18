@@ -38,7 +38,7 @@ export default function Work() {
             <div className="mt-4 flex items-baseline justify-between gap-3.5">
               <h3 className="text-[19px] font-semibold tracking-[-.015em]">
                 <Link
-                  className="transition-colors hover:text-[#ff6a2b] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff6a2b]"
+                  className="-my-2.5 inline-block py-2.5 transition-colors hover:text-[#ff6a2b] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff6a2b]"
                   href={`/work/${project.slug}`}
                 >
                   {project.title}
