@@ -5,8 +5,8 @@ const cvButton =
   "card-button fill-button btn-mono inline-flex min-h-11 items-center rounded-full border border-[#f4eee6] px-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff6a2b]";
 
 const spec = [
-  ["Based", "Giza, Egypt"],
-  ["Status", "Open to junior roles and freelance"],
+  ["Based", "Qalyub, Egypt"],
+  ["Status", "Open to junior roles and freelance in Egypt"],
   ["Experience", "EagleHit, junior React front-end developer, 2026"],
   ...(availability.arrangement ? [["Work mode", availability.arrangement]] : []),
   ...(availability.startDate ? [["Available", availability.startDate]] : []),
