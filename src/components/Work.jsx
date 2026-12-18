@@ -34,9 +34,9 @@ export default function Work() {
                 loading={project.eager ? "eager" : "lazy"}
                 className="object-cover object-left-top"
               />
-              {project.slug === "primestep" && (
+              {project.badge && (
                 <span className="absolute bottom-[14px] left-[14px] z-10 rounded-full border border-white/50 bg-[#0a0a0ccc] px-3 py-2 text-[10px] text-white shadow-xl backdrop-blur-sm">
-                  EN / AR · Cart · WhatsApp checkout
+                  {project.badge}
                 </span>
               )}
             </div>

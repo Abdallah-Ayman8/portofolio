@@ -11,6 +11,7 @@ export const projects = [
     title: "PRIME STEP",
     tag: "Storefront",
     image: "/primestep-hero.webp",
+    badge: "EN / AR · Cart · WhatsApp checkout",
     eager: true,
     demoUrl: "https://primestep-ashen.vercel.app/en",
     description:
@@ -22,6 +23,7 @@ export const projects = [
     title: "RecipeLab",
     tag: "Recipe search",
     image: "/recipelab-hero.png",
+    badge: "Search · Favourites · Random dish",
     demoUrl: "https://recipe-lab-eta.vercel.app/",
     sourceUrl: "https://github.com/Abdallah-Ayman8/RecipeLab",
     description:
@@ -33,6 +35,7 @@ export const projects = [
     title: "Bookify",
     tag: "Book search",
     image: "/bookify-hero.png",
+    badge: "Search · Save · Discover",
     demoUrl: "https://bookify-two-psi.vercel.app/search",
     sourceUrl: "https://github.com/Abdallah-Ayman8/Bookify",
     description:
