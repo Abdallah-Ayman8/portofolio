@@ -16,7 +16,7 @@ const jetbrains = JetBrains_Mono({
 
 const title = "Abdallah Ayman | Front-End Developer";
 const description =
-  "Abdallah Ayman is a front-end developer in Giza, Egypt, building web apps with React, Next.js and Tailwind CSS. Three live projects, with code where the repo is public.";
+  "Abdallah Ayman is a front-end developer in Qalyub, Egypt, building web apps with React, Next.js and Tailwind CSS. Three live projects, with code where the repo is public.";
 
 export const metadata = {
   metadataBase: new URL("https://portofolio-tau-coral-97.vercel.app"),
@@ -45,7 +45,7 @@ export const metadata = {
         url: "/og.png",
         width: 1200,
         height: 630,
-        alt: "Abdallah Ayman, front-end developer in Giza, Egypt",
+        alt: "Abdallah Ayman, front-end developer in Qalyub, Egypt",
       },
     ],
   },

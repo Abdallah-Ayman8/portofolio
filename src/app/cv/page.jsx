@@ -1,3 +1,4 @@
+import Link from "next/link";
 import CardAction from "../../components/CardAction";
 import Footer from "../../components/Footer";
 import Header from "../../components/Header";
@@ -6,7 +7,7 @@ import { availability, projects } from "../../components/portfolioData";
 export const metadata = {
   title: "CV | Abdallah Ayman",
   description:
-    "The CV of Abdallah Ayman, front-end developer in Giza, Egypt: profile, education, skills, experience and projects, with a PDF to download.",
+    "The CV of Abdallah Ayman, front-end developer in Qalyub, Egypt: profile, education, skills, experience and projects, with a PDF to download.",
   alternates: { canonical: "/cv" },
   openGraph: {
     type: "profile",
@@ -160,12 +161,12 @@ export default function CvPage() {
             <ul className="space-y-6">
               {projects.map((project) => (
                 <li key={project.slug}>
-                  <a
+                  <Link
                     href={`/work/${project.slug}`}
                     className="text-[15.5px] font-semibold transition-colors hover:text-[#ff6a2b] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff6a2b]"
                   >
                     {project.title}
-                  </a>
+                  </Link>
                   <p className="mono-label mt-1 text-[10.5px]">
                     {project.stack} · Live on Vercel ·{" "}
                     <a
@@ -235,12 +236,12 @@ export default function CvPage() {
             >
               Download PDF<span aria-hidden="true"> ↓</span>
             </CardAction>
-            <a
+            <Link
               href="/#contact"
               className="mono-label print-hide ml-auto inline-flex min-h-11 items-center text-[#ff6a2b] transition-colors hover:text-[#f4eee6] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff6a2b]"
             >
               Get in touch ↗
-            </a>
+            </Link>
           </div>
 
           {availability.startDate ? (

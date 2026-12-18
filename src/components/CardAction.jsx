@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 // How long the filled state is held after a press that goes nowhere, so the
@@ -88,8 +89,12 @@ export default function CardAction({
     );
   }
 
+  // An internal route goes through the router, so the next page is fetched
+  // ahead of the tap and the shell is not rebuilt on the way.
+  const Tag = href.startsWith("/") && !download ? Link : "a";
+
   return (
-    <a
+    <Tag
       className={classes}
       href={href}
       aria-label={ariaLabel}
@@ -103,6 +108,6 @@ export default function CardAction({
       onClick={activate}
     >
       {content}
-    </a>
+    </Tag>
   );
 }

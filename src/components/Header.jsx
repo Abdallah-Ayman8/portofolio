@@ -27,13 +27,13 @@ export default function Header({ absolute = false }) {
           <a className={`${link} hidden sm:flex`} href={`${root}#contact`}>
             Contact
           </a>
-          <a
+          <Link
             className={`${link} hidden min-[380px]:flex whitespace-nowrap`}
             href="/cv"
             aria-label="Show Abdallah Ayman's CV"
           >
             Show CV
-          </a>
+          </Link>
           <a
             className={`${link} flex gap-2 whitespace-nowrap text-[#f4eee6]`}
             href={`${root}#contact`}

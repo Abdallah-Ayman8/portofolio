@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Footer from "../components/Footer";
 import Header from "../components/Header";
 
@@ -20,12 +21,12 @@ export default function NotFound() {
               contact details are still where they were.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-6">
-              <a className={action} href="/#work">
+              <Link className={action} href="/#work">
                 See the work ↗
-              </a>
-              <a className={action} href="/#contact">
+              </Link>
+              <Link className={action} href="/#contact">
                 Contact ↗
-              </a>
+              </Link>
             </div>
           </div>
         </div>

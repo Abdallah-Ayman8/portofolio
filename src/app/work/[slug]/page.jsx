@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 
@@ -53,12 +54,12 @@ export default async function CaseStudyPage({ params }) {
       <Header absolute />
       <main>
         <article className="shell pt-[34px] sm:pt-[52px]">
-          <a
+          <Link
             href="/#work"
             className="mono-label inline-flex min-h-11 items-center text-[#8a7d73] transition-colors hover:text-[#f4eee6] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff6a2b]"
           >
             ← Selected work
-          </a>
+          </Link>
 
           <h1 className="mt-2 text-[clamp(2.1rem,5.6vw,4.2rem)] font-semibold leading-[.98] tracking-[-.045em]">
             {study.title}
@@ -109,12 +110,12 @@ export default async function CaseStudyPage({ params }) {
                 Source private
               </span>
             )}
-            <a
+            <Link
               href="/#work"
               className="mono-label ml-auto inline-flex min-h-11 items-center text-[#ff6a2b] transition-colors hover:text-[#f4eee6] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff6a2b]"
             >
               All work ↗
-            </a>
+            </Link>
           </div>
         </article>
         <Contact />
