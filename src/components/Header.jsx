@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 const link =
   "mono-label min-h-11 items-center transition-colors hover:text-[#ff6a2b]";
 
