@@ -24,6 +24,7 @@ const downloadButton =
 const skills = [
   ["Languages & frameworks", "HTML, CSS, JavaScript, TypeScript, React.js, Next.js, Tailwind CSS"],
   ["State & data", "Redux Toolkit, Axios, REST APIs"],
+  ["Forms & validation", "React Hook Form, Formik, Yup"],
   ["UI libraries", "Material UI (MUI), shadcn/ui, Tailwind CSS"],
   ["Tools", "Git, GitHub"],
   ["Soft skills", "Communication, problem-solving, teamwork, adaptability"],
