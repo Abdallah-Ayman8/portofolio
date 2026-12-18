@@ -3,16 +3,16 @@ import Link from "next/link";
 const link =
   "mono-label min-h-11 items-center transition-colors hover:text-[#ff6a2b]";
 
-export default function Header({ absolute = false }) {
+export default function Header({ absolute = false, hideCv = false }) {
   const root = absolute ? "/" : "";
   return (
     <header id="top" className="border-b border-[#2b2521]">
       <div className="shell flex items-center justify-between gap-6 py-2.5 sm:py-5">
         <a
           href={`${root}#top`}
-          className="flex items-baseline gap-2.5 py-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff6a2b]"
+          className="flex shrink-0 items-baseline gap-2.5 py-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff6a2b]"
         >
-          <span className="text-[15px] font-semibold tracking-[-.01em]">
+          <span className="whitespace-nowrap text-[15px] font-semibold tracking-[-.01em]">
             Abdallah Ayman
           </span>
           <span className="mono-label hidden text-[11px] sm:inline">
@@ -29,21 +29,21 @@ export default function Header({ absolute = false }) {
           <a className={`${link} hidden sm:flex`} href={`${root}#contact`}>
             Contact
           </a>
-          <Link
-            className={`${link} hidden min-[380px]:flex whitespace-nowrap`}
-            href="/cv"
-          >
-            Show CV
-          </Link>
+          {!hideCv && (
+            <Link className={`${link} flex whitespace-nowrap`} href="/cv">
+              Show CV
+            </Link>
+          )}
           <a
             className={`${link} flex gap-2 whitespace-nowrap text-[#f4eee6]`}
             href={`${root}#contact`}
+            aria-label="Open to work"
           >
             <span
               aria-hidden="true"
               className="block size-1.5 rounded-full bg-[#ff6a2b]"
             />
-            Open to work
+            <span className="hidden min-[380px]:inline">Open to work</span>
           </a>
         </nav>
       </div>

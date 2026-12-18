@@ -24,10 +24,10 @@ export default function Contact() {
             <a
               key={label}
               href={href}
-              className="flex items-baseline justify-between gap-4 border-b border-[#2b2521] py-3 text-[14px] transition-colors hover:text-[#ff6a2b] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff6a2b] sm:text-[15px]"
+              className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-[#2b2521] py-3 text-[14px] transition-colors hover:text-[#ff6a2b] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff6a2b] sm:text-[15px]"
             >
               <span className="mono-label text-[11px]">{label}</span>
-              <span className="text-right">{value}</span>
+              <span className="min-w-0 break-words text-right">{value}</span>
             </a>
           ))}
         </div>

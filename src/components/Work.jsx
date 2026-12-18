@@ -28,7 +28,13 @@ export default function Work() {
           <article key={project.title} className="flex flex-col">
             <div className="relative aspect-[3/2] overflow-hidden border border-[#2b2521] bg-[#0b0806]">
               {project.demoUrl ? (
-                <LivePreview src={project.demoUrl} title={project.title} />
+                <LivePreview
+                  src={project.demoUrl}
+                  title={project.title}
+                  href={`/work/${project.slug}`}
+                  poster={project.image}
+                  eager={project.eager}
+                />
               ) : (
               <Image
                 src={project.image}

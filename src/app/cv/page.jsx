@@ -47,7 +47,7 @@ const projectLines = {
 
 const contact = [
   ["Email", "abdallahayman.dev@gmail.com", "mailto:abdallahayman.dev@gmail.com"],
-  ["Phone", "01278699198", "tel:+201278699198"],
+  ["Phone", "+20 127 869 9198", "tel:+201278699198"],
   ["GitHub", "github.com/Abdallah-Ayman8", "https://github.com/Abdallah-Ayman8/"],
   [
     "LinkedIn",
@@ -71,7 +71,7 @@ function Section({ title, note, children }) {
 export default function CvPage() {
   return (
     <>
-      <Header absolute />
+      <Header absolute hideCv />
       <main className="cv-page">
         <div className="shell pt-[34px] sm:pt-[52px]">
           <h1 className="text-[clamp(2.1rem,5.6vw,4.2rem)] font-semibold leading-[.98] tracking-[-.045em]">
@@ -171,7 +171,7 @@ export default function CvPage() {
                 <li key={project.slug}>
                   <Link
                     href={`/work/${project.slug}`}
-                    className="text-[15.5px] font-semibold transition-colors hover:text-[#ff6a2b] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff6a2b]"
+                    className="-my-2.5 inline-flex min-h-11 items-center py-2.5 text-[15.5px] font-semibold transition-colors hover:text-[#ff6a2b] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff6a2b]"
                   >
                     {project.title}
                   </Link>

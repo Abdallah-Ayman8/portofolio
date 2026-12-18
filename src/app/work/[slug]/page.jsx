@@ -74,7 +74,7 @@ export default async function CaseStudyPage({ params }) {
           <div className="relative mt-7 aspect-[3/2] overflow-hidden border border-[#2b2521] bg-[#0b0806] sm:aspect-[2/1]">
             <Image
               src={project.image}
-              alt=""
+              alt={`${study.title} interface`}
               fill
               sizes="(min-width: 1240px) 1180px, calc(100vw - 52px)"
               priority

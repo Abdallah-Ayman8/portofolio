@@ -23,9 +23,6 @@ export const metadata = {
   metadataBase: new URL("https://portofolio-tau-coral-97.vercel.app"),
   title,
   description,
-  alternates: {
-    canonical: "/",
-  },
   icons: {
     icon: [
       { url: "/icon-32.png", sizes: "32x32", type: "image/png" },

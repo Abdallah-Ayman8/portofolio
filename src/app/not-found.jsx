@@ -7,9 +7,10 @@ const action =
 
 export default function NotFound() {
   return (
-    <>
-      <Header />
-      <main className="shell pt-[52px] sm:pt-[82px]">
+    <div className="flex min-h-[100svh] flex-col">
+      <title>Page not found | Abdallah Ayman</title>
+      <Header absolute />
+      <main className="shell flex-1 pt-[52px] sm:pt-[82px]">
         <div className="grid grid-cols-1 gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]">
           <div>
             <p className="mono-label">404</p>
@@ -33,6 +34,6 @@ export default function NotFound() {
         <div className="mt-14 border-t border-[#2b2521]" />
       </main>
       <Footer />
-    </>
+    </div>
   );
 }
