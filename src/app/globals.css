@@ -132,6 +132,9 @@ a:focus-visible {
 
 .card-button.is-pressed::before {
   clip-path: inset(0 0 0 0 round 9999px);
+  /* the sweep in on a press runs a little slower than hover; the sweep back
+     out uses the base 300ms */
+  transition-duration: 420ms;
 }
 
 /* High-contrast mode replaces the fill and the label colour with system

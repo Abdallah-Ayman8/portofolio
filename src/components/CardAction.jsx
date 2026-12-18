@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 // How long the filled state is held after the finger or button lifts, so the
 // fill finishes arriving and then sweeps back out instead of snapping away.
-const HOLD_AFTER_RELEASE = 320;
+const HOLD_AFTER_RELEASE = 450;
 
 // The card CTA. Hover fills it on a pointer device; a press or a tap fills it
 // the same way, and the fill holds through the release so the sweep is seen.
