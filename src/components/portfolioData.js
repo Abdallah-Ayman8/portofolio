@@ -1,3 +1,10 @@
+// Filled in once Abdallah confirms them. Empty strings are not rendered.
+export const availability = {
+  graduating: "", // e.g. "2028"
+  arrangement: "", // e.g. "Remote, or on-site in Giza and Cairo"
+  startDate: "", // e.g. "March 2027"
+};
+
 export const projects = [
   {
     title: "PRIME STEP",
@@ -16,8 +23,8 @@ export const projects = [
     demoUrl: "https://recipe-lab-eta.vercel.app/",
     sourceUrl: "https://github.com/Abdallah-Ayman8/RecipeLab",
     description:
-      "Search and filter recipes from TheMealDB, with favourites kept in the browser and skeletons instead of blank screens.",
-    stack: "Next.js 14 · Tailwind CSS · TheMealDB API",
+      "Search recipes with a live dropdown, save favourites in the browser, and pull a random dish when you cannot decide.",
+    stack: "Next.js · Tailwind CSS · DummyJSON API",
   },
   {
     title: "Bookify",

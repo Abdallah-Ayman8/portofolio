@@ -27,6 +27,14 @@ export default function Header() {
             Contact
           </a>
           <a
+            className={`${link} hidden min-[380px]:flex whitespace-nowrap`}
+            href="/Abdallah-Ayman-CV.pdf"
+            download="Abdallah-Ayman-CV.pdf"
+            aria-label="Download Abdallah Ayman's CV as a PDF"
+          >
+            CV ↓
+          </a>
+          <a
             className={`${link} flex gap-2 whitespace-nowrap text-[#f4eee6]`}
             href="#contact"
           >

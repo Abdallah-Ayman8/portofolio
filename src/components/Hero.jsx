@@ -1,6 +1,14 @@
+import CardAction from "./CardAction";
+import { availability } from "./portfolioData";
+
+const cvButton =
+  "card-button fill-button btn-mono mt-7 inline-flex min-h-11 items-center rounded-full border border-[#f4eee6] px-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff6a2b]";
+
 const spec = [
   ["Based", "Giza, Egypt"],
   ["Status", "Open to junior roles and freelance"],
+  ...(availability.arrangement ? [["Arrangement", availability.arrangement]] : []),
+  ...(availability.startDate ? [["Available", availability.startDate]] : []),
   ["Stack", "React · Next.js · Tailwind · Git"],
   ["Languages", "English · Arabic"],
 ];
@@ -31,12 +39,20 @@ export default function Hero() {
               cleanly, and load without making people wait. Three projects
               below, all live.
             </p>
+            <CardAction
+              className={cvButton}
+              href="/Abdallah-Ayman-CV.pdf"
+              download="Abdallah-Ayman-CV.pdf"
+            >
+              Download CV<span aria-hidden="true"> ↓</span>
+            </CardAction>
           </div>
 
           <div className="lg:pt-2">
             <p className="text-[14.5px] leading-[1.6] text-[#a89a90]">
-              Second-year Computer Science student at SHA Academy, working in
-              React, Next.js and Tailwind CSS.
+              Second-year Computer Science student at SHA Academy
+              {availability.graduating ? `, graduating ${availability.graduating}` : ""}
+              , working in React, Next.js and Tailwind CSS.
             </p>
             <dl className="mt-4">
               {spec.map(([key, value]) => (

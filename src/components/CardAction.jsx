@@ -11,6 +11,7 @@ export default function CardAction({
   children,
   ariaLabel,
   title,
+  download,
 }) {
   const [pressed, setPressed] = useState(false);
   const classes = pressed ? `${className} is-pressed` : className;
@@ -28,6 +29,7 @@ export default function CardAction({
       className={classes}
       href={href}
       aria-label={ariaLabel}
+      download={download}
       onTouchStart={() => setPressed(true)}
       onTouchEnd={() => setPressed(false)}
       onTouchCancel={() => setPressed(false)}
