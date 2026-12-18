@@ -17,8 +17,24 @@ export default function LivePreview({ src, title }) {
     return () => ro.disconnect();
   }, []);
 
+  useEffect(() => {
+    const el = wrapRef.current;
+    if (!el) return;
+    const lock = () => { document.documentElement.style.overflow = "hidden"; };
+    const unlock = () => { document.documentElement.style.overflow = ""; };
+    el.addEventListener("pointerdown", lock);
+    window.addEventListener("pointerup", unlock);
+    el.addEventListener("pointerleave", unlock);
+    return () => {
+      el.removeEventListener("pointerdown", lock);
+      window.removeEventListener("pointerup", unlock);
+      el.removeEventListener("pointerleave", unlock);
+      unlock();
+    };
+  }, []);
+
   return (
-    <div ref={wrapRef} className="absolute inset-0 overflow-hidden bg-[#0b0806]">
+    <div ref={wrapRef} className="absolute inset-0 overflow-hidden overscroll-contain bg-[#0b0806]">
       {!loaded && (
         <div
           className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-[#14100d]"
@@ -34,7 +50,7 @@ export default function LivePreview({ src, title }) {
         title={`Live preview of ${title}`}
         loading="lazy"
         onLoad={() => setLoaded(true)}
-        className="absolute left-0 top-0 origin-top-left border-0"
+        className="absolute left-0 top-0 origin-top-left overscroll-contain border-0"
         style={{
           width: 1280,
           height: 853,
