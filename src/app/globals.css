@@ -48,8 +48,11 @@ html {
 .fill-button::before {
   position: absolute;
   z-index: -1;
-  inset: 0;
-  border-radius: inherit;
+  /* a straight-edged block a hair wider than the button: the button's own
+     rounded overflow clips it to the capsule, so the leading edge is a clean
+     vertical line and the fill reaches the border at both ends */
+  inset: -1px;
+  border-radius: 0;
   background: var(--button-fill);
   content: "";
   pointer-events: none;
