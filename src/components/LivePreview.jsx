@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
@@ -54,10 +53,8 @@ export default function LivePreview({
         src={src}
         title={`Live preview of ${title}`}
         loading="lazy"
-        tabIndex={-1}
-        aria-hidden="true"
         onLoad={() => setLoaded(true)}
-        className="pointer-events-none absolute left-0 top-0 origin-top-left border-0"
+        className="absolute left-0 top-0 origin-top-left border-0"
         style={{
           width: 1280,
           height: 853,
@@ -76,11 +73,6 @@ export default function LivePreview({
           <span className="mono-label text-[10px]">Loading live site…</span>
         </div>
       )}
-      <Link
-        href={href}
-        aria-label={`${title}: open the live site`}
-        className="absolute inset-0 z-20 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff6a2b]"
-      />
     </div>
   );
 }

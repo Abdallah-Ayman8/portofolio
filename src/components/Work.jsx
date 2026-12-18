@@ -46,7 +46,7 @@ export default function Work() {
               />
               )}
               {project.badge && (
-                <span className="absolute bottom-[14px] left-[14px] z-10 rounded-full border border-white/50 bg-[#0a0a0ccc] px-3 py-2 text-[10px] text-white shadow-xl backdrop-blur-sm">
+                <span className="absolute bottom-[14px] left-[14px] pointer-events-none z-10 rounded-full border border-white/50 bg-[#0a0a0ccc] px-3 py-2 text-[10px] text-white shadow-xl backdrop-blur-sm">
                   {project.badge}
                 </span>
               )}
