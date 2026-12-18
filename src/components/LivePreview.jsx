@@ -34,9 +34,7 @@ export default function LivePreview({ src, title }) {
         title={`Live preview of ${title}`}
         loading="lazy"
         onLoad={() => setLoaded(true)}
-        tabIndex={-1}
-        aria-hidden="true"
-        className="pointer-events-none absolute left-0 top-0 origin-top-left border-0"
+        className="absolute left-0 top-0 origin-top-left border-0"
         style={{
           width: 1280,
           height: 853,

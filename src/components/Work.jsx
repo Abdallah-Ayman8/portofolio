@@ -27,7 +27,7 @@ export default function Work() {
         {projects.map((project) => (
           <article key={project.title} className="flex flex-col">
             <div className="relative aspect-[3/2] overflow-hidden border border-[#2b2521] bg-[#0b0806]">
-              {project.slug === "primestep" ? (
+              {project.demoUrl ? (
                 <LivePreview src={project.demoUrl} title={project.title} />
               ) : (
               <Image
