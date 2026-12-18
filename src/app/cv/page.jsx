@@ -178,7 +178,7 @@ export default function CvPage() {
                   <p className="mono-label mt-1 text-[10.5px]">
                     {project.stack} · Live on Vercel ·{" "}
                     <a
-                      className="text-[#ff6a2b] underline-offset-4 hover:underline"
+                      className="-my-1.5 inline-block py-1.5 text-[#ff6a2b] underline-offset-4 hover:underline"
                       href={project.demoUrl}
                     >
                       Live demo ↗
@@ -187,7 +187,7 @@ export default function CvPage() {
                       <>
                         {" · "}
                         <a
-                          className="text-[#ff6a2b] underline-offset-4 hover:underline"
+                          className="-my-1.5 inline-block py-1.5 text-[#ff6a2b] underline-offset-4 hover:underline"
                           href={project.sourceUrl}
                         >
                           Source ↗
@@ -221,14 +221,14 @@ export default function CvPage() {
             </p>
             <p className="mt-1 text-[15px] text-[#c9bdb3]">
               <a
-                className="transition-colors hover:text-[#ff6a2b]"
+                className="-my-1.5 inline-block py-1.5 transition-colors hover:text-[#ff6a2b]"
                 href="mailto:youssef@inorva.co"
               >
                 youssef@inorva.co
               </a>{" "}
               ·{" "}
               <a
-                className="transition-colors hover:text-[#ff6a2b]"
+                className="-my-1.5 inline-block py-1.5 transition-colors hover:text-[#ff6a2b]"
                 href="tel:+201500528520"
               >
                 +201500528520

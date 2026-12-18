@@ -15,11 +15,11 @@ export default function Header({ absolute = false, hideCv = false }) {
           <span className="whitespace-nowrap text-[15px] font-semibold tracking-[-.01em]">
             Abdallah Ayman
           </span>
-          <span className="mono-label hidden text-[11px] sm:inline">
+          <span className="mono-label hidden text-[11px] lg:inline">
             / front-end developer
           </span>
         </a>
-        <nav aria-label="Main" className="flex items-center gap-6 sm:gap-[26px]">
+        <nav aria-label="Main" className="flex items-center gap-4 sm:gap-5 lg:gap-[26px]">
           <a className={`${link} hidden sm:flex`} href={`${root}#work`}>
             Work
           </a>
