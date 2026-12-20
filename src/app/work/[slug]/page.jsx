@@ -71,7 +71,7 @@ export default async function CaseStudyPage({ params }) {
             <span className="mono-label text-[10.5px]">{study.stack}</span>
           </div>
 
-          <div className="relative mt-7 aspect-[3/2] overflow-hidden border border-[#2b2521] bg-[#0b0806] sm:aspect-[2/1]">
+          <div className="relative left-1/2 mt-7 aspect-[4/3] w-[min(1600px,calc(100vw-24px))] -translate-x-1/2 overflow-hidden border border-[#2b2521] bg-[#0b0806] sm:aspect-[16/10]">
             <LivePreview
               src={project.demoUrl}
               title={study.title}
