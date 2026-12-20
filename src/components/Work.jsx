@@ -15,7 +15,7 @@ const textLink =
 
 export default function Work() {
   return (
-    <section id="work" className="shell scroll-mt-6 pb-2">
+    <section id="work" className="shell scroll-mt-6 pb-2" style={{maxWidth:"1520px"}}>
       <div className="flex items-baseline justify-between gap-5 border-t border-[#2b2521] pb-[18px] pt-[22px] sm:pb-[22px] sm:pt-[26px]">
         <h2 className="text-[15px] font-semibold tracking-[-.01em]">
           Selected work
@@ -23,7 +23,7 @@ export default function Work() {
         <p className="mono-label">Three projects</p>
       </div>
 
-      <div className="grid grid-cols-1 gap-[34px] sm:grid-cols-2 sm:gap-x-[42px] sm:gap-y-[42px]">
+      <div className="grid grid-cols-1 gap-[34px] sm:grid-cols-2 sm:gap-x-[36px] sm:gap-y-[42px]">
         {projects.map((project) => (
           <article key={project.title} className="flex flex-col">
             <div className="relative aspect-[3/2] overflow-hidden border border-[#2b2521] bg-[#0b0806]">
