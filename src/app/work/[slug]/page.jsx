@@ -1,11 +1,11 @@
 import Link from "next/link";
-import Image from "next/image";
 import { notFound } from "next/navigation";
 
 import CardAction from "../../../components/CardAction";
 import Contact from "../../../components/Contact";
 import Footer from "../../../components/Footer";
 import Header from "../../../components/Header";
+import LivePreview from "../../../components/LivePreview";
 import { caseStudies, caseStudySlugs } from "../../../components/caseStudies";
 import { projects } from "../../../components/portfolioData";
 
@@ -72,13 +72,12 @@ export default async function CaseStudyPage({ params }) {
           </div>
 
           <div className="relative mt-7 aspect-[3/2] overflow-hidden border border-[#2b2521] bg-[#0b0806] sm:aspect-[2/1]">
-            <Image
-              src={project.image}
-              alt={`${study.title} interface`}
-              fill
-              sizes="(min-width: 1240px) 1180px, calc(100vw - 52px)"
-              priority
-              className="object-cover object-left-top"
+            <LivePreview
+              src={project.demoUrl}
+              title={study.title}
+              href={project.demoUrl}
+              poster={project.image}
+              eager
             />
           </div>
 
