@@ -32,7 +32,8 @@ export default function ScrollUx() {
       raf = 0;
       const doc = document.documentElement;
       const max = doc.scrollHeight - window.innerHeight;
-      const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+      // Exactly 0 at the very top, exactly 100 at the very bottom.
+      const pct = window.scrollY <= 0 ? 0 : max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
       if (barRef.current) {
         barRef.current.style.width = `${pct >= 99.5 ? 100 : pct <= 0.5 ? 0 : pct}%`;
         barRef.current.dataset.progress = String(Math.round(pct));
@@ -95,17 +96,19 @@ export default function ScrollUx() {
 
   return (
     <>
-      {/* Scroll progress: faint full-width track is always visible so 0%
-          at the top reads clearly; orange fill grows 0 -> 100 anchored
+      {/* Scroll progress: neutral hairline track (never tinted, so it
+          cannot look like progress itself); calm solid fill is exactly
+          0% wide at the top and grows to 100% at the bottom, anchored
           at inline-start (left in EN, right in AR/RTL). */}
       <div
         aria-hidden="true"
         data-scroll-track="true"
-        className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[4px] w-full bg-[#ff6a2b]/[0.18]"
+        className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[3px] w-full bg-white/[0.07]"
       >
         <div
           ref={barRef}
-          className="absolute top-0 h-full min-w-0 bg-gradient-to-r from-[#ff6a2b] via-[#ff8a4d] to-[#ffb38f] shadow-[0_0_12px_rgba(255,106,43,0.8)] rtl:bg-gradient-to-l"
+          data-scroll-fill="true"
+          className="absolute top-0 h-full min-w-0 bg-[#d97757]"
           style={{ width: "0%", minWidth: 0, insetInlineStart: 0, transition: "none" }}
         />
       </div>
@@ -113,7 +116,7 @@ export default function ScrollUx() {
         type="button"
         onClick={toTop}
         aria-label={lang === "ar" ? "العودة للأعلى" : "Back to top"}
-        className={`fixed bottom-5 end-5 z-[60] flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-[#ff6a2b]/60 bg-[#171310]/90 text-lg text-[#ff6a2b] shadow-[0_16px_40px_-12px_rgba(255,106,43,0.7)] backdrop-blur transition-[opacity,transform,background-color,color] duration-500 ease-[cubic-bezier(0.22,0.61,0.36,1)] hover:-translate-y-1 hover:bg-[#ff6a2b] hover:text-white motion-reduce:transition-none ${
+        className={`fixed bottom-5 end-5 z-[60] flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-[#d97757]/60 bg-[#1e1915]/90 text-lg text-[#d97757] shadow-[0_16px_40px_-12px_rgba(217,119,87,0.385)] backdrop-blur transition-[opacity,transform,background-color,color] duration-500 ease-[cubic-bezier(0.22,0.61,0.36,1)] hover:-translate-y-1 hover:bg-[#d97757] hover:text-white motion-reduce:transition-none ${
           showTop ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0"
         }`}
       >

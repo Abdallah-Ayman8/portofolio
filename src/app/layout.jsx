@@ -64,7 +64,7 @@ export default function RootLayout({ children }) {
       lang="en"
       className={`${inter.variable} ${jetbrains.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-[#0f0b09] font-[family-name:var(--font-sans)] text-[#f4eee6]">
+      <body className="min-h-full bg-[#16120f] font-[family-name:var(--font-sans)] text-[#ece5db]">
         <LangProvider>{children}<ScrollUx /></LangProvider>
         <PrefetchRoutes />
         <Analytics />
