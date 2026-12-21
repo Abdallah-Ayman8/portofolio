@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
@@ -7,10 +7,56 @@ import { useLang } from "../../components/Lang";
 
 const WA = "https://wa.me/201278699198";
 
+// Reveal-on-scroll: fires once when the section enters the viewport.
+// Reduced-motion users (and no-IO browsers) see everything immediately.
+function useInView() {
+  const ref = useRef(null);
+  const [inView, setInView] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
+      setInView(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setInView(true);
+          io.disconnect();
+        }
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return [ref, inView];
+}
+
+const revealCls = (inView) =>
+  `transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.22,0.61,0.36,1)] motion-reduce:transition-none ${inView ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"}`;
+
+// Fill-sweep label: a second copy rides inside the sliding fill (globals.css
+// .fill-button), so the wipe uncovers the new colour instead of repainting.
+function FillLabel({ children }) {
+  return (
+    <>
+      {children}
+      <span className="fill-wipe" aria-hidden="true">
+        <span className="fill-label-dark">{children}</span>
+      </span>
+    </>
+  );
+}
+
 export default function Services() {
   const { lang, t } = useLang();
   const s = t.services;
   const [form, setForm] = useState({ name: "", phone: "", pkg: 1, msg: "" });
+  const [openFaq, setOpenFaq] = useState(null);
+  const [packagesRef, packagesIn] = useInView();
+  const [workRef, workIn] = useInView();
+  const [processRef, processIn] = useInView();
   const waLink = `${WA}?text=${encodeURIComponent(s.waMessage(form.name, s.packages[form.pkg].name, form.msg))}`;
   return (<>
     <Header absolute />
@@ -21,55 +67,121 @@ export default function Services() {
       <h1 className="mt-4 text-[clamp(2rem,5vw,3.4rem)] font-bold leading-tight">{s.h1}</h1>
       <p className="mt-4 max-w-[60ch] text-lg opacity-70">{s.lede}</p>
       <div className="mt-8 flex flex-wrap gap-3">
-        <a href={waLink} target="_blank" rel="noreferrer" className="rounded-full bg-[#ff6a2b] px-7 py-3.5 font-semibold text-white">{s.startWhatsapp}</a>
-        <a href="#packages" className="rounded-full border px-7 py-3.5 font-semibold">{s.seePackages}</a>
+        <a href={waLink} target="_blank" rel="noreferrer" style={{ "--button-fill": "#f4eee6" }} className="fill-button inline-flex items-center justify-center rounded-full bg-[#ff6a2b] px-7 py-3.5 font-semibold text-white shadow-[0_10px_36px_-12px_rgba(255,106,43,0.75)]"><FillLabel>{s.startWhatsapp}</FillLabel></a>
+        <a href="#packages" style={{ "--button-fill": "#ff6a2b" }} className="fill-button inline-flex items-center justify-center rounded-full border px-7 py-3.5 font-semibold"><FillLabel>{s.seePackages}</FillLabel></a>
       </div>
 
-      <section id="packages" className="mt-20 scroll-mt-6">
+      <section id="packages" ref={packagesRef} className="mt-20 scroll-mt-6">
         <h2 className="text-3xl font-bold">{s.packagesTitle}</h2>
         <p className="mt-2 opacity-70">{s.packagesNote}</p>
         <div className="mt-8 grid gap-5 md:grid-cols-3">
           {s.packages.map((p, i) => (
-            <article key={p.name} className={`relative rounded-3xl border p-7 ${i === 1 ? "border-[#ff6a2b]" : ""}`}>
-              {i === 1 && <span className="absolute -top-3 start-6 rounded-full bg-[#ff6a2b] px-3 py-1 text-xs font-bold text-white">{s.mostRequested}</span>}
-              <h3 className="text-2xl font-bold">{p.name}</h3>
+            <div key={p.name} style={{ transitionDelay: `${i * 120}ms` }} className={revealCls(packagesIn)}>
+            <article
+              className={`group relative flex h-full flex-col overflow-hidden rounded-3xl border p-7 transition-[transform,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,0.61,0.36,1)] hover:-translate-y-2 hover:border-[#ff6a2b]/70 hover:shadow-[0_24px_50px_-20px_rgba(255,106,43,0.45)] motion-reduce:transition-none ${i === 1 ? "border-[#ff6a2b] bg-gradient-to-b from-[#ff6a2b]/[0.14] via-[#ff6a2b]/[0.05] to-transparent shadow-[0_20px_50px_-24px_rgba(255,106,43,0.65)] md:-translate-y-3 md:hover:-translate-y-5" : "bg-white/[0.02]"}`}
+            >
+              <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-[#ff6a2b] to-[#ffb38f] transition-transform duration-500 ease-out group-hover:scale-x-100 rtl:origin-right motion-reduce:transition-none" />
+              {i === 1 && <span className="absolute -top-0 start-6 rounded-b-2xl bg-[#ff6a2b] px-3 py-1.5 text-xs font-bold text-white shadow-[0_8px_24px_-8px_rgba(255,106,43,0.9)]">{s.mostRequested}</span>}
+              <h3 className={`text-2xl font-bold ${i === 1 ? "mt-4" : ""}`}>{p.name}</h3>
               <p className="font-mono text-xs opacity-60" dir={lang === "ar" ? "rtl" : "ltr"}>{p.sub}</p>
               <p className="mt-4 font-semibold text-[#ff6a2b]">{s.delivery}: {p.days}</p>
-              <ul className="mt-4 space-y-2.5">{p.feats.map((f) => <li key={f}>✓ {f}</li>)}</ul>
-              <button onClick={() => { setForm({ ...form, pkg: i }); document.getElementById("contact-form")?.scrollIntoView({ behavior: "smooth" }); }} className="mt-6 w-full rounded-full border py-3 font-semibold">{s.orderPackage}</button>
+              <ul className="mt-4 flex-1 space-y-2.5">{p.feats.map((f) => <li key={f} className="flex gap-2.5"><span aria-hidden="true" className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#ff6a2b]/15 text-[11px] font-bold text-[#ff6a2b] transition-colors duration-300 group-hover:bg-[#ff6a2b] group-hover:text-white">✓</span><span>{f}</span></li>)}</ul>
+              <button onClick={() => { setForm({ ...form, pkg: i }); document.getElementById("contact-form")?.scrollIntoView({ behavior: "smooth" }); }} className={`mt-6 w-full cursor-pointer rounded-full py-3 font-semibold transition-[background-color,color,transform] duration-300 hover:-translate-y-0.5 motion-reduce:transition-none ${i === 1 ? "bg-[#ff6a2b] text-white shadow-[0_12px_32px_-12px_rgba(255,106,43,0.85)] hover:bg-[#ff7d45]" : "border hover:border-[#ff6a2b] hover:bg-[#ff6a2b] hover:text-white"}`}>{s.orderPackage}</button>
             </article>
+            </div>
           ))}
         </div>
       </section>
 
-      <section className="mt-20">
+      <section ref={workRef} className="mt-20">
         <h2 className="text-3xl font-bold">{s.workTitle}</h2>
         <div className="mt-8 grid gap-5 md:grid-cols-2">
-          {s.work.map(([title, d, img, href]) => (
-            <a key={title} href={href} target="_blank" rel="noreferrer" className="overflow-hidden rounded-3xl border">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={img} alt={title} className="aspect-[16/10] w-full object-cover object-top" />
-              <div className="p-6"><h3 className="text-xl font-bold" dir="ltr">{title}</h3><p className="mt-1 opacity-70">{d}</p></div>
-            </a>
+          {s.work.map(([title, d, img, href], i) => (
+            <div key={title} style={{ transitionDelay: `${i * 140}ms` }} className={revealCls(workIn)}>
+              <a href={href} target="_blank" rel="noreferrer" className="group block h-full overflow-hidden rounded-3xl border bg-white/[0.02] transition-[transform,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,0.61,0.36,1)] hover:-translate-y-2 hover:border-[#ff6a2b]/70 hover:shadow-[0_28px_56px_-24px_rgba(255,106,43,0.5)] motion-reduce:transition-none">
+                <span className="relative block overflow-hidden">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={img} alt={title} className="aspect-[16/10] w-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.22,0.61,0.36,1)] group-hover:scale-[1.06] motion-reduce:transition-none" />
+                  <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#0f0b09]/85 via-[#0f0b09]/10 to-transparent opacity-70 transition-opacity duration-500 group-hover:opacity-100" />
+                  <span aria-hidden="true" className="absolute bottom-4 end-4 flex h-11 w-11 translate-y-2 items-center justify-center rounded-full bg-[#ff6a2b] text-lg font-bold text-white opacity-0 shadow-[0_12px_32px_-10px_rgba(255,106,43,0.95)] transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,0.61,0.36,1)] group-hover:translate-y-0 group-hover:opacity-100 motion-reduce:transition-none">↗</span>
+                </span>
+                <div className="p-6">
+                  <h3 className="flex items-center justify-between gap-3 text-xl font-bold"><span dir="ltr">{title}</span><span aria-hidden="true" className="h-[3px] w-10 shrink-0 rounded-full bg-gradient-to-r from-[#ff6a2b] to-[#ffb38f] transition-[width] duration-500 group-hover:w-16 motion-reduce:transition-none" /></h3>
+                  <p className="mt-2 opacity-70">{d}</p>
+                </div>
+              </a>
+            </div>
           ))}
         </div>
       </section>
 
-      <section className="mt-20">
+      <section ref={processRef} className="mt-20">
         <h2 className="text-3xl font-bold">{s.howTitle}</h2>
-        <ol className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
-          {s.steps.map(([title, d], i) => (
-            <li key={title} className="rounded-3xl border p-6"><p className="font-mono text-3xl text-[#ff6a2b]">{i + 1}</p><h3 className="mt-3 font-bold">{title}</h3><p className="mt-2 text-sm opacity-70">{d}</p></li>
-          ))}
-        </ol>
+        <div className="relative mt-10">
+          {/* Connecting line (desktop): the orange progress draws itself
+              across the steps as they reveal, left-to-right / right-to-left in RTL. */}
+          <span aria-hidden="true" className="absolute inset-x-10 top-12 hidden h-px bg-white/10 lg:block" />
+          <span
+            aria-hidden="true"
+            className={`absolute inset-x-10 top-12 hidden h-[2px] origin-left bg-gradient-to-r from-[#ff6a2b] via-[#ff8a4d] to-[#ffb38f] transition-transform duration-[1600ms] ease-[cubic-bezier(0.22,0.61,0.36,1)] rtl:origin-right motion-reduce:transition-none lg:block ${processIn ? "scale-x-100" : "scale-x-0"}`}
+          />
+          <ol className="relative grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+            {s.steps.map(([title, d], i) => (
+              <li key={title} style={{ transitionDelay: `${i * 160}ms` }} className={revealCls(processIn)}>
+                <div className="group relative flex h-full flex-col overflow-hidden rounded-3xl border bg-[#171310]/80 p-6 pt-5 transition-[transform,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,0.61,0.36,1)] hover:-translate-y-2 hover:border-[#ff6a2b]/70 hover:shadow-[0_24px_48px_-22px_rgba(255,106,43,0.55)] motion-reduce:transition-none">
+                  <span aria-hidden="true" className="pointer-events-none absolute -end-6 -top-8 select-none font-mono text-[6rem] font-bold leading-none text-white/[0.04] transition-colors duration-500 group-hover:text-[#ff6a2b]/[0.09]">{i + 1}</span>
+                  <span className="relative z-10 flex h-14 w-14 items-center justify-center rounded-2xl border border-[#ff6a2b]/50 bg-[#0f0b09] font-mono text-2xl font-bold text-[#ff6a2b] shadow-[0_0_0_6px_rgba(15,11,9,0.9)] transition-[background-color,color,transform] duration-500 group-hover:-translate-y-1 group-hover:rotate-3 group-hover:bg-[#ff6a2b] group-hover:text-white motion-reduce:transition-none">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <h3 className="relative mt-5 font-bold">{title}</h3>
+                  <p className="relative mt-2 flex-1 text-sm leading-relaxed opacity-70">{d}</p>
+                  <span aria-hidden="true" className="relative mt-5 h-[3px] w-8 rounded-full bg-gradient-to-r from-[#ff6a2b] to-[#ffb38f] transition-[width] duration-500 group-hover:w-full motion-reduce:transition-none" />
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
       </section>
 
       <section className="mt-20">
         <h2 className="text-3xl font-bold">{s.faqTitle}</h2>
         <div className="mt-8 space-y-3">
-          {s.faqs.map(([q, a]) => (
-            <details key={q} className="rounded-2xl border p-5"><summary className="cursor-pointer font-semibold">{q}</summary><p className="mt-3 opacity-70">{a}</p></details>
-          ))}
+          {s.faqs.map(([q, a], i) => {
+            const open = openFaq === i;
+            return (
+              <div key={q} className="rounded-2xl border p-5">
+                <button
+                  type="button"
+                  onClick={() => setOpenFaq(open ? null : i)}
+                  aria-expanded={open}
+                  aria-controls={`faq-panel-${i}`}
+                  className="flex w-full cursor-pointer items-center justify-between gap-4 text-start font-semibold"
+                >
+                  <span>{q}</span>
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className={`h-5 w-5 shrink-0 text-[#ff6a2b] transition-transform duration-500 ease-[cubic-bezier(0.22,0.61,0.36,1)] motion-reduce:transition-none ${open ? "rotate-180" : ""}`}
+                  >
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </button>
+                <div
+                  id={`faq-panel-${i}`}
+                  className={`grid transition-[grid-template-rows] duration-500 ease-[cubic-bezier(0.22,0.61,0.36,1)] motion-reduce:transition-none ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
+                >
+                  <div className="min-h-0 overflow-hidden">
+                    <p className={`pt-3 transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,0.61,0.36,1)] motion-reduce:transition-none ${open ? "translate-y-0 opacity-70" : "-translate-y-1 opacity-0"}`}>{a}</p>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </section>
 
