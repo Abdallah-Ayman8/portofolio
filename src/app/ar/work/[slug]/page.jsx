@@ -1,6 +1,17 @@
+import { caseStudies } from "../../../../components/caseStudies";
+
 export { default, generateStaticParams } from "../../../work/[slug]/page";
 
-export const metadata = {
-  title: "دراسة حالة | عبد الله أيمن",
-  alternates: { languages: { en: "/work", ar: "/ar/work", "x-default": "/work" } },
-};
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  const study = caseStudies[slug];
+  if (!study) return { title: "دراسة حالة | عبد الله أيمن" };
+  return {
+    title: `${study.title} | عبد الله أيمن`,
+    description: study.introAr || study.intro,
+    alternates: {
+      canonical: `/ar/work/${slug}`,
+      languages: { en: `/work/${slug}`, ar: `/ar/work/${slug}`, "x-default": `/work/${slug}` },
+    },
+  };
+}
