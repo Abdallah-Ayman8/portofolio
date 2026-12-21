@@ -10,27 +10,29 @@ const cvButton =
 
 
 export default function Hero() {
-  const { t } = useLang();
+  const { t, prefix } = useLang();
   const spec = t.hero.spec;
   const strip = t.hero.strip;
   return (
     <section
       id="about"
-      className="scroll-mt-6 bg-[#1c1712] bg-[radial-gradient(52%_100%_at_88%_-14%,rgba(140,92,66,.16),rgba(28,23,18,0)_68%)]"
+      className="relative overflow-hidden scroll-mt-6 bg-[#1c1712] bg-[radial-gradient(52%_100%_at_88%_-14%,rgba(140,92,66,.16),rgba(28,23,18,0)_68%)]"
     >
-      <div className="shell pt-[52px] sm:pt-[82px]">
+      <div aria-hidden="true" data-parallax="0.08" className="pointer-events-none absolute -top-28 end-[-12%] h-72 w-72 rounded-full bg-[#d98a68]/[0.09] blur-3xl sm:h-96 sm:w-96" />
+      <div aria-hidden="true" data-parallax="0.05" className="pointer-events-none absolute bottom-[-20%] start-[-8%] h-64 w-64 rounded-full bg-[#f1e8db]/[0.05] blur-3xl" />
+      <div className="shell relative pt-[44px] sm:pt-[82px]">
         <div className="grid grid-cols-1 gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:gap-y-0">
           <div>
-            <h1 className="text-[clamp(2.1rem,5.6vw,4.6rem)] font-semibold leading-[.98] tracking-[-.045em]">
-              Abdallah Ayman<span className="text-[#d98a68]">.</span>
+            <h1 data-reveal="left" className="text-[clamp(2.1rem,5.6vw,4.6rem)] font-semibold leading-[.98] tracking-[-.045em]">
+              <span dir="ltr">Abdallah Ayman<span className="text-[#d98a68]">.</span></span>
             </h1>
-            <p className="mt-2.5 text-[17px] tracking-[-.012em] text-[#b5a898] sm:text-[clamp(1.125rem,2vw,1.55rem)]">
+            <p data-reveal="up" className="mt-2.5 text-[17px] tracking-[-.012em] text-[#b5a898] sm:text-[clamp(1.125rem,2vw,1.55rem)]">
               {t.role}
             </p>
-            <p className="mt-6 max-w-[54ch] text-[16px] leading-[1.6] text-[#b5a898] sm:mt-7 sm:text-[18px]">
+            <p data-reveal="up" className="body-copy mt-6 sm:mt-7">
               {t.hero.intro}
             </p>
-            <div className="mt-7 flex flex-wrap items-center gap-2.5">
+            <div data-reveal="up" className="mt-7 flex flex-wrap items-center gap-2.5">
               <CardAction
                 className={cvButton}
                 href="/Abdallah-Ayman-CV.pdf?v=2"
@@ -38,14 +40,14 @@ export default function Hero() {
               >
                 {t.hero.downloadCv}<span aria-hidden="true"> ↓</span>
               </CardAction>
-              <CardAction className={cvButton} href="/cv">
+              <CardAction className={cvButton} href={`${prefix}/cv`}>
                 {t.hero.showCv}<span aria-hidden="true"> →</span>
               </CardAction>
             </div>
           </div>
 
-          <div className="lg:pt-2">
-            <p className="text-[14.5px] leading-[1.6] text-[#b5a898]">
+          <div data-reveal="right" className="lg:pt-2">
+            <p className="body-copy">
               {t.hero.degree}
               {availability.graduating ? t.hero.graduating(availability.graduating) : ""}
               {t.hero.degreeTail}
@@ -54,7 +56,7 @@ export default function Hero() {
               {spec.map(([key, value]) => (
                 <div
                   key={key}
-                  className="grid grid-cols-[88px_minmax(0,1fr)] items-baseline gap-3 border-t border-[#372e27] py-2.5 font-[family-name:var(--font-mono)] text-[11.5px] leading-[1.5] last:border-b"
+                  data-reveal="fade" className="grid grid-cols-[88px_minmax(0,1fr)] items-baseline gap-3 border-t border-[#4a3e34] py-2.5 font-[family-name:var(--font-mono)] text-[11.5px] leading-[1.5] last:border-b"
                 >
                   <dt className="mono-label text-[10.5px]">{key}</dt>
                   <dd dir="auto">{value}</dd>
@@ -64,9 +66,9 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="mt-9 grid grid-cols-1 gap-3.5 border-t border-[#372e27] py-6 sm:mt-11 sm:grid-cols-3 sm:gap-6 sm:py-4 sm:pb-8">
+        <div className="mt-9 grid grid-cols-1 gap-3.5 border-t border-[#4a3e34] py-6 sm:mt-11 sm:grid-cols-3 sm:gap-6 sm:py-4 sm:pb-8">
           {strip.map(([label, value]) => (
-            <div key={label} className="text-[13.5px] text-[#b5a898]">
+            <div key={label} data-reveal="up" className="text-[13.5px] text-[#b5a898]">
               <span className="mono-label mb-1.5 block text-[10.5px]">
                 {label}
               </span>

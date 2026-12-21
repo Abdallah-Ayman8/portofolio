@@ -70,11 +70,17 @@ export default function CardAction({
   // already in the filled colour. The wipe uncovers it as it arrives, so the
   // label never has to change colour, which is what kept repainting it.
   const fill = typeof className === "string" && className.includes("fill-button");
+  // Duplicate label is CSS-generated (attr), never DOM text: screen
+  // readers and crawlers read the label exactly once.
+  const labelText = (node) =>
+    typeof node === "string" || typeof node === "number" ? String(node)
+    : Array.isArray(node) ? node.map(labelText).join("")
+    : node?.props?.children ? labelText(node.props.children) : "";
   const content = fill ? (
     <>
       {children}
       <span className="fill-wipe" aria-hidden="true">
-        <span className="fill-label-dark">{children}</span>
+        <span className="fill-label-dark" data-label={labelText(children)} />
       </span>
     </>
   ) : (

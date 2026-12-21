@@ -20,7 +20,7 @@ export async function generateMetadata({ params }) {
   return {
     title: `${study.title} | Abdallah Ayman`,
     description: study.intro,
-    alternates: { canonical: `/work/${slug}` },
+    alternates: { canonical: `/work/${slug}`, languages: { en: `/work/${slug}`, ar: `/ar/work/${slug}`, "x-default": `/work/${slug}` } },
     openGraph: {
       type: "article",
       url: `/work/${slug}`,

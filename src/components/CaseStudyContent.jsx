@@ -9,31 +9,31 @@ const button =
   "card-button fill-button btn-mono inline-flex min-h-11 items-center rounded-full border border-[#f1e8db] px-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d98a68]";
 
 const quietButton =
-  "btn-mono inline-flex min-h-11 items-center rounded-full border border-[#413830] px-4 text-[#a59788]";
+  "btn-mono inline-flex min-h-11 items-center rounded-full border border-[#4a3e34] px-4 text-[#a59788]";
 
 export default function CaseStudyContent({ study, project }) {
-  const { lang, t } = useLang();
+  const { lang, t, prefix } = useLang();
   const ar = lang === "ar";
   return (
-    <article className="shell pt-[34px] sm:pt-[52px]">
+    <article className="shell relative pt-[34px] sm:pt-[52px]">
       <Link
-        href="/#work"
-        className="mono-label inline-flex min-h-11 items-center text-[#a59788] transition-colors hover:text-[#f1e8db] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d98a68]"
+        href={`${prefix}/#work`}
+        data-reveal="fade" className="mono-label inline-flex min-h-11 items-center text-[#a59788] transition-colors hover:text-[#f1e8db] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d98a68]"
       >
         {ar ? "→" : "←"} {t.caseStudy.back}
       </Link>
 
-      <h1 dir="ltr" className="mt-2 text-start text-[clamp(2.1rem,5.6vw,4.2rem)] font-semibold leading-[.98] tracking-[-.045em] rtl:text-right">
+      <h1 dir="ltr" data-reveal="left" className="mt-2 text-start text-[clamp(2.1rem,5.6vw,4.2rem)] font-semibold leading-[.98] tracking-[-.045em] rtl:text-right">
         {study.title}
         <span className="text-[#d98a68]">.</span>
       </h1>
 
-      <div className="mt-3 flex flex-wrap items-baseline gap-x-4 gap-y-1.5">
+      <div data-reveal="fade" className="mt-3 flex flex-wrap items-baseline gap-x-4 gap-y-1.5">
         <span className="mono-label text-[10.5px]">{ar ? study.tagAr || study.tag : study.tag}</span>
         <span dir="ltr" className="mono-label text-[10.5px]">{study.stack}</span>
       </div>
 
-      <div className="relative mt-7 aspect-[3/2] overflow-hidden border border-[#372e27] bg-[#171310] sm:aspect-[2/1]">
+      <div data-reveal="scale" className="relative mt-7 aspect-[3/2] overflow-hidden border border-[#4a3e34] bg-[#241d17] sm:aspect-[2/1]">
         <LivePreview
           src={project.demoUrl}
           title={study.title}
@@ -43,14 +43,14 @@ export default function CaseStudyContent({ study, project }) {
         />
       </div>
 
-      <div className="mt-8 grid grid-cols-1 gap-y-5 text-[16px] leading-[1.65] text-[#cdbfb2] sm:mt-10 sm:text-[17px] lg:grid-cols-[minmax(0,62ch)]">
-        <p className="text-[#f1e8db]">{ar ? study.introAr || study.intro : study.intro}</p>
+      <div className="body-copy mt-8 grid grid-cols-1 gap-y-5 sm:mt-10 lg:grid-cols-[minmax(0,65ch)]">
+        <p data-reveal="up" className="text-[#f1e8db]">{ar ? study.introAr || study.intro : study.intro}</p>
         {(ar ? study.bodyAr || study.body : study.body).map((paragraph) => (
-          <p key={paragraph.slice(0, 24)}>{paragraph}</p>
+          <p key={paragraph.slice(0, 24)} data-reveal="up">{paragraph}</p>
         ))}
       </div>
 
-      <div className="mt-8 flex flex-wrap items-center gap-2.5 border-t border-[#372e27] pt-6">
+      <div data-reveal="fade" className="mt-8 flex flex-wrap items-center gap-2.5 border-t border-[#4a3e34] pt-6">
         <CardAction
           className={button}
           href={project.demoUrl}
@@ -72,7 +72,7 @@ export default function CaseStudyContent({ study, project }) {
           </span>
         )}
         <Link
-          href="/#work"
+          href={`${prefix}/#work`}
           className="mono-label ms-auto inline-flex min-h-11 items-center text-[#d98a68] transition-colors hover:text-[#f1e8db] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d98a68]"
         >
           {t.caseStudy.allWork} ↗

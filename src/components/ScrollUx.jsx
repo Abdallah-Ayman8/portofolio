@@ -71,25 +71,78 @@ export default function ScrollUx() {
   // re-entering the viewport and flickering at the boundary.
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const els = document.querySelectorAll("[data-reveal]");
-    if (!els.length || !("IntersectionObserver" in window)) return;
+    if (!("IntersectionObserver" in window)) return;
     document.documentElement.classList.add("js-reveal");
+    const timers = new WeakMap();
+    // Stagger siblings in forward order entering, reverse order leaving;
+    // an explicit data-reveal-delay wins. Delay clears after the run so
+    // hover transitions are never delayed.
+    const stagger = (el, entering) => {
+      if (el.dataset.revealDelay) return Math.min(600, +el.dataset.revealDelay || 0);
+      const sibs = [...(el.parentElement?.children || [])].filter((c) => c.hasAttribute?.("data-reveal"));
+      const i = sibs.indexOf(el);
+      if (i < 0 || sibs.length < 2) return 0;
+      return Math.min(450, (entering ? i : sibs.length - 1 - i) * 90);
+    };
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
+          const el = e.target;
+          const delay = stagger(el, e.isIntersecting);
+          el.style.transitionDelay = `${delay}ms`;
+          clearTimeout(timers.get(el));
+          timers.set(el, setTimeout(() => { el.style.transitionDelay = "0ms"; }, 900 + delay));
           if (e.isIntersecting) {
-            e.target.classList.add("is-in");
+            el.classList.add("is-in");
           } else {
-            e.target.dataset.revealFrom = e.boundingClientRect.bottom <= 0 ? "top" : "bottom";
-            e.target.classList.remove("is-in");
+            el.dataset.revealFrom = e.boundingClientRect.bottom <= window.innerHeight * 0.09 ? "top" : "bottom";
+            el.classList.remove("is-in");
           }
         });
       },
-      { threshold: 0, rootMargin: "0px 0px -6% 0px" },
+      // Inner band: elements start reversing while still partly visible
+      // at the top edge (so scroll-up replay is seen, not off-screen),
+      // and trigger just after entering at the bottom. Bottom margin is
+      // small so footer/bottom-of-page items still reveal at page end.
+      { threshold: 0, rootMargin: "-9% 0px -4% 0px" },
     );
-    els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
+    const seen = new WeakSet();
+    const arm = (root) => root.querySelectorAll?.("[data-reveal]").forEach((el) => {
+      if (!seen.has(el)) { seen.add(el); io.observe(el); }
+    });
+    arm(document);
+    const mo = new MutationObserver((muts) => muts.forEach((m) => m.addedNodes.forEach((n) => {
+      if (n.nodeType === 1) { if (n.hasAttribute?.("data-reveal") && !seen.has(n)) { seen.add(n); io.observe(n); } arm(n); }
+    })));
+    mo.observe(document.body, { childList: true, subtree: true });
+    return () => { io.disconnect(); mo.disconnect(); };
   }, [pathname]);
+
+  // Subtle scroll-scrubbed parallax for decorative [data-parallax]
+  // layers: position is a pure function of scroll, so it reverses
+  // exactly on scroll up and replays on scroll down.
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const els = [...document.querySelectorAll("[data-parallax]")];
+    if (!els.length) return;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const vh = window.innerHeight;
+      els.forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.bottom < -80 || r.top > vh + 80) return;
+        const speed = Math.min(0.14, Math.abs(parseFloat(el.dataset.parallax) || 0.06));
+        const y = Math.max(-30, Math.min(30, (vh / 2 - (r.top + r.height / 2)) * speed));
+        el.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`;
+      });
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); if (raf) cancelAnimationFrame(raf); };
+  }, [pathname, lang]);
 
   const toTop = () => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -118,7 +171,7 @@ export default function ScrollUx() {
         type="button"
         onClick={toTop}
         aria-label={lang === "ar" ? "العودة للأعلى" : "Back to top"}
-        className={`fixed bottom-5 end-5 z-[60] flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-[#d98a68]/60 bg-[#241d17]/90 text-lg text-[#d98a68] shadow-[0_7px_20px_-7px_rgba(217,138,104,0.173)] backdrop-blur transition-[opacity,transform,background-color,color] duration-500 ease-[cubic-bezier(0.22,0.61,0.36,1)] hover:-translate-y-1 hover:bg-[#d98a68] hover:text-white motion-reduce:transition-none ${
+        className={`fixed bottom-5 end-5 z-[60] flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-[#d98a68]/60 bg-[#241d17]/90 text-lg text-[#d98a68] shadow-[0_7px_20px_-7px_rgba(217,138,104,0.173)] backdrop-blur transition-[opacity,transform,background-color,color] duration-500 ease-[cubic-bezier(0.22,0.61,0.36,1)] hover:-translate-y-1 hover:bg-[#d98a68] hover:text-[#1c1712] motion-reduce:transition-none ${
           showTop ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0"
         }`}
       >

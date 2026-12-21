@@ -31,7 +31,7 @@ function useInView() {
           setState((s) => (!s.inView && s.fromTop === fromTop ? s : { inView: false, fromTop }));
         }
       },
-      { threshold: 0, rootMargin: "0px 0px -8% 0px" },
+      { threshold: 0, rootMargin: "-9% 0px -4% 0px" },
     );
     io.observe(el);
     return () => io.disconnect();
@@ -39,11 +39,6 @@ function useInView() {
   return [ref, state.inView, state.fromTop];
 }
 
-const revealCls = (inView, fromTop) =>
-  `transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.22,0.61,0.36,1)] motion-reduce:transition-none ${inView ? "translate-y-0 opacity-100" : `${fromTop ? "-translate-y-8" : "translate-y-8"} opacity-0`}`;
-
-// Stagger in forward order on the way in, reverse order on the way out.
-const revealDelay = (inView, i, count, step) => ({ transitionDelay: `${(inView ? i : count - 1 - i) * step}ms` });
 
 // Fill-sweep label: a second copy rides inside the sliding fill (globals.css
 // .fill-button), so the wipe uncovers the new colour instead of repainting.
@@ -52,71 +47,71 @@ function FillLabel({ children }) {
     <>
       {children}
       <span className="fill-wipe" aria-hidden="true">
-        <span className="fill-label-dark">{children}</span>
+        <span className="fill-label-dark" data-label={typeof children === "string" ? children : ""} />
       </span>
     </>
   );
 }
 
 export default function Services() {
-  const { lang, t } = useLang();
+  const { lang, t, prefix } = useLang();
   const s = t.services;
   const [form, setForm] = useState({ name: "", phone: "", pkg: 1, msg: "" });
   const [openFaq, setOpenFaq] = useState(null);
-  const [packagesRef, packagesIn, packagesFromTop] = useInView();
-  const [workRef, workIn, workFromTop] = useInView();
-  const [processRef, processIn, processFromTop] = useInView();
+  const [errors, setErrors] = useState({});
+  const [processRef, processIn] = useInView();
   const waLink = `${WA}?text=${encodeURIComponent(s.waMessage(form.name, s.packages[form.pkg].name, form.msg))}`;
   return (<>
     <Header absolute />
     <main>
-    <div className="mx-auto max-w-[1100px] px-4 py-16 sm:px-6">
+    <div className="relative mx-auto max-w-[1100px] px-4 py-12 sm:px-6 sm:py-16">
+      <div aria-hidden="true" data-parallax="0.07" className="pointer-events-none absolute -top-20 end-[-10%] h-72 w-72 rounded-full bg-[#d98a68]/[0.08] blur-3xl sm:h-96 sm:w-96" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "ProfessionalService", name: "Abdallah Ayman — Web Development", areaServed: "EG", url: "https://portfolio-tau-coral-97.vercel.app/services" }) }} />
-      <p className="font-mono text-xs tracking-widest text-[#d98a68]">{s.eyebrow}</p>
-      <h1 className="mt-4 text-[clamp(2rem,5vw,3.4rem)] font-bold leading-tight">{s.h1}</h1>
-      <p className="mt-4 max-w-[60ch] text-lg opacity-70">{s.lede}</p>
-      <div className="mt-8 flex flex-wrap gap-3">
-        <a href={waLink} target="_blank" rel="noreferrer" style={{ "--button-fill": "#f1e8db" }} className="fill-button inline-flex items-center justify-center rounded-full bg-[#d98a68] px-7 py-3.5 font-semibold text-white shadow-[0_4px_18px_-7px_rgba(217,138,104,0.186)]"><FillLabel>{s.startWhatsapp}</FillLabel></a>
+      <p data-reveal="fade" className="relative font-mono text-xs tracking-widest text-[#d98a68]">{s.eyebrow}</p>
+      <h1 data-reveal="left" className="relative mt-4 text-[clamp(2rem,5vw,3.4rem)] font-bold leading-tight">{s.h1}</h1>
+      <p data-reveal="up" className="body-copy relative mt-4">{s.lede}</p>
+      <div data-reveal="up" className="relative mt-8 flex flex-wrap gap-3">
+        <a href={waLink} target="_blank" rel="noreferrer" style={{ "--button-fill": "#f1e8db" }} className="fill-button inline-flex items-center justify-center rounded-full bg-[#d98a68] px-7 py-3.5 font-semibold text-[#1c1712] shadow-[0_4px_18px_-7px_rgba(217,138,104,0.186)]"><FillLabel>{s.startWhatsapp}</FillLabel></a>
         <a href="#packages" style={{ "--button-fill": "#d98a68" }} className="fill-button inline-flex items-center justify-center rounded-full border px-7 py-3.5 font-semibold"><FillLabel>{s.seePackages}</FillLabel></a>
       </div>
 
-      <section id="packages" ref={packagesRef} className="mt-20 scroll-mt-6">
-        <h2 className="text-3xl font-bold">{s.packagesTitle}</h2>
-        <p className="mt-2 opacity-70">{s.packagesNote}</p>
-        <div className="mt-8 grid gap-5 md:grid-cols-3">
+      <section id="packages" className="mt-[var(--space-section)] scroll-mt-6">
+        <h2 data-reveal="left" className="h2">{s.packagesTitle}</h2>
+        <p data-reveal="fade" className="body-copy mt-2">{s.packagesNote}</p>
+        <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {s.packages.map((p, i) => (
-            <div key={p.name} style={revealDelay(packagesIn, i, s.packages.length, 120)} className={revealCls(packagesIn, packagesFromTop)}>
+            <div key={p.name} data-reveal="scale" className={i === 2 ? "md:col-span-2 lg:col-span-1" : ""}>
             <article
               onClick={() => { setForm({ ...form, pkg: i }); document.getElementById("contact-form")?.scrollIntoView({ behavior: "smooth" }); }} className={`group premium-card relative flex h-full flex-col overflow-hidden rounded-3xl border p-7 transition-[transform,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,0.61,0.36,1)] hover:-translate-y-2 hover:border-[#d98a68]/70 hover:shadow-[0_11px_25px_-12px_rgba(217,138,104,0.112)] motion-reduce:transition-none ${i === 1 ? "border-[#d98a68] bg-gradient-to-b from-[#d98a68]/[0.14] via-[#d98a68]/[0.05] to-transparent shadow-[0_9px_25px_-14px_rgba(217,138,104,0.161)] md:-translate-y-3 md:hover:-translate-y-5" : "bg-white/[0.02]"}`}
             >
               <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-[#d98a68] to-[#eec2ab] transition-transform duration-500 ease-out group-hover:scale-x-100 rtl:origin-right motion-reduce:transition-none" />
-              {i === 1 && <span className="absolute -top-0 start-6 rounded-b-2xl bg-[#d98a68] px-3 py-1.5 text-xs font-bold text-white shadow-[0_4px_12px_-5px_rgba(217,138,104,0.223)]">{s.mostRequested}</span>}
+              {i === 1 && <span className="absolute -top-0 start-6 rounded-b-2xl bg-[#d98a68] px-3 py-1.5 text-xs font-bold text-[#1c1712] shadow-[0_4px_12px_-5px_rgba(217,138,104,0.223)]">{s.mostRequested}</span>}
               <h3 className={`text-2xl font-bold ${i === 1 ? "mt-4" : ""}`}>{p.name}</h3>
               <p className="font-mono text-xs opacity-60" dir={lang === "ar" ? "rtl" : "ltr"}>{p.sub}</p>
               <p className="mt-4 font-semibold text-[#d98a68]">{s.delivery}: {p.days}</p>
-              <ul className="mt-4 flex-1 space-y-2.5">{p.feats.map((f) => <li key={f} className="flex gap-2.5"><span aria-hidden="true" className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#d98a68]/15 text-[11px] font-bold text-[#d98a68] transition-colors duration-300 group-hover:bg-[#d98a68] group-hover:text-white">✓</span><span>{f}</span></li>)}</ul>
-              <button onClick={() => { setForm({ ...form, pkg: i }); document.getElementById("contact-form")?.scrollIntoView({ behavior: "smooth" }); }} className={`mt-6 w-full cursor-pointer rounded-full py-3 font-semibold transition-[background-color,color,transform] duration-300 hover:-translate-y-0.5 motion-reduce:transition-none ${i === 1 ? "bg-[#d98a68] text-white shadow-[0_5px_16px_-7px_rgba(217,138,104,0.211)] hover:bg-[#e29b7b]" : "border hover:border-[#d98a68] hover:bg-[#d98a68] hover:text-white"}`}>{s.orderPackage}</button>
+              <ul className="mt-4 flex-1 space-y-2.5">{p.feats.map((f) => <li key={f} className="flex gap-2.5"><span aria-hidden="true" className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#d98a68]/15 text-[11px] font-bold text-[#d98a68] transition-colors duration-300 group-hover:bg-[#d98a68] group-hover:text-[#1c1712]">✓</span><span>{f}</span></li>)}</ul>
+              <button onClick={() => { setForm({ ...form, pkg: i }); document.getElementById("contact-form")?.scrollIntoView({ behavior: "smooth" }); }} className={`mt-6 w-full cursor-pointer rounded-full py-3 font-semibold transition-[background-color,color,transform] duration-300 hover:-translate-y-0.5 motion-reduce:transition-none ${i === 1 ? "bg-[#d98a68] text-[#1c1712] shadow-[0_5px_16px_-7px_rgba(217,138,104,0.211)] hover:bg-[#e29b7b]" : "border hover:border-[#d98a68] hover:bg-[#d98a68] hover:text-[#1c1712]"}`}>{s.orderPackage}</button>
             </article>
             </div>
           ))}
         </div>
       </section>
 
-      <section ref={workRef} className="mt-20">
-        <h2 className="text-3xl font-bold">{s.workTitle}</h2>
-        <div className="mt-8 grid gap-5 md:grid-cols-2">
+      <section className="mt-[var(--space-section)]">
+        <h2 data-reveal="left" className="h2">{s.workTitle}</h2>
+        <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {s.work.map(([title, d, img, href], i) => (
-            <div key={title} style={revealDelay(workIn, i, s.work.length, 140)} className={revealCls(workIn, workFromTop)}>
+            <div key={title} data-reveal="scale">
               <a href={href} target="_blank" rel="noreferrer" className="group premium-card block h-full overflow-hidden rounded-3xl border bg-white/[0.02] transition-[transform,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,0.61,0.36,1)] hover:-translate-y-2 hover:border-[#d98a68]/70 hover:shadow-[0_13px_28px_-14px_rgba(217,138,104,0.124)] motion-reduce:transition-none">
                 <span className="card-shine relative block overflow-hidden">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={img} alt={title} className="aspect-[16/10] w-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.22,0.61,0.36,1)] group-hover:scale-[1.06] motion-reduce:transition-none" />
                   <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#1c1712]/85 via-[#1c1712]/10 to-transparent opacity-70 transition-opacity duration-500 group-hover:opacity-100" />
-                  <span aria-hidden="true" className="absolute bottom-4 end-4 flex h-11 w-11 translate-y-2 items-center justify-center rounded-full bg-[#d98a68] text-lg font-bold text-white opacity-0 shadow-[0_5px_16px_-6px_rgba(217,138,104,0.235)] transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,0.61,0.36,1)] group-hover:translate-y-0 group-hover:opacity-100 motion-reduce:transition-none">↗</span>
+                  <span aria-hidden="true" className="absolute bottom-4 end-4 flex h-11 w-11 translate-y-2 items-center justify-center rounded-full bg-[#d98a68] text-lg font-bold text-[#1c1712] opacity-0 shadow-[0_5px_16px_-6px_rgba(217,138,104,0.235)] transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,0.61,0.36,1)] group-hover:translate-y-0 group-hover:opacity-100 motion-reduce:transition-none">↗</span>
                 </span>
                 <div className="p-6">
                   <h3 className="flex items-center justify-between gap-3 text-xl font-bold"><span dir="ltr">{title}</span><span aria-hidden="true" className="h-[3px] w-10 shrink-0 rounded-full bg-gradient-to-r from-[#d98a68] to-[#eec2ab] transition-[width] duration-500 group-hover:w-16 motion-reduce:transition-none" /></h3>
-                  <p className="mt-2 opacity-70">{d}</p>
+                  <p className="body-copy mt-2 line-clamp-4">{d}</p>
                 </div>
               </a>
             </div>
@@ -124,8 +119,8 @@ export default function Services() {
         </div>
       </section>
 
-      <section ref={processRef} className="mt-20">
-        <h2 className="text-3xl font-bold">{s.howTitle}</h2>
+      <section ref={processRef} className="mt-[var(--space-section)]">
+        <h2 data-reveal="left" className="h2">{s.howTitle}</h2>
         <div className="relative mt-10">
           {/* Connecting line (desktop): the orange progress draws itself
               across the steps as they reveal, left-to-right / right-to-left in RTL. */}
@@ -134,16 +129,15 @@ export default function Services() {
             aria-hidden="true"
             className={`absolute inset-x-10 top-12 hidden h-[2px] origin-left bg-gradient-to-r from-[#d98a68] via-[#e29b7b] to-[#eec2ab] transition-transform duration-[1600ms] ease-[cubic-bezier(0.22,0.61,0.36,1)] rtl:origin-right motion-reduce:transition-none lg:block ${processIn ? "scale-x-100" : "scale-x-0"}`}
           />
-          <ol className="relative grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+          <ol className="relative grid gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
             {s.steps.map(([title, d], i) => (
-              <li key={title} style={revealDelay(processIn, i, s.steps.length, 160)} className={revealCls(processIn, processFromTop)}>
+              <li key={title} data-reveal="up">
                 <div className="group premium-card relative flex h-full flex-col overflow-hidden rounded-3xl border bg-[#241d17]/80 p-6 pt-5 transition-[transform,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,0.61,0.36,1)] hover:-translate-y-2 hover:border-[#d98a68]/70 hover:shadow-[0_11px_24px_-13px_rgba(217,138,104,0.136)] motion-reduce:transition-none">
-                  <span aria-hidden="true" className="pointer-events-none absolute -end-6 -top-8 select-none font-mono text-[6rem] font-bold leading-none text-white/[0.04] transition-colors duration-500 group-hover:text-[#d98a68]/[0.09]">{i + 1}</span>
-                  <span className="relative z-10 flex h-14 w-14 items-center justify-center rounded-2xl border border-[#d98a68]/50 bg-[#1c1712] font-mono text-2xl font-bold text-[#d98a68] shadow-[0_0_0_6px_rgba(28,23,18,0.9)] transition-[background-color,color,transform] duration-500 group-hover:-translate-y-1 group-hover:rotate-3 group-hover:bg-[#d98a68] group-hover:text-white motion-reduce:transition-none">
+                  <span className="relative z-10 flex h-14 w-14 items-center justify-center rounded-2xl border border-[#d98a68]/50 bg-[#1c1712] font-mono text-2xl font-bold text-[#d98a68] shadow-[0_0_0_6px_rgba(28,23,18,0.9)] transition-[background-color,color,transform] duration-500 group-hover:-translate-y-1 group-hover:rotate-3 group-hover:bg-[#d98a68] group-hover:text-[#1c1712] motion-reduce:transition-none">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <h3 className="relative mt-5 font-bold">{title}</h3>
-                  <p className="relative mt-2 flex-1 text-sm leading-relaxed opacity-70">{d}</p>
+                  <p className="body-copy relative mt-2 flex-1">{d}</p>
                   <span aria-hidden="true" className="relative mt-5 h-[3px] w-8 rounded-full bg-gradient-to-r from-[#d98a68] to-[#eec2ab] transition-[width] duration-500 group-hover:w-full motion-reduce:transition-none" />
                 </div>
               </li>
@@ -152,19 +146,19 @@ export default function Services() {
         </div>
       </section>
 
-      <section className="mt-20">
-        <h2 className="text-3xl font-bold">{s.faqTitle}</h2>
+      <section className="mt-[var(--space-section)]">
+        <h2 data-reveal="left" className="h2">{s.faqTitle}</h2>
         <div className="mt-8 space-y-3">
           {s.faqs.map(([q, a], i) => {
             const open = openFaq === i;
             return (
-              <div key={q} className="premium-card rounded-2xl border p-5 transition-[border-color,box-shadow] duration-500 hover:border-[#d98a68]/60">
+              <div key={q} data-reveal="up" className="premium-card rounded-2xl border p-5 transition-[border-color,box-shadow] duration-500 hover:border-[#d98a68]/60">
                 <button
                   type="button"
                   onClick={() => setOpenFaq(open ? null : i)}
                   aria-expanded={open}
                   aria-controls={`faq-panel-${i}`}
-                  className="flex w-full cursor-pointer items-center justify-between gap-4 text-start font-semibold"
+                  className="flex min-h-11 w-full cursor-pointer items-center justify-between gap-4 text-start font-semibold"
                 >
                   <span>{q}</span>
                   <svg
@@ -194,19 +188,27 @@ export default function Services() {
         </div>
       </section>
 
-      <section id="contact-form" className="relative mt-20 scroll-mt-6 overflow-hidden rounded-[2rem] border border-white/10 bg-gradient-to-b from-white/[0.04] via-transparent to-[#d98a68]/[0.06] p-7 shadow-[0_18px_45px_-30px_rgba(217,138,104,0.136)] sm:p-10">
+      <section id="contact-form" data-reveal="scale" className="relative mt-[var(--space-section)] scroll-mt-6 overflow-hidden rounded-[2rem] border border-white/10 bg-gradient-to-b from-white/[0.04] via-transparent to-[#d98a68]/[0.06] p-7 shadow-[0_18px_45px_-30px_rgba(217,138,104,0.136)] sm:p-10">
         <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-transparent via-[#d98a68] to-transparent" />
-        <h2 className="text-3xl font-bold">{s.formTitle}</h2>
-        <form className="mt-9 grid gap-6 sm:grid-cols-2" onSubmit={(e) => { e.preventDefault(); window.open(waLink, "_blank"); }}>
-          <label className="block text-sm font-semibold tracking-wide">{s.fullName}<input required autoComplete="name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="mt-2.5 w-full rounded-2xl border border-white/10 bg-white/[0.03] px-5 py-4 text-[#f1e8db] placeholder:text-[#a59788] outline-none transition-[border-color,box-shadow,background-color] duration-300 focus:border-[#d98a68] focus:bg-white/[0.05] focus:shadow-[0_0_0_4px_rgba(217,138,104,0.099),0_7px_20px_-12px_rgba(217,138,104,0.149)]" placeholder={s.namePlaceholder} /></label>
-          <label className="block text-sm font-semibold tracking-wide">{s.whatsappNumber}<input required autoComplete="tel" inputMode="tel" dir="ltr" pattern="\+?[0-9 ]{8,16}" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className="mt-2.5 w-full rounded-2xl border border-white/10 bg-white/[0.03] px-5 py-4 text-[#f1e8db] placeholder:text-[#a59788] outline-none transition-[border-color,box-shadow,background-color] duration-300 focus:border-[#d98a68] focus:bg-white/[0.05] focus:shadow-[0_0_0_4px_rgba(217,138,104,0.099),0_7px_20px_-12px_rgba(217,138,104,0.149)] text-left" placeholder="+20 ..." /></label>
-          <fieldset className="sm:col-span-2">
+        <h2 data-reveal="left" className="h2">{s.formTitle}</h2>
+        <form noValidate className="mt-9 grid gap-6 sm:grid-cols-2" onSubmit={(e) => {
+            e.preventDefault();
+            const errs = {};
+            if (form.name.trim().length < 2) errs.name = s.formErrors.name;
+            if (!/^\+?[0-9 ]{8,16}$/.test(form.phone.trim()) || form.phone.replace(/\D/g, "").length < 10) errs.phone = s.formErrors.phone;
+            setErrors(errs);
+            if (errs.name || errs.phone) { document.getElementById(errs.name ? "field-name" : "field-phone")?.focus(); return; }
+            window.open(waLink, "_blank");
+          }}>
+          <label data-reveal="up" className="block text-sm font-semibold tracking-wide">{s.fullName}<input id="field-name" required autoComplete="name" aria-invalid={!!errors.name} aria-describedby={errors.name ? "error-name" : undefined} value={form.name} onChange={(e) => { setForm({ ...form, name: e.target.value }); setErrors((x) => ({ ...x, name: undefined })); }} className="mt-2.5 w-full rounded-2xl border border-white/10 bg-white/[0.03] px-5 py-4 text-[#f1e8db] placeholder:text-[#a59788] outline-none transition-[border-color,box-shadow,background-color] duration-300 focus:border-[#d98a68] focus:bg-white/[0.05] focus:shadow-[0_0_0_4px_rgba(217,138,104,0.099),0_7px_20px_-12px_rgba(217,138,104,0.149)]" placeholder={s.namePlaceholder} />{errors.name && <span id="error-name" role="alert" className="mt-2 block text-sm font-normal text-[#e8a183]">{errors.name}</span>}</label>
+          <label data-reveal="up" className="block text-sm font-semibold tracking-wide">{s.whatsappNumber}<input id="field-phone" type="tel" required autoComplete="tel" inputMode="tel" dir="ltr" pattern="\+?[0-9 ]{8,16}" aria-invalid={!!errors.phone} aria-describedby={errors.phone ? "error-phone" : undefined} value={form.phone} onChange={(e) => { setForm({ ...form, phone: e.target.value }); setErrors((x) => ({ ...x, phone: undefined })); }} className="mt-2.5 w-full rounded-2xl border border-white/10 bg-white/[0.03] px-5 py-4 text-[#f1e8db] placeholder:text-[#a59788] outline-none transition-[border-color,box-shadow,background-color] duration-300 focus:border-[#d98a68] focus:bg-white/[0.05] focus:shadow-[0_0_0_4px_rgba(217,138,104,0.099),0_7px_20px_-12px_rgba(217,138,104,0.149)] text-left" placeholder="+20 ..." />{errors.phone && <span id="error-phone" role="alert" className="mt-2 block text-sm font-normal text-[#e8a183]">{errors.phone}</span>}</label>
+          <fieldset data-reveal="up" className="sm:col-span-2">
             <legend className="text-sm font-semibold tracking-wide">{s.packageLabel}</legend>
             <div className="mt-3 grid gap-3 sm:grid-cols-3" role="radiogroup" aria-label={s.packageLabel}>
               {s.packages.map((p, i) => (
                 <button key={p.name} type="button" role="radio" aria-checked={form.pkg === i} onClick={() => setForm({ ...form, pkg: i })}
                   className={`group premium-card relative overflow-hidden rounded-2xl border p-5 text-start transition-[border-color,box-shadow,background-color,transform] duration-400 ${form.pkg === i ? "border-[#d98a68] bg-[#d98a68]/[0.12] shadow-[0_9px_22px_-12px_rgba(217,138,104,0.198)]" : "border-white/10 bg-white/[0.02] hover:border-[#d98a68]/60"}`}>
-                  <span aria-hidden="true" className={`absolute end-4 top-4 flex h-6 w-6 items-center justify-center rounded-full border text-[11px] font-bold transition-colors duration-300 ${form.pkg === i ? "border-[#d98a68] bg-[#d98a68] text-white" : "border-white/25 text-transparent group-hover:border-[#d98a68]"}`}>✓</span>
+                  <span aria-hidden="true" className={`absolute end-4 top-4 flex h-6 w-6 items-center justify-center rounded-full border text-[11px] font-bold transition-colors duration-300 ${form.pkg === i ? "border-[#d98a68] bg-[#d98a68] text-[#1c1712]" : "border-white/25 text-transparent group-hover:border-[#d98a68]"}`}>✓</span>
                   <span className="block pe-8 font-bold">{p.name}</span>
                   <span className="mt-1 block text-sm opacity-60">{p.sub}</span>
                   <span className="mt-3 block text-sm font-semibold text-[#d98a68]">{s.delivery}: {p.days}</span>
@@ -214,11 +216,11 @@ export default function Services() {
               ))}
             </div>
           </fieldset>
-          <label className="block text-sm font-semibold tracking-wide sm:col-span-2">{s.projectDetails}<textarea value={form.msg} onChange={(e) => setForm({ ...form, msg: e.target.value })} rows={4} className="mt-2.5 w-full rounded-2xl border border-white/10 bg-white/[0.03] px-5 py-4 text-[#f1e8db] placeholder:text-[#a59788] outline-none transition-[border-color,box-shadow,background-color] duration-300 focus:border-[#d98a68] focus:bg-white/[0.05] focus:shadow-[0_0_0_4px_rgba(217,138,104,0.099),0_7px_20px_-12px_rgba(217,138,104,0.149)] resize-y" placeholder={s.detailsPlaceholder} /></label>
-          <button type="submit" style={{ "--button-fill": "#f1e8db" }} className="fill-button inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-[#d98a68] py-4 text-base font-bold text-white shadow-[0_8px_22px_-8px_rgba(217,138,104,0.223)] transition-transform duration-300 hover:-translate-y-0.5 motion-reduce:transition-none sm:col-span-2"><FillLabel>{s.sendWhatsapp}</FillLabel></button>
+          <label data-reveal="up" className="block text-sm font-semibold tracking-wide sm:col-span-2">{s.projectDetails}<textarea value={form.msg} onChange={(e) => setForm({ ...form, msg: e.target.value })} rows={4} className="mt-2.5 w-full rounded-2xl border border-white/10 bg-white/[0.03] px-5 py-4 text-[#f1e8db] placeholder:text-[#a59788] outline-none transition-[border-color,box-shadow,background-color] duration-300 focus:border-[#d98a68] focus:bg-white/[0.05] focus:shadow-[0_0_0_4px_rgba(217,138,104,0.099),0_7px_20px_-12px_rgba(217,138,104,0.149)] resize-y" placeholder={s.detailsPlaceholder} /></label>
+          <button type="submit" data-reveal="up" style={{ "--button-fill": "#f1e8db" }} className="fill-button inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-[#d98a68] py-4 text-base font-bold text-[#1c1712] shadow-[0_8px_22px_-8px_rgba(217,138,104,0.223)] transition-transform duration-300 hover:-translate-y-0.5 motion-reduce:transition-none sm:col-span-2"><FillLabel>{s.sendWhatsapp}</FillLabel></button>
         </form>
       </section>
-      <p className="mt-10 text-center opacity-60"><Link href="/" className="underline">{s.backHome}</Link></p>
+      <p data-reveal="fade" className="mt-10 text-center opacity-60"><Link href={prefix || "/"} className="underline">{s.backHome}</Link></p>
     </div>
     </main>
     <Footer />

@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { flushSync } from "react-dom";
 
 // English is the default and the fallback: the server renders English, and
@@ -11,7 +12,7 @@ const dict = {
     roleSlash: "/ front-end developer",
     nav: { home: "Home", work: "Work", about: "About", contact: "Contact", services: "Services", cv: "CV", showCv: "Show CV", openToWork: "Open to work", menu: "All pages menu", mainNav: "Main" },
     hero: {
-      intro: "I build interfaces that hold their shape at any width, read cleanly, and load without making people wait. Three projects below, all live.",
+      intro: "I build interfaces that hold their shape at any width, read cleanly, and load without making people wait.",
       downloadCv: "Download CV",
       showCv: "Show CV",
       degree: "Bachelor of Computer Science at SHA Academy, in progress",
@@ -35,7 +36,7 @@ const dict = {
     work: {
       title: "Selected work", count: "Three projects", liveDemo: "Live demo", caseStudy: "Case study",
       source: "Source", sourcePrivate: "Source private", repoPrivate: "The repository is private",
-      more: "More", moreText: "These three are the ones I would show first. The rest, including small experiments, sit on GitHub.",
+      more: "More", moreText: "These are the ones I would show first. The rest, including small experiments, sit on GitHub.",
       liveDemoAria: (t) => `${t} live demo`, caseStudyAria: (t) => `${t} case study`, sourceAria: (t) => `${t} source code`,
       loadingSite: "Loading live site…", livePreviewOf: (t) => `Live preview of ${t}`, loadingPreviewOf: (t) => `Loading live preview of ${t}`,
     },
@@ -92,7 +93,7 @@ const dict = {
     services: {
       eyebrow: "SERVICES",
       h1: "I build fast, professional websites for small businesses and stores in Egypt",
-      lede: "Your website is your shopfront on the internet. I build it fast, premium-looking, and turning visitors into customers over WhatsApp.",
+      lede: "Fast, premium-looking, and built to turn visitors into WhatsApp customers.",
       startWhatsapp: "Start your project on WhatsApp",
       seePackages: "See the packages",
       packagesTitle: "Packages",
@@ -109,6 +110,7 @@ const dict = {
       packageLabel: "Package",
       projectDetails: "Project details", detailsPlaceholder: "Tell me about your project...",
       sendWhatsapp: "Send via WhatsApp",
+      formErrors: { name: "Please enter your name.", phone: "Enter a valid WhatsApp number, e.g. +20 100 123 4567." },
       backHome: "← Back to home",
       waMessage: (name, pkg, msg) => `Hello, I'm ${name || "..."}, interested in the ${pkg} package. ${msg}`,
       packages: [
@@ -119,6 +121,7 @@ const dict = {
       work: [
         ["PRIME STEP", "Bilingual shoe store with cart and WhatsApp ordering", "/primestep-hero.webp", "https://primestep-ashen.vercel.app/en"],
         ["RecipeLab", "Recipe search with favourites and a random dish", "/recipelab-hero.png", "https://recipe-lab-eta.vercel.app/"],
+        ["Bookify", "Book search with a personal saved library", "/bookify-hero.png", "https://bookify-two-psi.vercel.app/"],
       ],
       steps: [
         ["Understanding the project", "We talk about your business, the site's goal and your audience."],
@@ -140,7 +143,7 @@ const dict = {
     roleSlash: "/ مطوّر واجهات أمامية",
     nav: { home: "الرئيسية", work: "الأعمال", about: "عني", contact: "تواصل", services: "الخدمات", cv: "السيرة الذاتية", showCv: "عرض السيرة الذاتية", openToWork: "متاح للعمل", menu: "قائمة كل الصفحات", mainNav: "التنقل الرئيسي" },
     hero: {
-      intro: "أبني واجهات تحافظ على شكلها في أي عرض شاشة، وتُقرأ بوضوح، وتحمّل دون أن تجعل الناس ينتظرون. ثلاثة مشاريع بالأسفل، كلها مباشرة.",
+      intro: "أبني واجهات تحافظ على شكلها في أي عرض شاشة، وتُقرأ بوضوح، وتحمّل دون أن تجعل الناس ينتظرون.",
       downloadCv: "تحميل السيرة الذاتية",
       showCv: "عرض السيرة الذاتية",
       degree: "بكالوريوس علوم الحاسب في أكاديمية SHA، قيد الدراسة",
@@ -164,7 +167,7 @@ const dict = {
     work: {
       title: "أعمال مختارة", count: "ثلاثة مشاريع", liveDemo: "عرض مباشر", caseStudy: "دراسة الحالة",
       source: "الكود", sourcePrivate: "الكود خاص", repoPrivate: "المستودع خاص",
-      more: "المزيد", moreText: "هذه الثلاثة هي ما أعرضه أولاً. الباقي، بما فيه التجارب الصغيرة، موجود على GitHub.",
+      more: "المزيد", moreText: "هذه هي ما أعرضه أولاً. الباقي، بما فيه التجارب الصغيرة، موجود على GitHub.",
       liveDemoAria: (t) => `عرض مباشر لـ ${t}`, caseStudyAria: (t) => `دراسة حالة ${t}`, sourceAria: (t) => `كود ${t}`,
       loadingSite: "جارٍ تحميل الموقع المباشر…", livePreviewOf: (t) => `معاينة مباشرة لـ ${t}`, loadingPreviewOf: (t) => `جارٍ تحميل المعاينة المباشرة لـ ${t}`,
     },
@@ -221,7 +224,7 @@ const dict = {
     services: {
       eyebrow: "خدماتي",
       h1: "أبني مواقع سريعة واحترافية للشركات الصغيرة والمتاجر في مصر",
-      lede: "موقعك هو واجهة شغلك على الإنترنت. أبنيه سريع، شكله premium، ويحوّل الزوار لعملاء عبر واتساب.",
+      lede: "سريع، شكله احترافي، ومبني ليحوّل الزوار لعملاء عبر واتساب.",
       startWhatsapp: "ابدأ مشروعك عبر واتساب",
       seePackages: "شوف الباقات",
       packagesTitle: "الباقات",
@@ -238,6 +241,7 @@ const dict = {
       packageLabel: "الباقة",
       projectDetails: "تفاصيل المشروع", detailsPlaceholder: "احكيلي عن مشروعك...",
       sendWhatsapp: "إرسال عبر واتساب",
+      formErrors: { name: "من فضلك اكتب اسمك.", phone: "اكتب رقم واتساب صحيح، مثل +20 100 123 4567." },
       backHome: "العودة للرئيسية →",
       waMessage: (name, pkg, msg) => `السلام عليكم، أنا ${name || "..."}، مهتم بباقة ${pkg}. ${msg}`,
       packages: [
@@ -248,6 +252,7 @@ const dict = {
       work: [
         ["PRIME STEP", "متجر أحذية ثنائي اللغة مع سلة وطلب واتساب", "/primestep-hero.webp", "https://primestep-ashen.vercel.app/en"],
         ["RecipeLab", "بحث وصفات مع مفضلة وطبق عشوائي", "/recipelab-hero.png", "https://recipe-lab-eta.vercel.app/"],
+        ["Bookify", "بحث كتب مع مكتبة شخصية محفوظة", "/bookify-hero.png", "https://bookify-two-psi.vercel.app/"],
       ],
       steps: [
         ["فهم المشروع", "نتكلم عن نشاطك وهدف الموقع والجمهور المستهدف."],
@@ -266,7 +271,7 @@ const dict = {
   },
 };
 
-const LangContext = createContext({ lang: "en", setLang: () => {}, t: dict.en });
+const LangContext = createContext({ lang: "en", setLang: () => {}, t: dict.en, prefix: "" });
 
 // Cream wind streaks trailing behind the sweep line. Deterministic so server
 // and client render the same field. Positions are in vw/vh so the field
@@ -295,12 +300,19 @@ const windParticles = (() => {
 })();
 
 export function LangProvider({ children }) {
+  const pathname = usePathname();
   const [lang, setLangState] = useState("en");
   const langRef = useRef("en");
   const animatingRef = useRef(false);
   const fxRef = useRef(null);
 
   useEffect(() => {
+    // /ar routes are the Arabic address (hreflang pair of the English one).
+    if (window.location.pathname === "/ar" || window.location.pathname.startsWith("/ar/")) {
+      langRef.current = "ar";
+      setLangState("ar");
+      return;
+    }
     try {
       const saved = window.localStorage.getItem("portfolio-lang");
       if (saved === "ar" || saved === "en") {
@@ -327,11 +339,18 @@ export function LangProvider({ children }) {
     } catch {}
   };
 
+  const syncUrl = (next) => {
+    const path = window.location.pathname.replace(/^\/ar(?=\/|$)/, "") || "/";
+    const target = next === "ar" ? (path === "/" ? "/ar" : `/ar${path}`) : path;
+    window.history.replaceState(null, "", target + window.location.search + window.location.hash);
+  };
+
   const setLang = (next) => {
     if (next === langRef.current || animatingRef.current) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced || document.visibilityState !== "visible") {
       applyLang(next);
+      syncUrl(next);
       return;
     }
     // Manual clone sweep: view-transition snapshot capture paused ~400ms
@@ -393,6 +412,7 @@ export function LangProvider({ children }) {
       // Sync the reveal to the line, which started a frame earlier.
       if (lineAnim) clipAnim.currentTime = lineAnim.currentTime;
       const done = () => {
+        syncUrl(next);
         wrap.remove();
         fx?.classList.remove("is-armed", "is-rtl");
         lineAnim?.cancel();
@@ -404,7 +424,7 @@ export function LangProvider({ children }) {
   };
 
   return (
-    <LangContext.Provider value={{ lang, setLang, t: dict[lang] || dict.en }}>
+    <LangContext.Provider value={{ lang, setLang, t: dict[lang] || dict.en, prefix: lang === "ar" ? "/ar" : "" }}>
       {children}
       <div ref={fxRef} className="lang-sweep-fx" aria-hidden="true">
        <div className="lang-sweep-inner">

@@ -5,7 +5,8 @@ import Hero from "../components/Hero";
 import Work from "../components/Work";
 
 export const metadata = {
-  alternates: { canonical: "/" },
+  title: "Abdallah Ayman | Front-End Developer",
+  alternates: { canonical: "/", languages: { en: "/", ar: "/ar", "x-default": "/" } },
 };
 
 export default function Home() {

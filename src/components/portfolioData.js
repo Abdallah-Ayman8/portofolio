@@ -46,7 +46,7 @@ export const projects = [
     image: "/bookify-hero.png",
     badge: "Search · Save · Discover",
     badgeAr: "بحث · حفظ · اكتشاف",
-    demoUrl: "https://bookify-two-psi.vercel.app/search",
+    demoUrl: "https://bookify-two-psi.vercel.app/",
     sourceUrl: "https://github.com/Abdallah-Ayman8/Bookify",
     descriptionAr:
       "ابحث عن الكتب عبر Google Books API واحتفظ بمكتبة شخصية تبقى بعد تحديث الصفحة. الكتب المحفوظة تعيش في التخزين المحلي.",

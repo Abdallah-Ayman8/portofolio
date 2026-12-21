@@ -20,12 +20,21 @@ export default function LivePreview({
   const wrapRef = useRef(null);
   const [loaded, setLoaded] = useState(false);
   const [gaveUp, setGaveUp] = useState(false);
-  const [scale, setScale] = useState(0.45);
+  const [frame, setFrame] = useState({ scale: 0.45, width: 1280, height: 853 });
 
   useEffect(() => {
     const el = wrapRef.current;
     if (!el) return;
-    const update = () => setScale(el.clientWidth / 1280);
+    const update = () => {
+      const cw = el.clientWidth;
+      const ch = el.clientHeight || cw * 0.66;
+      // Narrow card (phone): render the site at a tablet-ish viewport
+      // instead of full desktop, so preview text stays readable rather
+      // than shrinking 1280px into ~340px. Card size itself unchanged.
+      const width = cw < 480 ? 720 : cw < 700 ? 960 : 1280;
+      const scale = cw / width;
+      setFrame({ scale, width, height: Math.ceil(ch / scale) });
+    };
     update();
     const ro = new ResizeObserver(update);
     ro.observe(el);
@@ -40,7 +49,7 @@ export default function LivePreview({
   }, []);
 
   return (
-    <div ref={wrapRef} dir="ltr" className="absolute inset-0 overflow-hidden bg-[#171310]">
+    <div ref={wrapRef} dir="ltr" className="absolute inset-0 overflow-hidden bg-[#241d17]">
       {poster && (
         <Image
           src={poster}
@@ -58,9 +67,9 @@ export default function LivePreview({
         onLoad={() => setLoaded(true)}
         className="absolute left-0 top-0 origin-top-left border-0"
         style={{
-          width: 1280,
-          height: 853,
-          transform: `scale(${scale})`,
+          width: frame.width,
+          height: frame.height,
+          transform: `scale(${frame.scale})`,
           opacity: loaded ? 1 : 0,
           transition: "opacity .5s ease",
         }}
@@ -71,7 +80,7 @@ export default function LivePreview({
           role="status"
           aria-label={t.work.loadingPreviewOf(title)}
         >
-          <span className="h-8 w-8 animate-spin rounded-full border-2 border-[#413830] border-t-[#d98a68] motion-reduce:animate-none" />
+          <span className="h-8 w-8 animate-spin rounded-full border-2 border-[#4a3e34] border-t-[#d98a68] motion-reduce:animate-none" />
           <span className="mono-label text-[10px]">{t.work.loadingSite}</span>
         </div>
       )}
