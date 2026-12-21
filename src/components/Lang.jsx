@@ -1,6 +1,7 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 
 // English is the default and the fallback: the server renders English, and
 // Arabic only appears once the visitor picks it (or returns with it saved).
@@ -267,13 +268,45 @@ const dict = {
 
 const LangContext = createContext({ lang: "en", setLang: () => {}, t: dict.en });
 
+// Cream wind streaks trailing behind the sweep line. Deterministic so server
+// and client render the same field. Positions are in vw/vh so the field
+// scales with the screen: the line's top sits at 60vw in the overlay snapshot
+// and slants back 35vw by the bottom, and each streak ends just behind it.
+const windParticles = (() => {
+  let seed = 42;
+  const rand = () => {
+    seed = (seed * 1664525 + 1013904223) % 4294967296;
+    return seed / 4294967296;
+  };
+  return Array.from({ length: 90 }, () => {
+    const top = rand() * 100;
+    const len = 3 + rand() * 8;
+    const offset = 1 + rand() * 15;
+    const lineX = 60 - 0.35 * top;
+    return {
+      top,
+      len,
+      left: lineX - offset - len,
+      opacity: 0.15 + rand() * 0.6,
+      height: rand() < 0.3 ? 3 : rand() < 0.6 ? 2 : 1,
+      tilt: -4 - rand() * 8,
+    };
+  }).filter((p) => p.left > -2);
+})();
+
 export function LangProvider({ children }) {
   const [lang, setLangState] = useState("en");
+  const langRef = useRef("en");
+  const animatingRef = useRef(false);
+  const fxRef = useRef(null);
 
   useEffect(() => {
     try {
       const saved = window.localStorage.getItem("portfolio-lang");
-      if (saved === "ar" || saved === "en") setLangState(saved);
+      if (saved === "ar" || saved === "en") {
+        langRef.current = saved;
+        setLangState(saved);
+      }
     } catch {}
   }, []);
 
@@ -282,16 +315,71 @@ export function LangProvider({ children }) {
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
   }, [lang]);
 
-  const setLang = (next) => {
+  const applyLang = (next) => {
+    langRef.current = next;
+    // Set dir/lang synchronously so a view-transition snapshot taken right
+    // after this call already shows the flipped layout.
+    document.documentElement.lang = next;
+    document.documentElement.dir = next === "ar" ? "rtl" : "ltr";
     setLangState(next);
     try {
       window.localStorage.setItem("portfolio-lang", next);
     } catch {}
   };
 
+  const setLang = (next) => {
+    if (next === langRef.current || animatingRef.current) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced || document.visibilityState !== "visible") {
+      applyLang(next);
+      return;
+    }
+    if (typeof document.startViewTransition === "function") {
+      animatingRef.current = true;
+      // Arm the line/wind overlay so it is captured in the snapshot; it is
+      // off-screen in the page itself and only moves as a snapshot.
+      fxRef.current?.classList.add("is-armed");
+      const transition = document.startViewTransition(() => {
+        flushSync(() => applyLang(next));
+      });
+      const done = () => {
+        fxRef.current?.classList.remove("is-armed");
+        animatingRef.current = false;
+      };
+      transition.finished.then(done, done);
+      return;
+    }
+    // Fallback where view transitions are unsupported: a short fade.
+    animatingRef.current = true;
+    document.documentElement.classList.add("lang-fading");
+    window.setTimeout(() => {
+      applyLang(next);
+      document.documentElement.classList.remove("lang-fading");
+      animatingRef.current = false;
+    }, 170);
+  };
+
   return (
     <LangContext.Provider value={{ lang, setLang, t: dict[lang] || dict.en }}>
       {children}
+      <div ref={fxRef} className="lang-sweep-fx" aria-hidden="true">
+        <span className="lang-sweep-glow" />
+        {windParticles.map((p, i) => (
+          <span
+            key={i}
+            className="lang-sweep-particle"
+            style={{
+              top: `${p.top}vh`,
+              left: `${p.left}vw`,
+              width: `${p.len}vw`,
+              height: `${p.height}px`,
+              opacity: p.opacity,
+              transform: `rotate(${p.tilt}deg)`,
+            }}
+          />
+        ))}
+        <span className="lang-sweep-line" />
+      </div>
     </LangContext.Provider>
   );
 }
