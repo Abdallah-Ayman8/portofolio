@@ -29,8 +29,8 @@ export default function Work() {
 
       <div className="grid grid-cols-1 gap-[34px] sm:grid-cols-2 sm:gap-x-[42px] sm:gap-y-[42px]">
         {projects.map((project) => (
-          <article key={project.title} className="flex flex-col">
-            <div className="relative aspect-[3/2] overflow-hidden border border-[#2b2521] bg-[#0b0806]">
+          <article key={project.title} data-reveal className="group premium-card flex flex-col rounded-[4px] p-2 -m-2">
+            <div className="card-shine relative aspect-[3/2] overflow-hidden border border-[#2b2521] bg-[#0b0806] transition-[border-color] duration-500 group-hover:border-[#ff6a2b]/60">
               {project.demoUrl ? (
                 <LivePreview
                   src={project.demoUrl}

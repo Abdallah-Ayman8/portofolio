@@ -336,12 +336,22 @@ export function LangProvider({ children }) {
     }
     if (typeof document.startViewTransition === "function") {
       animatingRef.current = true;
-      // Arm the line/wind overlay so it is captured in the snapshot; it is
-      // off-screen in the page itself and only moves as a snapshot.
-      fxRef.current?.classList.add("is-armed");
+      // The overlay must NOT be armed in the live page before the transition:
+      // the browser paints it while capturing the old snapshot, so the line
+      // showed once standing still, then again sweeping (the double-line
+      // flicker). Arm it inside the callback instead — the old snapshot has
+      // no line, the new snapshot carries it, and the page stays stable
+      // until the single sweep passes.
       const transition = document.startViewTransition(() => {
+        fxRef.current?.classList.add("is-armed");
         flushSync(() => applyLang(next));
       });
+      // Once the snapshots are ready the live page is hidden behind them, so
+      // disarm immediately: nothing can flash when the transition ends.
+      transition.ready.then(
+        () => fxRef.current?.classList.remove("is-armed"),
+        () => fxRef.current?.classList.remove("is-armed"),
+      );
       const done = () => {
         fxRef.current?.classList.remove("is-armed");
         animatingRef.current = false;

@@ -246,6 +246,16 @@ html[dir="rtl"] h3 {
   z-index: 10;
 }
 
+/* Default view-transition blending is plus-lighter, which brightens where
+   old and new snapshots overlap — a visible wash/flicker. Normal blending
+   keeps the page perfectly stable under the sweep. */
+::view-transition-old(root),
+::view-transition-new(root),
+::view-transition-old(lang-sweep),
+::view-transition-new(lang-sweep) {
+  mix-blend-mode: normal;
+}
+
 ::view-transition-old(root) {
   animation: none;
   opacity: 1;
@@ -315,4 +325,49 @@ body {
   body {
     transition: none;
   }
+}
+
+/* --- Premium cards + UX polish --- */
+html { scroll-padding-top: 96px; }
+::selection { background: #ff6a2b; color: #fff7ed; }
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #0f0b09; }
+::-webkit-scrollbar-thumb { background: #3a2a20; border-radius: 999px; border: 2px solid #0f0b09; }
+::-webkit-scrollbar-thumb:hover { background: #ff6a2b; }
+
+.premium-card {
+  cursor: pointer;
+  transition: transform 520ms cubic-bezier(0.22,0.61,0.36,1), box-shadow 520ms cubic-bezier(0.22,0.61,0.36,1), border-color 520ms;
+  will-change: transform;
+}
+@media (hover: hover) {
+  .premium-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 28px 56px -24px rgba(255,106,43,0.45), 0 0 0 1px rgba(255,106,43,0.35), 0 18px 44px -18px rgba(0,0,0,0.8);
+  }
+}
+/* Shine sweep across a card's media on hover */
+.card-shine { position: relative; }
+.card-shine::after {
+  content: ""; position: absolute; inset: 0; z-index: 20; pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgba(255,243,214,0.16) 48%, rgba(255,255,255,0.28) 52%, transparent 65%);
+  transform: translateX(-130%); transition: transform 900ms cubic-bezier(0.22,0.61,0.36,1);
+}
+@media (hover: hover) {
+  .group:hover .card-shine::after, .premium-card:hover .card-shine::after { transform: translateX(130%); }
+}
+html[dir="rtl"] .card-shine::after { transform: translateX(130%); }
+@media (hover: hover) {
+  html[dir="rtl"] .group:hover .card-shine::after, html[dir="rtl"] .premium-card:hover .card-shine::after { transform: translateX(-130%); }
+}
+
+/* Scroll reveal (armed by ScrollUx only when JS + motion allow) */
+html.js-reveal [data-reveal] { opacity: 0; transform: translateY(26px); transition: opacity 760ms cubic-bezier(0.22,0.61,0.36,1), transform 760ms cubic-bezier(0.22,0.61,0.36,1); }
+html.js-reveal [data-reveal].is-in { opacity: 1; transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) {
+  .premium-card, .card-shine::after { transition: none; }
+  html.js-reveal [data-reveal] { opacity: 1; transform: none; transition: none; }
+}
+@media (hover: hover) {
+  html.js-reveal [data-reveal].is-in.premium-card:hover { transform: translateY(-5px); }
 }

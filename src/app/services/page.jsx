@@ -78,7 +78,7 @@ export default function Services() {
           {s.packages.map((p, i) => (
             <div key={p.name} style={{ transitionDelay: `${i * 120}ms` }} className={revealCls(packagesIn)}>
             <article
-              className={`group relative flex h-full flex-col overflow-hidden rounded-3xl border p-7 transition-[transform,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,0.61,0.36,1)] hover:-translate-y-2 hover:border-[#ff6a2b]/70 hover:shadow-[0_24px_50px_-20px_rgba(255,106,43,0.45)] motion-reduce:transition-none ${i === 1 ? "border-[#ff6a2b] bg-gradient-to-b from-[#ff6a2b]/[0.14] via-[#ff6a2b]/[0.05] to-transparent shadow-[0_20px_50px_-24px_rgba(255,106,43,0.65)] md:-translate-y-3 md:hover:-translate-y-5" : "bg-white/[0.02]"}`}
+              onClick={() => { setForm({ ...form, pkg: i }); document.getElementById("contact-form")?.scrollIntoView({ behavior: "smooth" }); }} className={`group premium-card relative flex h-full flex-col overflow-hidden rounded-3xl border p-7 transition-[transform,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,0.61,0.36,1)] hover:-translate-y-2 hover:border-[#ff6a2b]/70 hover:shadow-[0_24px_50px_-20px_rgba(255,106,43,0.45)] motion-reduce:transition-none ${i === 1 ? "border-[#ff6a2b] bg-gradient-to-b from-[#ff6a2b]/[0.14] via-[#ff6a2b]/[0.05] to-transparent shadow-[0_20px_50px_-24px_rgba(255,106,43,0.65)] md:-translate-y-3 md:hover:-translate-y-5" : "bg-white/[0.02]"}`}
             >
               <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-[#ff6a2b] to-[#ffb38f] transition-transform duration-500 ease-out group-hover:scale-x-100 rtl:origin-right motion-reduce:transition-none" />
               {i === 1 && <span className="absolute -top-0 start-6 rounded-b-2xl bg-[#ff6a2b] px-3 py-1.5 text-xs font-bold text-white shadow-[0_8px_24px_-8px_rgba(255,106,43,0.9)]">{s.mostRequested}</span>}
@@ -98,8 +98,8 @@ export default function Services() {
         <div className="mt-8 grid gap-5 md:grid-cols-2">
           {s.work.map(([title, d, img, href], i) => (
             <div key={title} style={{ transitionDelay: `${i * 140}ms` }} className={revealCls(workIn)}>
-              <a href={href} target="_blank" rel="noreferrer" className="group block h-full overflow-hidden rounded-3xl border bg-white/[0.02] transition-[transform,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,0.61,0.36,1)] hover:-translate-y-2 hover:border-[#ff6a2b]/70 hover:shadow-[0_28px_56px_-24px_rgba(255,106,43,0.5)] motion-reduce:transition-none">
-                <span className="relative block overflow-hidden">
+              <a href={href} target="_blank" rel="noreferrer" className="group premium-card block h-full overflow-hidden rounded-3xl border bg-white/[0.02] transition-[transform,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,0.61,0.36,1)] hover:-translate-y-2 hover:border-[#ff6a2b]/70 hover:shadow-[0_28px_56px_-24px_rgba(255,106,43,0.5)] motion-reduce:transition-none">
+                <span className="card-shine relative block overflow-hidden">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={img} alt={title} className="aspect-[16/10] w-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.22,0.61,0.36,1)] group-hover:scale-[1.06] motion-reduce:transition-none" />
                   <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#0f0b09]/85 via-[#0f0b09]/10 to-transparent opacity-70 transition-opacity duration-500 group-hover:opacity-100" />
@@ -128,7 +128,7 @@ export default function Services() {
           <ol className="relative grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
             {s.steps.map(([title, d], i) => (
               <li key={title} style={{ transitionDelay: `${i * 160}ms` }} className={revealCls(processIn)}>
-                <div className="group relative flex h-full flex-col overflow-hidden rounded-3xl border bg-[#171310]/80 p-6 pt-5 transition-[transform,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,0.61,0.36,1)] hover:-translate-y-2 hover:border-[#ff6a2b]/70 hover:shadow-[0_24px_48px_-22px_rgba(255,106,43,0.55)] motion-reduce:transition-none">
+                <div className="group premium-card relative flex h-full flex-col overflow-hidden rounded-3xl border bg-[#171310]/80 p-6 pt-5 transition-[transform,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,0.61,0.36,1)] hover:-translate-y-2 hover:border-[#ff6a2b]/70 hover:shadow-[0_24px_48px_-22px_rgba(255,106,43,0.55)] motion-reduce:transition-none">
                   <span aria-hidden="true" className="pointer-events-none absolute -end-6 -top-8 select-none font-mono text-[6rem] font-bold leading-none text-white/[0.04] transition-colors duration-500 group-hover:text-[#ff6a2b]/[0.09]">{i + 1}</span>
                   <span className="relative z-10 flex h-14 w-14 items-center justify-center rounded-2xl border border-[#ff6a2b]/50 bg-[#0f0b09] font-mono text-2xl font-bold text-[#ff6a2b] shadow-[0_0_0_6px_rgba(15,11,9,0.9)] transition-[background-color,color,transform] duration-500 group-hover:-translate-y-1 group-hover:rotate-3 group-hover:bg-[#ff6a2b] group-hover:text-white motion-reduce:transition-none">
                     {String(i + 1).padStart(2, "0")}
@@ -149,7 +149,7 @@ export default function Services() {
           {s.faqs.map(([q, a], i) => {
             const open = openFaq === i;
             return (
-              <div key={q} className="rounded-2xl border p-5">
+              <div key={q} className="premium-card rounded-2xl border p-5 transition-[border-color,box-shadow] duration-500 hover:border-[#ff6a2b]/60">
                 <button
                   type="button"
                   onClick={() => setOpenFaq(open ? null : i)}
