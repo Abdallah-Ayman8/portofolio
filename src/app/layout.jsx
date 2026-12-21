@@ -1,6 +1,7 @@
 import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import PrefetchRoutes from "../components/PrefetchRoutes";
+import { LangProvider } from "../components/Lang";
 
 const inter = Inter({
   variable: "--font-sans",
@@ -62,7 +63,7 @@ export default function RootLayout({ children }) {
       className={`${inter.variable} ${jetbrains.variable} h-full antialiased`}
     >
       <body className="min-h-full bg-[#0f0b09] font-[family-name:var(--font-sans)] text-[#f4eee6]">
-        {children}
+        <LangProvider>{children}</LangProvider>
         <PrefetchRoutes />
       </body>
     </html>

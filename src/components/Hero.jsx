@@ -1,29 +1,18 @@
+"use client";
+
 import CardAction from "./CardAction";
+import { useLang } from "./Lang";
 import { availability } from "./portfolioData";
 
 const cvButton =
   "card-button fill-button btn-mono inline-flex min-h-11 items-center rounded-full border border-[#f4eee6] px-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff6a2b]";
 
-const spec = [
-  ["Based", "Qalyub, Egypt"],
-  ["Status", "Open to junior roles and freelance"],
-  ["Experience", "EagleHit, junior React front-end developer, 2026"],
-  ...(availability.arrangement ? [["Work mode", availability.arrangement]] : []),
-  ...(availability.startDate ? [["Available", availability.startDate]] : []),
-  [
-    "Stack",
-    "HTML · CSS · JavaScript · TypeScript · React · Next.js · Tailwind CSS · Redux Toolkit · Axios · REST APIs · React Hook Form · Formik · Yup · MUI · shadcn/ui · Git · GitHub",
-  ],
-  ["Languages", "English · Arabic"],
-];
 
-const strip = [
-  ["Focus", "React, Next.js, Tailwind CSS"],
-  ["Work", "Junior front-end roles, freelance"],
-  ["Contact", "Email or WhatsApp, answered within a day"],
-];
 
 export default function Hero() {
+  const { t } = useLang();
+  const spec = t.hero.spec;
+  const strip = t.hero.strip;
   return (
     <section
       id="about"
@@ -36,12 +25,10 @@ export default function Hero() {
               Abdallah Ayman<span className="text-[#ff6a2b]">.</span>
             </h1>
             <p className="mt-2.5 text-[17px] tracking-[-.012em] text-[#a89a90] sm:text-[clamp(1.125rem,2vw,1.55rem)]">
-              Front-end developer
+              {t.role}
             </p>
             <p className="mt-6 max-w-[54ch] text-[16px] leading-[1.6] text-[#a89a90] sm:mt-7 sm:text-[18px]">
-              I build interfaces that hold their shape at any width, read
-              cleanly, and load without making people wait. Three projects
-              below, all live.
+              {t.hero.intro}
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-2.5">
               <CardAction
@@ -49,19 +36,19 @@ export default function Hero() {
                 href="/Abdallah-Ayman-CV.pdf?v=2"
                 download="Abdallah Ayman | Front-End Developer.pdf"
               >
-                Download CV<span aria-hidden="true"> ↓</span>
+                {t.hero.downloadCv}<span aria-hidden="true"> ↓</span>
               </CardAction>
               <CardAction className={cvButton} href="/cv">
-                Show CV<span aria-hidden="true"> →</span>
+                {t.hero.showCv}<span aria-hidden="true"> →</span>
               </CardAction>
             </div>
           </div>
 
           <div className="lg:pt-2">
             <p className="text-[14.5px] leading-[1.6] text-[#a89a90]">
-              Bachelor of Computer Science at SHA Academy, in progress
-              {availability.graduating ? `, graduating ${availability.graduating}` : ""}.
-              Working in React, Next.js and Tailwind CSS.
+              {t.hero.degree}
+              {availability.graduating ? t.hero.graduating(availability.graduating) : ""}
+              {t.hero.degreeTail}
             </p>
             <dl className="mt-4">
               {spec.map(([key, value]) => (
@@ -70,7 +57,7 @@ export default function Hero() {
                   className="grid grid-cols-[88px_minmax(0,1fr)] items-baseline gap-3 border-t border-[#2b2521] py-2.5 font-[family-name:var(--font-mono)] text-[11.5px] leading-[1.5] last:border-b"
                 >
                   <dt className="mono-label text-[10.5px]">{key}</dt>
-                  <dd>{value}</dd>
+                  <dd dir="auto">{value}</dd>
                 </div>
               ))}
             </dl>

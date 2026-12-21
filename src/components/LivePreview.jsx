@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { useLang } from "./Lang";
 
 // The preview is a picture of the live site, not a window into it: the frame
 // never takes the pointer or the keyboard, and one real link over the whole
@@ -15,6 +16,7 @@ export default function LivePreview({
   poster,
   eager = false,
 }) {
+  const { t } = useLang();
   const wrapRef = useRef(null);
   const [loaded, setLoaded] = useState(false);
   const [gaveUp, setGaveUp] = useState(false);
@@ -38,7 +40,7 @@ export default function LivePreview({
   }, []);
 
   return (
-    <div ref={wrapRef} className="absolute inset-0 overflow-hidden bg-[#0b0806]">
+    <div ref={wrapRef} dir="ltr" className="absolute inset-0 overflow-hidden bg-[#0b0806]">
       {poster && (
         <Image
           src={poster}
@@ -51,7 +53,7 @@ export default function LivePreview({
       )}
       <iframe
         src={src}
-        title={`Live preview of ${title}`}
+        title={t.work.livePreviewOf(title)}
         loading="lazy"
         onLoad={() => setLoaded(true)}
         className="absolute left-0 top-0 origin-top-left border-0"
@@ -67,10 +69,10 @@ export default function LivePreview({
         <div
           className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-[#0f0b09]/70"
           role="status"
-          aria-label={`Loading live preview of ${title}`}
+          aria-label={t.work.loadingPreviewOf(title)}
         >
           <span className="h-8 w-8 animate-spin rounded-full border-2 border-[#3a332e] border-t-[#ff6a2b] motion-reduce:animate-none" />
-          <span className="mono-label text-[10px]">Loading live site…</span>
+          <span className="mono-label text-[10px]">{t.work.loadingSite}</span>
         </div>
       )}
     </div>

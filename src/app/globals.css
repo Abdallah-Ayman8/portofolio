@@ -173,3 +173,19 @@ a:focus-visible {
     transition: none;
   }
 }
+
+/* Arabic: letter-spacing breaks letter joining, and the mono font has no
+   Arabic glyphs, so labels fall back to the sans stack without tracking. */
+html[dir="rtl"] .mono-label,
+html[dir="rtl"] .btn-mono,
+html[dir="rtl"] .mono-note {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+html[dir="rtl"] h1,
+html[dir="rtl"] h2,
+html[dir="rtl"] h3 {
+  letter-spacing: 0;
+}

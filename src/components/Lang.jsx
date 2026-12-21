@@ -1,0 +1,301 @@
+"use client";
+
+import { createContext, useContext, useEffect, useState } from "react";
+
+// English is the default and the fallback: the server renders English, and
+// Arabic only appears once the visitor picks it (or returns with it saved).
+const dict = {
+  en: {
+    role: "Front-end developer",
+    roleSlash: "/ front-end developer",
+    nav: { home: "Home", work: "Work", about: "About", contact: "Contact", services: "Services", cv: "CV", showCv: "Show CV", openToWork: "Open to work", menu: "All pages menu", mainNav: "Main" },
+    hero: {
+      intro: "I build interfaces that hold their shape at any width, read cleanly, and load without making people wait. Three projects below, all live.",
+      downloadCv: "Download CV",
+      showCv: "Show CV",
+      degree: "Bachelor of Computer Science at SHA Academy, in progress",
+      graduating: (y) => `, graduating ${y}`,
+      degreeTail: ". Working in React, Next.js and Tailwind CSS.",
+      spec: [
+        ["Based", "Qalyub, Egypt"],
+        ["Status", "Open to junior roles and freelance"],
+        ["Experience", "EagleHit, junior React front-end developer, 2026"],
+        ["Work mode", "Remote only"],
+        ["Available", "Immediately"],
+        ["Stack", "HTML · CSS · JavaScript · TypeScript · React · Next.js · Tailwind CSS · Redux Toolkit · Axios · REST APIs · React Hook Form · Formik · Yup · MUI · shadcn/ui · Git · GitHub"],
+        ["Languages", "English · Arabic"],
+      ],
+      strip: [
+        ["Focus", "React, Next.js, Tailwind CSS"],
+        ["Work", "Junior front-end roles, freelance"],
+        ["Contact", "Email or WhatsApp, answered within a day"],
+      ],
+    },
+    work: {
+      title: "Selected work", count: "Three projects", liveDemo: "Live demo", caseStudy: "Case study",
+      source: "Source", sourcePrivate: "Source private", repoPrivate: "The repository is private",
+      more: "More", moreText: "These three are the ones I would show first. The rest, including small experiments, sit on GitHub.",
+      liveDemoAria: (t) => `${t} live demo`, caseStudyAria: (t) => `${t} case study`, sourceAria: (t) => `${t} source code`,
+      loadingSite: "Loading live site…", livePreviewOf: (t) => `Live preview of ${t}`, loadingPreviewOf: (t) => `Loading live preview of ${t}`,
+    },
+    contact: {
+      title: "Let's talk", email: "Email", whatsapp: "WhatsApp", github: "GitHub", linkedin: "LinkedIn",
+      note: "// No form here. Each row opens your own mail or chat app, and I answer within a day.",
+    },
+    footer: { left: "Abdallah Ayman · Front-end developer", right: "Built with Next.js and Tailwind CSS" },
+    caseStudy: { back: "Selected work", liveDemo: "Live demo", source: "Source", sourcePrivate: "Source private", repoPrivate: "The repository is private", allWork: "All work" },
+    notFound: {
+      title: "This page isn't here",
+      text: "The link may be old, or the address mistyped. The work and the contact details are still where they were.",
+      seeWork: "See the work", contact: "Contact",
+    },
+    cv: {
+      downloadPdf: "Download PDF",
+      downloadNote: "One page, A4. This is the file to attach to an application.",
+      profile: "Profile",
+      profileText: "Front-end developer focused on building clean, responsive web interfaces with React, Next.js, TypeScript and Tailwind CSS, alongside a Bachelor of Computer Science degree (in progress) at SHA Academy. Comfortable across the front-end stack: component-driven architecture, state management with Redux Toolkit, REST API integration with Axios, form handling and validation with React Hook Form, Formik and Yup, and UI built on Material UI and shadcn/ui, with Git and GitHub for version control. Hands-on experience shipping and deploying live projects to Vercel.",
+      education: "Education", degree: "Bachelor of Computer Science", inProgress: "(In Progress)",
+      skills: "Skills",
+      skillRows: [
+        ["Languages & frameworks", "HTML, CSS, JavaScript, TypeScript, React.js, Next.js, Tailwind CSS"],
+        ["State & data", "Redux Toolkit, Axios, REST APIs"],
+        ["Forms & validation", "React Hook Form, Formik, Yup"],
+        ["UI libraries", "Material UI (MUI), shadcn/ui, Tailwind CSS"],
+        ["Tools", "Git, GitHub"],
+        ["Soft skills", "Communication, problem-solving, teamwork, adaptability"],
+      ],
+      experience: "Experience",
+      jobTitle: "EagleHit — Junior React Front-End Developer",
+      jobBullet: "Built a real estate web app with React, Tailwind CSS, Redux Toolkit, axios, yup and formik.",
+      projects: "Projects", threeProjects: "Three projects",
+      liveOnVercel: "Live on Vercel", liveDemo: "Live demo", source: "Source", sourcePrivate: "Source private",
+      references: "References", referenceRole: ", Software Engineer and Founder of Inorva",
+      getInTouch: "Get in touch",
+      availabilityLine: "Remote only, available immediately.",
+      email: "Email", phone: "Phone",
+      projectLines: {
+        primestep: [
+          "Bilingual storefront for a footwear shop in Egypt, in English and Arabic with a right-to-left layout.",
+          "Size selection, a cart and a WhatsApp checkout, deployed live on Vercel.",
+        ],
+        recipelab: [
+          "Front-end web application for browsing and managing recipes, built with a focus on clean UI and responsive layout.",
+          "Deployed live on Vercel, demonstrating an end-to-end build and deployment workflow.",
+        ],
+        bookify: [
+          "Front-end application for discovering and organizing books, built as a React component-driven project.",
+          "Deployed live on Vercel.",
+        ],
+      },
+    },
+    services: {
+      eyebrow: "SERVICES · خدماتي",
+      h1: "I build fast, professional websites for small businesses and stores in Egypt",
+      lede: "Your website is your shopfront on the internet. I build it fast, premium-looking, and turning visitors into customers over WhatsApp.",
+      startWhatsapp: "Start your project on WhatsApp",
+      seePackages: "See the packages",
+      packagesTitle: "Packages",
+      packagesNote: "Pricing depends on what your project needs — talk to me and we agree it together.",
+      mostRequested: "Most requested",
+      delivery: "Delivery",
+      orderPackage: "Order this package",
+      workTitle: "Real work",
+      howTitle: "How we work",
+      faqTitle: "Frequently asked questions",
+      formTitle: "Ready to start your project?",
+      fullName: "Full name", namePlaceholder: "Your name",
+      whatsappNumber: "WhatsApp number",
+      packageLabel: "Package",
+      projectDetails: "Project details", detailsPlaceholder: "Tell me about your project...",
+      sendWhatsapp: "Send via WhatsApp",
+      backHome: "← Back to home",
+      waMessage: (name, pkg, msg) => `Hello, I'm ${name || "..."}, interested in the ${pkg} package. ${msg}`,
+      packages: [
+        { name: "Landing Page", sub: "صفحة هبوط", days: "4–5 working days", feats: ["One professional page for your product or service", "Responsive design for every screen", "Direct WhatsApp button for orders", "Fast loading and basic SEO"] },
+        { name: "Business Website", sub: "موقع شركة متكامل", days: "7–10 working days", feats: ["Multiple pages: about, services, contact", "Arabic and English with full RTL support", "Dashboard to edit content yourself", "Light and dark mode"] },
+        { name: "Online Store", sub: "متجر إلكتروني", days: "12–16 working days", feats: ["Products, categories, search and filters", "Cart and ordering over WhatsApp", "Cash on delivery", "Dashboard for products and prices"] },
+      ],
+      work: [
+        ["PRIME STEP", "Bilingual shoe store with cart and WhatsApp ordering", "/primestep-hero.webp", "https://primestep-ashen.vercel.app/en"],
+        ["RecipeLab", "Recipe search with favourites and a random dish", "/recipelab-hero.png", "https://recipe-lab-eta.vercel.app/"],
+      ],
+      steps: [
+        ["Understanding the project", "We talk about your business, the site's goal and your audience."],
+        ["Agreement and plan", "We agree the pages, features, timeline and price before starting."],
+        ["Interface design", "You see the design and request changes before any code."],
+        ["Development and speed", "Building the site with modern tech and testing on every screen."],
+        ["Launch and support", "Publishing the site and following up with you after launch."],
+      ],
+      faqs: [
+        ["Is the price including domain and hosting?", "The final price is agreed based on your needs, and I help you pick the right domain and hosting."],
+        ["How does payment work?", "A deposit on agreement and the rest on launch, by whichever method suits you."],
+        ["Will the site be in Arabic and English?", "Yes, I build bilingual sites with full Arabic RTL support."],
+        ["Is there support after launch?", "Yes, follow-up and small changes after launch, with maintenance plans as needed."],
+      ],
+    },
+  },
+  ar: {
+    role: "Front-end developer",
+    roleSlash: "/ front-end developer",
+    nav: { home: "Home", work: "Work", about: "About", contact: "Contact", services: "Services", cv: "CV", showCv: "Show CV", openToWork: "Open to work", menu: "قائمة كل الصفحات", mainNav: "Main" },
+    hero: {
+      intro: "أبني واجهات تحافظ على شكلها في أي عرض شاشة، وتُقرأ بوضوح، وتحمّل دون أن تجعل الناس ينتظرون. ثلاثة مشاريع بالأسفل، كلها مباشرة.",
+      downloadCv: "Download CV",
+      showCv: "Show CV",
+      degree: "بكالوريوس علوم الحاسب في أكاديمية SHA، قيد الدراسة",
+      graduating: (y) => `، التخرج ${y}`,
+      degreeTail: ". أعمل بـ React وNext.js وTailwind CSS.",
+      spec: [
+        ["Based", "قليوب، مصر"],
+        ["Status", "متاح لوظائف المبتدئين والعمل الحر"],
+        ["Experience", "EagleHit، مطوّر واجهات React مبتدئ، 2026"],
+        ["Work mode", "عن بُعد فقط"],
+        ["Available", "فوراً"],
+        ["Stack", "HTML · CSS · JavaScript · TypeScript · React · Next.js · Tailwind CSS · Redux Toolkit · Axios · REST APIs · React Hook Form · Formik · Yup · MUI · shadcn/ui · Git · GitHub"],
+        ["Languages", "الإنجليزية · العربية"],
+      ],
+      strip: [
+        ["Focus", "React وNext.js وTailwind CSS"],
+        ["Work", "وظائف واجهات أمامية للمبتدئين، عمل حر"],
+        ["Contact", "بريد إلكتروني أو واتساب، والرد خلال يوم"],
+      ],
+    },
+    work: {
+      title: "Selected work", count: "Three projects", liveDemo: "Live demo", caseStudy: "Case study",
+      source: "Source", sourcePrivate: "Source private", repoPrivate: "المستودع خاص",
+      more: "More", moreText: "هذه الثلاثة هي ما أعرضه أولاً. الباقي، بما فيه التجارب الصغيرة، موجود على GitHub.",
+      liveDemoAria: (t) => `عرض مباشر لـ ${t}`, caseStudyAria: (t) => `دراسة حالة ${t}`, sourceAria: (t) => `كود ${t}`,
+      loadingSite: "جارٍ تحميل الموقع المباشر…", livePreviewOf: (t) => `معاينة مباشرة لـ ${t}`, loadingPreviewOf: (t) => `جارٍ تحميل المعاينة المباشرة لـ ${t}`,
+    },
+    contact: {
+      title: "Let's talk", email: "Email", whatsapp: "WhatsApp", github: "GitHub", linkedin: "LinkedIn",
+      note: "// لا يوجد نموذج هنا. كل صف يفتح تطبيق البريد أو المحادثة لديك، وأرد خلال يوم.",
+    },
+    footer: { left: "Abdallah Ayman · Front-end developer", right: "Built with Next.js and Tailwind CSS" },
+    caseStudy: { back: "Selected work", liveDemo: "Live demo", source: "Source", sourcePrivate: "Source private", repoPrivate: "المستودع خاص", allWork: "All work" },
+    notFound: {
+      title: "هذه الصفحة غير موجودة",
+      text: "قد يكون الرابط قديماً، أو العنوان مكتوباً خطأ. الأعمال وبيانات التواصل ما زالت في مكانها.",
+      seeWork: "شاهد الأعمال", contact: "تواصل",
+    },
+    cv: {
+      downloadPdf: "Download PDF",
+      downloadNote: "صفحة واحدة، A4. هذا هو الملف الذي ترفقه مع طلب التوظيف.",
+      profile: "Profile",
+      profileText: "مطوّر واجهات أمامية يركّز على بناء واجهات ويب نظيفة ومتجاوبة باستخدام React وNext.js وTypeScript وTailwind CSS، إلى جانب بكالوريوس علوم الحاسب (قيد الدراسة) في أكاديمية SHA. متمكّن من منظومة الواجهات الأمامية: معمارية قائمة على المكونات، وإدارة الحالة بـ Redux Toolkit، وربط REST APIs بـ Axios، ومعالجة النماذج والتحقق منها بـ React Hook Form وFormik وYup، وواجهات مبنية على Material UI وshadcn/ui، مع Git وGitHub للتحكم في الإصدارات. خبرة عملية في إطلاق ونشر مشاريع مباشرة على Vercel.",
+      education: "Education", degree: "بكالوريوس علوم الحاسب", inProgress: "(قيد الدراسة)",
+      skills: "Skills",
+      skillRows: [
+        ["Languages & frameworks", "HTML, CSS, JavaScript, TypeScript, React.js, Next.js, Tailwind CSS"],
+        ["State & data", "Redux Toolkit, Axios, REST APIs"],
+        ["Forms & validation", "React Hook Form, Formik, Yup"],
+        ["UI libraries", "Material UI (MUI), shadcn/ui, Tailwind CSS"],
+        ["Tools", "Git, GitHub"],
+        ["Soft skills", "التواصل، حل المشكلات، العمل الجماعي، التكيّف"],
+      ],
+      experience: "Experience",
+      jobTitle: "EagleHit — مطوّر واجهات React مبتدئ",
+      jobBullet: "بنيت تطبيق ويب عقارياً باستخدام React وTailwind CSS وRedux Toolkit وaxios وyup وformik.",
+      projects: "Projects", threeProjects: "Three projects",
+      liveOnVercel: "Live on Vercel", liveDemo: "Live demo", source: "Source", sourcePrivate: "Source private",
+      references: "References", referenceRole: "، مهندس برمجيات ومؤسس Inorva",
+      getInTouch: "Get in touch",
+      availabilityLine: "عن بُعد فقط، متاح فوراً.",
+      email: "Email", phone: "Phone",
+      projectLines: {
+        primestep: [
+          "متجر أحذية ثنائي اللغة في مصر، بالإنجليزية والعربية مع تخطيط من اليمين إلى اليسار.",
+          "اختيار المقاس، وسلة شراء، وإتمام طلب عبر واتساب، منشور مباشرة على Vercel.",
+        ],
+        recipelab: [
+          "تطبيق ويب لتصفح الوصفات وإدارتها، مبني بتركيز على واجهة نظيفة وتخطيط متجاوب.",
+          "منشور مباشرة على Vercel، ويُظهر دورة بناء ونشر كاملة من البداية للنهاية.",
+        ],
+        bookify: [
+          "تطبيق لاكتشاف الكتب وتنظيمها، مبني كمشروع React قائم على المكونات.",
+          "منشور مباشرة على Vercel.",
+        ],
+      },
+    },
+    services: {
+      eyebrow: "خدماتي · SERVICES",
+      h1: "أبني مواقع سريعة واحترافية للشركات الصغيرة والمتاجر في مصر",
+      lede: "موقعك هو واجهة شغلك على الإنترنت. أبنيه سريع، شكله premium، ويحوّل الزوار لعملاء عبر واتساب.",
+      startWhatsapp: "ابدأ مشروعك عبر واتساب",
+      seePackages: "شوف الباقات",
+      packagesTitle: "الباقات",
+      packagesNote: "السعر حسب احتياج مشروعك — كلمني ونحدده مع بعض.",
+      mostRequested: "الأكثر طلباً",
+      delivery: "التسليم",
+      orderPackage: "اطلب الباقة دي",
+      workTitle: "شغل حقيقي",
+      howTitle: "إزاي بنشتغل؟",
+      faqTitle: "أسئلة شائعة",
+      formTitle: "جاهز نبدأ مشروعك؟",
+      fullName: "الاسم بالكامل", namePlaceholder: "اسمك",
+      whatsappNumber: "رقم واتساب",
+      packageLabel: "الباقة",
+      projectDetails: "تفاصيل المشروع", detailsPlaceholder: "احكيلي عن مشروعك...",
+      sendWhatsapp: "إرسال عبر واتساب",
+      backHome: "العودة للرئيسية →",
+      waMessage: (name, pkg, msg) => `السلام عليكم، أنا ${name || "..."}، مهتم بباقة ${pkg}. ${msg}`,
+      packages: [
+        { name: "صفحة هبوط", sub: "Landing Page", days: "٤–٥ أيام عمل", feats: ["صفحة واحدة احترافية لمنتجك أو خدمتك", "تصميم متجاوب مع كل الشاشات", "زر واتساب مباشر للطلبات", "سرعة تحميل عالية وSEO أساسي"] },
+        { name: "موقع شركة متكامل", sub: "Business Website", days: "٧–١٠ أيام عمل", feats: ["صفحات متعددة: من نحن، خدماتنا، تواصل", "عربي وإنجليزي مع دعم RTL كامل", "لوحة تحكم لتعديل المحتوى بنفسك", "وضع ليلي ونهاري"] },
+        { name: "متجر إلكتروني", sub: "Online Store", days: "١٢–١٦ يوم عمل", feats: ["منتجات وتصنيفات وبحث وفلاتر", "سلة شراء وطلب عبر واتساب", "الدفع عند الاستلام", "لوحة تحكم للمنتجات والأسعار"] },
+      ],
+      work: [
+        ["PRIME STEP", "متجر أحذية ثنائي اللغة مع سلة وطلب واتساب", "/primestep-hero.webp", "https://primestep-ashen.vercel.app/en"],
+        ["RecipeLab", "بحث وصفات مع مفضلة وطبق عشوائي", "/recipelab-hero.png", "https://recipe-lab-eta.vercel.app/"],
+      ],
+      steps: [
+        ["فهم المشروع", "نتكلم عن نشاطك وهدف الموقع والجمهور المستهدف."],
+        ["الاتفاق والخطة", "نحدد الصفحات والمزايا والمدة والسعر قبل ما نبدأ."],
+        ["تصميم الواجهة", "تشوف التصميم وتطلب تعديلاتك قبل البرمجة."],
+        ["البرمجة والسرعة", "بناء الموقع بأحدث التقنيات واختباره على كل الشاشات."],
+        ["الإطلاق والدعم", "نشر الموقع ومتابعة معاك بعد الإطلاق."],
+      ],
+      faqs: [
+        ["هل السعر شامل الدومين والاستضافة؟", "السعر النهائي نتفق عليه حسب احتياجك، وأساعدك تختار الدومين والاستضافة المناسبين."],
+        ["إزاي بيكون الدفع؟", "دفعة عند الاتفاق ودفعة عند الإطلاق، بالطريقة المناسبة ليك."],
+        ["هل الموقع هيكون عربي وإنجليزي؟", "أيوه، أبني مواقع ثنائية اللغة مع دعم كامل للعربية RTL."],
+        ["في دعم بعد الإطلاق؟", "أيوه، متابعة وتعديلات بسيطة بعد الإطلاق، وخطط صيانة حسب الحاجة."],
+      ],
+    },
+  },
+};
+
+const LangContext = createContext({ lang: "en", setLang: () => {}, t: dict.en });
+
+export function LangProvider({ children }) {
+  const [lang, setLangState] = useState("en");
+
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem("portfolio-lang");
+      if (saved === "ar" || saved === "en") setLangState(saved);
+    } catch {}
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  }, [lang]);
+
+  const setLang = (next) => {
+    setLangState(next);
+    try {
+      window.localStorage.setItem("portfolio-lang", next);
+    } catch {}
+  };
+
+  return (
+    <LangContext.Provider value={{ lang, setLang, t: dict[lang] || dict.en }}>
+      {children}
+    </LangContext.Provider>
+  );
+}
+
+export function useLang() {
+  return useContext(LangContext);
+}

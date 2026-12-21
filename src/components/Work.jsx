@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { useLang } from "./Lang";
 import Image from "next/image";
 import CardAction from "./CardAction";
 import { projects } from "./portfolioData";
@@ -14,13 +17,14 @@ const textLink =
   "mono-label inline-flex min-h-11 items-center text-[#ff6a2b] transition-colors hover:text-[#f4eee6] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff6a2b]";
 
 export default function Work() {
+  const { lang, t } = useLang();
   return (
     <section id="work" className="shell scroll-mt-6 pb-2">
       <div className="flex items-baseline justify-between gap-5 border-t border-[#2b2521] pb-[18px] pt-[22px] sm:pb-[22px] sm:pt-[26px]">
         <h2 className="text-[15px] font-semibold tracking-[-.01em]">
-          Selected work
+          {t.work.title}
         </h2>
-        <p className="mono-label">Three projects</p>
+        <p className="mono-label">{t.work.count}</p>
       </div>
 
       <div className="grid grid-cols-1 gap-[34px] sm:grid-cols-2 sm:gap-x-[42px] sm:gap-y-[42px]">
@@ -47,7 +51,7 @@ export default function Work() {
               )}
               {project.badge && (
                 <span className="absolute bottom-[14px] left-[14px] pointer-events-none z-10 rounded-full border border-white/50 bg-[#0a0a0ccc] px-3 py-2 text-[10px] text-white shadow-xl backdrop-blur-sm">
-                  {project.badge}
+                  {lang === "ar" ? project.badgeAr || project.badge : project.badge}
                 </span>
               )}
             </div>
@@ -61,44 +65,44 @@ export default function Work() {
                 </Link>
               </h3>
               <span className="mono-label whitespace-nowrap text-[10.5px]">
-                {project.tag}
+                {lang === "ar" ? project.tagAr || project.tag : project.tag}
               </span>
             </div>
             <p className="mt-2 max-w-[44ch] text-[15px] leading-[1.6] text-[#a89a90]">
-              {project.description}
+              {lang === "ar" ? project.descriptionAr || project.description : project.description}
             </p>
-            <p className="mono-label mt-2.5 text-[10.5px] leading-[1.7]">
+            <p dir="ltr" className="mono-label mt-2.5 text-start rtl:text-right text-[10.5px] leading-[1.7]">
               {project.stack}
             </p>
             <div className="mt-4 flex flex-wrap items-center gap-2.5">
               <CardAction
                 className={button}
                 href={project.demoUrl}
-                ariaLabel={`${project.title} live demo`}
+                ariaLabel={t.work.liveDemoAria(project.title)}
               >
-                Live demo ↗
+                {t.work.liveDemo} ↗
               </CardAction>
               <CardAction
                 className={button}
                 href={`/work/${project.slug}`}
-                ariaLabel={`${project.title} case study`}
+                ariaLabel={t.work.caseStudyAria(project.title)}
               >
-                Case study ↗
+                {t.work.caseStudy} ↗
               </CardAction>
               {project.sourceUrl ? (
                 <CardAction
                   className={button}
                   href={project.sourceUrl}
-                  ariaLabel={`${project.title} source code`}
+                  ariaLabel={t.work.sourceAria(project.title)}
                 >
-                  Source ↗
+                  {t.work.source} ↗
                 </CardAction>
               ) : (
                 <CardAction
                   className={quietButton}
-                  title="The repository is private"
+                  title={t.work.repoPrivate}
                 >
-                  Source private
+                  {t.work.sourcePrivate}
                 </CardAction>
               )}
             </div>
@@ -106,10 +110,9 @@ export default function Work() {
         ))}
 
         <aside className="border-t border-[#2b2521] pt-4">
-          <p className="mono-label">More</p>
+          <p className="mono-label">{t.work.more}</p>
           <p className="mt-2.5 max-w-[38ch] text-[14.5px] leading-[1.6] text-[#a89a90]">
-            These three are the ones I would show first. The rest, including
-            small experiments, sit on GitHub.
+            {t.work.moreText}
           </p>
           <a
             className={`${textLink} mt-1.5`}

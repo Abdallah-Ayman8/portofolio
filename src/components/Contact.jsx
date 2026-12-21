@@ -1,15 +1,20 @@
+"use client";
+
+import { useLang } from "./Lang";
+
 const rows = [
-  ["Email", "abdallahayman.dev@gmail.com", "mailto:abdallahayman.dev@gmail.com"],
-  ["WhatsApp", "+20 127 869 9198", "https://wa.me/201278699198"],
-  ["GitHub", "github.com/Abdallah-Ayman8", "https://github.com/Abdallah-Ayman8/"],
+  ["email", "abdallahayman.dev@gmail.com", "mailto:abdallahayman.dev@gmail.com"],
+  ["whatsapp", "+20 127 869 9198", "https://wa.me/201278699198"],
+  ["github", "github.com/Abdallah-Ayman8", "https://github.com/Abdallah-Ayman8/"],
   [
-    "LinkedIn",
+    "linkedin",
     "linkedin.com/in/abdallah-ayman",
     "https://www.linkedin.com/in/abdallah-ayman-727811280/",
   ],
 ];
 
 export default function Contact() {
+  const { t } = useLang();
   return (
     <section
       id="contact"
@@ -17,7 +22,7 @@ export default function Contact() {
     >
       <div className="grid grid-cols-12 gap-x-6 gap-y-6">
         <h2 className="col-span-12 text-[clamp(1.9rem,4vw,3.25rem)] font-semibold leading-[1.02] tracking-[-.04em] lg:col-span-6">
-          Let&apos;s talk<span className="text-[#ff6a2b]">.</span>
+          {t.contact.title}<span className="text-[#ff6a2b]">.</span>
         </h2>
         <div className="col-span-12 border-t border-[#2b2521] lg:col-span-5 lg:col-start-8">
           {rows.map(([label, value, href]) => (
@@ -26,14 +31,13 @@ export default function Contact() {
               href={href}
               className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-[#2b2521] py-3 text-[14px] transition-colors hover:text-[#ff6a2b] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff6a2b] sm:text-[15px]"
             >
-              <span className="mono-label text-[11px]">{label}</span>
-              <span className="min-w-0 break-words text-right">{value}</span>
+              <span className="mono-label text-[11px]">{t.contact[label]}</span>
+              <span dir="ltr" className="min-w-0 break-words text-end">{value}</span>
             </a>
           ))}
         </div>
         <p className="mono-note col-span-12 mt-1">
-          // No form here. Each row opens your own mail or chat app, and I
-          answer within a day.
+          {t.contact.note}
         </p>
       </div>
     </section>
