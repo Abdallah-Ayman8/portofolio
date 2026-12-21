@@ -31,18 +31,20 @@ export default function ScrollUx() {
     const update = () => {
       raf = 0;
       const doc = document.documentElement;
-      const height = Math.max(doc.scrollHeight, document.body?.scrollHeight || 0);
-      const max = height - window.innerHeight;
-      // Snap to exactly 100% at the bottom (sub-pixel scroll heights can
-      // otherwise leave the bar a hair short).
-      const p = max > 0 ? (window.scrollY >= max - 2 ? 1 : Math.min(1, Math.max(0, window.scrollY / max))) : 1;
-      if (barRef.current) barRef.current.style.transform = `scaleX(${p})`;
+      const max = doc.scrollHeight - window.innerHeight;
+      const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+      if (barRef.current) {
+        barRef.current.style.width = `${pct >= 99.5 ? 100 : pct <= 0.5 ? 0 : pct}%`;
+        barRef.current.dataset.progress = String(Math.round(pct));
+      }
       setShowTop(window.scrollY > 600);
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);
     };
     update();
+    const t1 = window.setTimeout(update, 100);
+    const t2 = window.setTimeout(update, 600);
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     window.addEventListener("load", onScroll);
@@ -54,8 +56,10 @@ export default function ScrollUx() {
       window.removeEventListener("load", onScroll);
       if (ro) ro.disconnect();
       if (raf) cancelAnimationFrame(raf);
+      window.clearTimeout(t1);
+      window.clearTimeout(t2);
     };
-  }, []);
+  }, [pathname, lang]);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -94,8 +98,8 @@ export default function ScrollUx() {
       <div aria-hidden="true" className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[3px]">
         <div
           ref={barRef}
-          className="h-full origin-left bg-gradient-to-r from-[#ff6a2b] via-[#ff8a4d] to-[#ffb38f] rtl:origin-right"
-          style={{ transform: "scaleX(0)" }}
+          className="absolute top-0 h-full bg-gradient-to-r from-[#ff6a2b] via-[#ff8a4d] to-[#ffb38f] rtl:bg-gradient-to-l"
+          style={{ width: "0%", insetInlineStart: 0, transition: "none" }}
         />
       </div>
       <button

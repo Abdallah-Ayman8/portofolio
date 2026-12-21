@@ -210,6 +210,17 @@ html[dir="rtl"] h3 {
   opacity: 1;
 }
 
+/* Arabic sweep mirrors the whole field: line slants the other way and the
+   cream wind trails behind it on the right. */
+.lang-sweep-inner {
+  position: absolute;
+  inset: 0;
+}
+
+.lang-sweep-fx.is-rtl .lang-sweep-inner {
+  transform: scaleX(-1);
+}
+
 .lang-sweep-line {
   position: absolute;
   left: 60vw;

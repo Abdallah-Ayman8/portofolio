@@ -343,15 +343,21 @@ export function LangProvider({ children }) {
     const fx = fxRef.current;
     const DURATION = 700;
     const EASING = "cubic-bezier(0.65, 0, 0.35, 1)";
+    // Direction follows the target language: English (LTR) sweeps
+    // top-left -> bottom-right; Arabic (RTL) sweeps top-right ->
+    // bottom-left, with the wind trailing behind the mirrored line.
+    const rtl = next === "ar";
+    const dir = rtl ? -1 : 1;
     let lineAnim = null;
     if (fx) {
       fx.classList.add("is-armed");
+      fx.classList.toggle("is-rtl", rtl);
       lineAnim = fx.animate(
         [
-          { transform: "translateX(-95vw)", opacity: 0 },
-          { transform: "translateX(-72vw)", opacity: 1, offset: 0.12 },
-          { transform: "translateX(52vw)", opacity: 1, offset: 0.85 },
-          { transform: "translateX(75vw)", opacity: 0 },
+          { transform: `translateX(${-95 * dir}vw)`, opacity: 0 },
+          { transform: `translateX(${-72 * dir}vw)`, opacity: 1, offset: 0.12 },
+          { transform: `translateX(${52 * dir}vw)`, opacity: 1, offset: 0.85 },
+          { transform: `translateX(${75 * dir}vw)`, opacity: 0 },
         ],
         { duration: DURATION, easing: EASING, fill: "both" },
       );
@@ -373,17 +379,22 @@ export function LangProvider({ children }) {
       flushSync(() => applyLang(next));
       window.scrollTo({ top: scrollY, behavior: "instant" });
       const clipAnim = wrap.animate(
-        [
-          { clipPath: "polygon(-35vw 0, 100vw 0, 100vw 100%, -70vw 100%)" },
-          { clipPath: "polygon(135vw 0, 100vw 0, 100vw 100%, 100vw 100%)" },
-        ],
+        rtl
+          ? [
+              { clipPath: "polygon(135vw 0, 0 0, 0 100%, 170vw 100%)" },
+              { clipPath: "polygon(-35vw 0, 0 0, 0 100%, 0 100%)" },
+            ]
+          : [
+              { clipPath: "polygon(-35vw 0, 100vw 0, 100vw 100%, -70vw 100%)" },
+              { clipPath: "polygon(135vw 0, 100vw 0, 100vw 100%, 100vw 100%)" },
+            ],
         { duration: DURATION, easing: EASING, fill: "both" },
       );
       // Sync the reveal to the line, which started a frame earlier.
       if (lineAnim) clipAnim.currentTime = lineAnim.currentTime;
       const done = () => {
         wrap.remove();
-        fx?.classList.remove("is-armed");
+        fx?.classList.remove("is-armed", "is-rtl");
         lineAnim?.cancel();
         animatingRef.current = false;
       };
@@ -396,6 +407,7 @@ export function LangProvider({ children }) {
     <LangContext.Provider value={{ lang, setLang, t: dict[lang] || dict.en }}>
       {children}
       <div ref={fxRef} className="lang-sweep-fx" aria-hidden="true">
+       <div className="lang-sweep-inner">
         <span className="lang-sweep-glow" />
         {windParticles.map((p, i) => (
           <span
@@ -412,6 +424,7 @@ export function LangProvider({ children }) {
           />
         ))}
         <span className="lang-sweep-line" />
+       </div>
       </div>
     </LangContext.Provider>
   );
