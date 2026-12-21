@@ -43,7 +43,7 @@ export const projects = [
     title: "Bookify",
     tag: "Book search",
     tagAr: "بحث كتب",
-    image: "/bookify-hero.png",
+    image: "/bookify-hero.svg",
     badge: "Search · Save · Discover",
     badgeAr: "بحث · حفظ · اكتشاف",
     demoUrl: "https://bookify-two-psi.vercel.app/",
