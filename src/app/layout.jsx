@@ -20,7 +20,7 @@ const description =
   "Abdallah Ayman is a front-end developer in Qalyub, Egypt, building web apps with React, Next.js and Tailwind CSS. Three live projects, with code where the repo is public.";
 
 export const metadata = {
-  metadataBase: new URL("https://portofolio-tau-coral-97.vercel.app"),
+  metadataBase: new URL("https://portfolio-tau-coral-97.vercel.app"),
   title,
   description,
   icons: {
