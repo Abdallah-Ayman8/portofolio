@@ -7,7 +7,7 @@ const items = [
   ["Services", "/services"], ["CV", "/cv"],
   ["PRIME STEP", "/work/primestep"], ["RecipeLab", "/work/recipelab"], ["Bookify", "/work/bookify"],
 ];
-export default function NavMenu() {
+function NavMenu() {
   const [open, setOpen] = useState(false);
   const ref = useRef(null);
   useEffect(() => {
