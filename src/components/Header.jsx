@@ -1,4 +1,5 @@
 import Link from "next/link";
+import NavMenu from "./NavMenu";
 
 const link =
   "mono-label min-h-11 items-center transition-colors hover:text-[#ff6a2b]";
@@ -48,7 +49,7 @@ export default function Header({ absolute = false, hideCv = false }) {
             />
             <span className="hidden min-[380px]:inline">Open to work</span>
           </a>
-        </nav>
+        <NavMenu /></nav>
       </div>
     </header>
   );
