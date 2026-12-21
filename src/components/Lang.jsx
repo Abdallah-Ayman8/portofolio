@@ -334,39 +334,62 @@ export function LangProvider({ children }) {
       applyLang(next);
       return;
     }
-    if (typeof document.startViewTransition === "function") {
-      animatingRef.current = true;
-      // The overlay must NOT be armed in the live page before the transition:
-      // the browser paints it while capturing the old snapshot, so the line
-      // showed once standing still, then again sweeping (the double-line
-      // flicker). Arm it inside the callback instead — the old snapshot has
-      // no line, the new snapshot carries it, and the page stays stable
-      // until the single sweep passes.
-      const transition = document.startViewTransition(() => {
-        fxRef.current?.classList.add("is-armed");
-        flushSync(() => applyLang(next));
-      });
-      // Once the snapshots are ready the live page is hidden behind them, so
-      // disarm immediately: nothing can flash when the transition ends.
-      transition.ready.then(
-        () => fxRef.current?.classList.remove("is-armed"),
-        () => fxRef.current?.classList.remove("is-armed"),
+    // Manual clone sweep: view-transition snapshot capture paused ~400ms
+    // before anything moved. Here the line starts instantly on the
+    // compositor while a DOM clone of the old language is prepared, then
+    // the clone clips away diagonally revealing the new language behind
+    // the line. One pass, no flicker, no snapshot delay.
+    animatingRef.current = true;
+    const fx = fxRef.current;
+    const DURATION = 700;
+    const EASING = "cubic-bezier(0.65, 0, 0.35, 1)";
+    let lineAnim = null;
+    if (fx) {
+      fx.classList.add("is-armed");
+      lineAnim = fx.animate(
+        [
+          { transform: "translateX(-95vw)", opacity: 0 },
+          { transform: "translateX(-72vw)", opacity: 1, offset: 0.12 },
+          { transform: "translateX(52vw)", opacity: 1, offset: 0.85 },
+          { transform: "translateX(75vw)", opacity: 0 },
+        ],
+        { duration: DURATION, easing: EASING, fill: "both" },
       );
+    }
+    const oldDir = document.documentElement.dir || "ltr";
+    const scrollY = window.scrollY;
+    requestAnimationFrame(() => {
+      const clone = document.body.cloneNode(true);
+      clone.querySelectorAll("script, iframe, .lang-sweep-fx").forEach((el) => el.remove());
+      clone.querySelectorAll("[data-reveal]").forEach((el) => el.classList.add("is-in"));
+      const wrap = document.createElement("div");
+      wrap.setAttribute("aria-hidden", "true");
+      wrap.dir = oldDir;
+      wrap.style.cssText = `position:fixed;inset:0;z-index:9998;overflow:hidden;pointer-events:none;background:#0f0b09;`;
+      clone.style.cssText = `margin:0;width:${window.innerWidth}px;transform:translateY(${-scrollY}px);`;
+      wrap.appendChild(clone);
+      document.body.appendChild(wrap);
+      // New language goes live underneath, already in place behind the line.
+      flushSync(() => applyLang(next));
+      window.scrollTo({ top: scrollY, behavior: "instant" });
+      const clipAnim = wrap.animate(
+        [
+          { clipPath: "polygon(-35vw 0, 100vw 0, 100vw 100%, -70vw 100%)" },
+          { clipPath: "polygon(135vw 0, 100vw 0, 100vw 100%, 100vw 100%)" },
+        ],
+        { duration: DURATION, easing: EASING, fill: "both" },
+      );
+      // Sync the reveal to the line, which started a frame earlier.
+      if (lineAnim) clipAnim.currentTime = lineAnim.currentTime;
       const done = () => {
-        fxRef.current?.classList.remove("is-armed");
+        wrap.remove();
+        fx?.classList.remove("is-armed");
+        lineAnim?.cancel();
         animatingRef.current = false;
       };
-      transition.finished.then(done, done);
-      return;
-    }
-    // Fallback where view transitions are unsupported: a short fade.
-    animatingRef.current = true;
-    document.documentElement.classList.add("lang-fading");
-    window.setTimeout(() => {
-      applyLang(next);
-      document.documentElement.classList.remove("lang-fading");
-      animatingRef.current = false;
-    }, 170);
+      clipAnim.finished.then(done, done);
+    });
+    return;
   };
 
   return (

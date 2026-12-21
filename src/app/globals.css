@@ -371,3 +371,8 @@ html.js-reveal [data-reveal].is-in { opacity: 1; transform: translateY(0); }
 @media (hover: hover) {
   html.js-reveal [data-reveal].is-in.premium-card:hover { transform: translateY(-5px); }
 }
+
+/* Dark native controls: dropdown options, date/scroll widgets */
+:root { color-scheme: dark; }
+select option { background-color: #171310; color: #f4eee6; }
+input, select, textarea { color-scheme: dark; }

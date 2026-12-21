@@ -185,14 +185,28 @@ export default function Services() {
         </div>
       </section>
 
-      <section id="contact-form" className="mt-20 scroll-mt-6 rounded-3xl border p-7 sm:p-10">
+      <section id="contact-form" className="relative mt-20 scroll-mt-6 overflow-hidden rounded-[2rem] border border-white/10 bg-gradient-to-b from-white/[0.04] via-transparent to-[#ff6a2b]/[0.06] p-7 shadow-[0_40px_90px_-50px_rgba(255,106,43,0.55)] sm:p-10">
+        <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-transparent via-[#ff6a2b] to-transparent" />
         <h2 className="text-3xl font-bold">{s.formTitle}</h2>
-        <form className="mt-8 grid gap-4 sm:grid-cols-2" onSubmit={(e) => { e.preventDefault(); window.open(waLink, "_blank"); }}>
-          <label className="block font-semibold">{s.fullName}<input required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="mt-2 w-full rounded-2xl border bg-transparent px-4 py-3" placeholder={s.namePlaceholder} /></label>
-          <label className="block font-semibold">{s.whatsappNumber}<input required dir="ltr" pattern="\+?[0-9 ]{8,16}" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className="mt-2 w-full rounded-2xl border bg-transparent px-4 py-3 text-left" placeholder="+20 ..." /></label>
-          <label className="block font-semibold sm:col-span-2">{s.packageLabel}<select value={form.pkg} onChange={(e) => setForm({ ...form, pkg: Number(e.target.value) })} className="mt-2 w-full rounded-2xl border bg-transparent px-4 py-3">{s.packages.map((p, i) => <option key={p.name} value={i}>{p.name}</option>)}</select></label>
-          <label className="block font-semibold sm:col-span-2">{s.projectDetails}<textarea value={form.msg} onChange={(e) => setForm({ ...form, msg: e.target.value })} rows={4} className="mt-2 w-full rounded-2xl border bg-transparent px-4 py-3" placeholder={s.detailsPlaceholder} /></label>
-          <button className="rounded-full bg-[#ff6a2b] py-4 font-semibold text-white sm:col-span-2">{s.sendWhatsapp}</button>
+        <form className="mt-9 grid gap-6 sm:grid-cols-2" onSubmit={(e) => { e.preventDefault(); window.open(waLink, "_blank"); }}>
+          <label className="block text-sm font-semibold tracking-wide">{s.fullName}<input required autoComplete="name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="mt-2.5 w-full rounded-2xl border border-white/10 bg-white/[0.03] px-5 py-4 text-[#f4eee6] placeholder:text-[#8a7d73] outline-none transition-[border-color,box-shadow,background-color] duration-300 focus:border-[#ff6a2b] focus:bg-white/[0.05] focus:shadow-[0_0_0_4px_rgba(255,106,43,0.18),0_16px_40px_-20px_rgba(255,106,43,0.6)]" placeholder={s.namePlaceholder} /></label>
+          <label className="block text-sm font-semibold tracking-wide">{s.whatsappNumber}<input required autoComplete="tel" inputMode="tel" dir="ltr" pattern="\+?[0-9 ]{8,16}" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className="mt-2.5 w-full rounded-2xl border border-white/10 bg-white/[0.03] px-5 py-4 text-[#f4eee6] placeholder:text-[#8a7d73] outline-none transition-[border-color,box-shadow,background-color] duration-300 focus:border-[#ff6a2b] focus:bg-white/[0.05] focus:shadow-[0_0_0_4px_rgba(255,106,43,0.18),0_16px_40px_-20px_rgba(255,106,43,0.6)] text-left" placeholder="+20 ..." /></label>
+          <fieldset className="sm:col-span-2">
+            <legend className="text-sm font-semibold tracking-wide">{s.packageLabel}</legend>
+            <div className="mt-3 grid gap-3 sm:grid-cols-3" role="radiogroup" aria-label={s.packageLabel}>
+              {s.packages.map((p, i) => (
+                <button key={p.name} type="button" role="radio" aria-checked={form.pkg === i} onClick={() => setForm({ ...form, pkg: i })}
+                  className={`group premium-card relative overflow-hidden rounded-2xl border p-5 text-start transition-[border-color,box-shadow,background-color,transform] duration-400 ${form.pkg === i ? "border-[#ff6a2b] bg-[#ff6a2b]/[0.12] shadow-[0_20px_44px_-20px_rgba(255,106,43,0.8)]" : "border-white/10 bg-white/[0.02] hover:border-[#ff6a2b]/60"}`}>
+                  <span aria-hidden="true" className={`absolute end-4 top-4 flex h-6 w-6 items-center justify-center rounded-full border text-[11px] font-bold transition-colors duration-300 ${form.pkg === i ? "border-[#ff6a2b] bg-[#ff6a2b] text-white" : "border-white/25 text-transparent group-hover:border-[#ff6a2b]"}`}>✓</span>
+                  <span className="block pe-8 font-bold">{p.name}</span>
+                  <span className="mt-1 block text-sm opacity-60">{p.sub}</span>
+                  <span className="mt-3 block text-sm font-semibold text-[#ff6a2b]">{s.delivery}: {p.days}</span>
+                </button>
+              ))}
+            </div>
+          </fieldset>
+          <label className="block text-sm font-semibold tracking-wide sm:col-span-2">{s.projectDetails}<textarea value={form.msg} onChange={(e) => setForm({ ...form, msg: e.target.value })} rows={4} className="mt-2.5 w-full rounded-2xl border border-white/10 bg-white/[0.03] px-5 py-4 text-[#f4eee6] placeholder:text-[#8a7d73] outline-none transition-[border-color,box-shadow,background-color] duration-300 focus:border-[#ff6a2b] focus:bg-white/[0.05] focus:shadow-[0_0_0_4px_rgba(255,106,43,0.18),0_16px_40px_-20px_rgba(255,106,43,0.6)] resize-y" placeholder={s.detailsPlaceholder} /></label>
+          <button type="submit" style={{ "--button-fill": "#f4eee6" }} className="fill-button inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-[#ff6a2b] py-4 text-base font-bold text-white shadow-[0_18px_44px_-14px_rgba(255,106,43,0.9)] transition-transform duration-300 hover:-translate-y-0.5 motion-reduce:transition-none sm:col-span-2"><FillLabel>{s.sendWhatsapp}</FillLabel></button>
         </form>
       </section>
       <p className="mt-10 text-center opacity-60"><Link href="/" className="underline">{s.backHome}</Link></p>

@@ -2,21 +2,40 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useLang } from "./Lang";
+import { usePathname } from "next/navigation";
 
 // Scroll progress bar, back-to-top, and reveal-on-scroll for [data-reveal].
 // All motion respects prefers-reduced-motion; reveal only arms when JS runs,
 // so content is never hidden without it.
 export default function ScrollUx() {
   const { lang } = useLang();
+  const pathname = usePathname();
   const barRef = useRef(null);
   const [showTop, setShowTop] = useState(false);
+
+  // Every new page starts at the top (hash links still land on their
+  // section). Manual restoration stops the browser restoring a previous
+  // page's bottom position onto the next page.
+  useEffect(() => {
+    if ("scrollRestoration" in window.history) window.history.scrollRestoration = "manual";
+    const hash = window.location.hash;
+    if (hash && hash !== "#top") {
+      document.querySelector(hash)?.scrollIntoView();
+    } else {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    }
+  }, [pathname]);
 
   useEffect(() => {
     let raf = 0;
     const update = () => {
       raf = 0;
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      const p = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+      const doc = document.documentElement;
+      const height = Math.max(doc.scrollHeight, document.body?.scrollHeight || 0);
+      const max = height - window.innerHeight;
+      // Snap to exactly 100% at the bottom (sub-pixel scroll heights can
+      // otherwise leave the bar a hair short).
+      const p = max > 0 ? (window.scrollY >= max - 2 ? 1 : Math.min(1, Math.max(0, window.scrollY / max))) : 1;
       if (barRef.current) barRef.current.style.transform = `scaleX(${p})`;
       setShowTop(window.scrollY > 600);
     };
@@ -26,9 +45,14 @@ export default function ScrollUx() {
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
+    window.addEventListener("load", onScroll);
+    const ro = "ResizeObserver" in window ? new ResizeObserver(onScroll) : null;
+    if (ro && document.body) ro.observe(document.body);
     return () => {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
+      window.removeEventListener("load", onScroll);
+      if (ro) ro.disconnect();
       if (raf) cancelAnimationFrame(raf);
     };
   }, []);
