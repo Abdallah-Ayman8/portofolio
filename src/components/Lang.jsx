@@ -371,7 +371,7 @@ export function LangProvider({ children }) {
       const wrap = document.createElement("div");
       wrap.setAttribute("aria-hidden", "true");
       wrap.dir = oldDir;
-      wrap.style.cssText = `position:fixed;inset:0;z-index:9998;overflow:hidden;pointer-events:none;background:#16120f;`;
+      wrap.style.cssText = `position:fixed;inset:0;z-index:9998;overflow:hidden;pointer-events:none;background:#1c1712;`;
       clone.style.cssText = `margin:0;width:${window.innerWidth}px;transform:translateY(${-scrollY}px);`;
       wrap.appendChild(clone);
       document.body.appendChild(wrap);

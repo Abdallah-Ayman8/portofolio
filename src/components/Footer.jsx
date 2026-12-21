@@ -4,7 +4,7 @@ import { useLang } from "./Lang";
 export default function Footer() {
   const { t } = useLang();
   return (
-    <footer className="shell mt-11 border-t border-[#342c26] sm:mt-14">
+    <footer className="shell mt-11 border-t border-[#372e27] sm:mt-14">
       <div className="flex flex-col gap-1.5 py-4 pb-10 sm:flex-row sm:justify-between sm:gap-4">
         <span className="mono-label text-[11px]">
           {t.footer.left}

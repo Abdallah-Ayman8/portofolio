@@ -62,9 +62,16 @@ export default function ScrollUx() {
     };
   }, [pathname, lang]);
 
+  // Reveal animations run both ways: scrolling down into an element
+  // animates it in to 100%; scrolling back past it reverses the
+  // animation to its initial state, so scrolling down again replays it.
+  // The exit direction is recorded so an element leaving at the top
+  // hides upward (and one leaving at the bottom hides downward) —
+  // hiding toward the edge it left through keeps the shifted box from
+  // re-entering the viewport and flickering at the boundary.
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const els = document.querySelectorAll("[data-reveal]:not(.is-in)");
+    const els = document.querySelectorAll("[data-reveal]");
     if (!els.length || !("IntersectionObserver" in window)) return;
     document.documentElement.classList.add("js-reveal");
     const io = new IntersectionObserver(
@@ -72,22 +79,17 @@ export default function ScrollUx() {
         entries.forEach((e) => {
           if (e.isIntersecting) {
             e.target.classList.add("is-in");
-            io.unobserve(e.target);
+          } else {
+            e.target.dataset.revealFrom = e.boundingClientRect.bottom <= 0 ? "top" : "bottom";
+            e.target.classList.remove("is-in");
           }
         });
       },
-      { threshold: 0.08, rootMargin: "0px 0px -6% 0px" },
+      { threshold: 0, rootMargin: "0px 0px -6% 0px" },
     );
     els.forEach((el) => io.observe(el));
-    // Safety: never leave anything hidden.
-    const t = window.setTimeout(() => {
-      document.querySelectorAll("[data-reveal]").forEach((el) => el.classList.add("is-in"));
-    }, 4000);
-    return () => {
-      io.disconnect();
-      window.clearTimeout(t);
-    };
-  }, []);
+    return () => io.disconnect();
+  }, [pathname]);
 
   const toTop = () => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -108,7 +110,7 @@ export default function ScrollUx() {
         <div
           ref={barRef}
           data-scroll-fill="true"
-          className="absolute top-0 h-full min-w-0 bg-[#d97757]"
+          className="absolute top-0 h-full min-w-0 bg-[#d98a68]"
           style={{ width: "0%", minWidth: 0, insetInlineStart: 0, transition: "none" }}
         />
       </div>
@@ -116,7 +118,7 @@ export default function ScrollUx() {
         type="button"
         onClick={toTop}
         aria-label={lang === "ar" ? "العودة للأعلى" : "Back to top"}
-        className={`fixed bottom-5 end-5 z-[60] flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-[#d97757]/60 bg-[#1e1915]/90 text-lg text-[#d97757] shadow-[0_16px_40px_-12px_rgba(217,119,87,0.385)] backdrop-blur transition-[opacity,transform,background-color,color] duration-500 ease-[cubic-bezier(0.22,0.61,0.36,1)] hover:-translate-y-1 hover:bg-[#d97757] hover:text-white motion-reduce:transition-none ${
+        className={`fixed bottom-5 end-5 z-[60] flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-[#d98a68]/60 bg-[#241d17]/90 text-lg text-[#d98a68] shadow-[0_7px_20px_-7px_rgba(217,138,104,0.173)] backdrop-blur transition-[opacity,transform,background-color,color] duration-500 ease-[cubic-bezier(0.22,0.61,0.36,1)] hover:-translate-y-1 hover:bg-[#d98a68] hover:text-white motion-reduce:transition-none ${
           showTop ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0"
         }`}
       >
