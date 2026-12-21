@@ -89,7 +89,7 @@ const dict = {
       },
     },
     services: {
-      eyebrow: "SERVICES · خدماتي",
+      eyebrow: "SERVICES",
       h1: "I build fast, professional websites for small businesses and stores in Egypt",
       lede: "Your website is your shopfront on the internet. I build it fast, premium-looking, and turning visitors into customers over WhatsApp.",
       startWhatsapp: "Start your project on WhatsApp",
@@ -111,9 +111,9 @@ const dict = {
       backHome: "← Back to home",
       waMessage: (name, pkg, msg) => `Hello, I'm ${name || "..."}, interested in the ${pkg} package. ${msg}`,
       packages: [
-        { name: "Landing Page", sub: "صفحة هبوط", days: "4–5 working days", feats: ["One professional page for your product or service", "Responsive design for every screen", "Direct WhatsApp button for orders", "Fast loading and basic SEO"] },
-        { name: "Business Website", sub: "موقع شركة متكامل", days: "7–10 working days", feats: ["Multiple pages: about, services, contact", "Arabic and English with full RTL support", "Dashboard to edit content yourself", "Light and dark mode"] },
-        { name: "Online Store", sub: "متجر إلكتروني", days: "12–16 working days", feats: ["Products, categories, search and filters", "Cart and ordering over WhatsApp", "Cash on delivery", "Dashboard for products and prices"] },
+        { name: "Landing Page", sub: "One-page website", days: "4–5 working days", feats: ["One professional page for your product or service", "Responsive design for every screen", "Direct WhatsApp button for orders", "Fast loading and basic SEO"] },
+        { name: "Business Website", sub: "Complete company website", days: "7–10 working days", feats: ["Multiple pages: about, services, contact", "Arabic and English with full RTL support", "Dashboard to edit content yourself", "Light and dark mode"] },
+        { name: "Online Store", sub: "E-commerce store", days: "12–16 working days", feats: ["Products, categories, search and filters", "Cart and ordering over WhatsApp", "Cash on delivery", "Dashboard for products and prices"] },
       ],
       work: [
         ["PRIME STEP", "Bilingual shoe store with cart and WhatsApp ordering", "/primestep-hero.webp", "https://primestep-ashen.vercel.app/en"],

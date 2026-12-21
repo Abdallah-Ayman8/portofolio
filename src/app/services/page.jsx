@@ -33,7 +33,7 @@ export default function Services() {
             <article key={p.name} className={`relative rounded-3xl border p-7 ${i === 1 ? "border-[#ff6a2b]" : ""}`}>
               {i === 1 && <span className="absolute -top-3 start-6 rounded-full bg-[#ff6a2b] px-3 py-1 text-xs font-bold text-white">{s.mostRequested}</span>}
               <h3 className="text-2xl font-bold">{p.name}</h3>
-              <p className="font-mono text-xs opacity-60" dir={lang === "ar" ? "ltr" : "rtl"}>{p.sub}</p>
+              <p className="font-mono text-xs opacity-60" dir="ltr">{p.sub}</p>
               <p className="mt-4 font-semibold text-[#ff6a2b]">{s.delivery}: {p.days}</p>
               <ul className="mt-4 space-y-2.5">{p.feats.map((f) => <li key={f}>✓ {f}</li>)}</ul>
               <button onClick={() => { setForm({ ...form, pkg: i }); document.getElementById("contact-form")?.scrollIntoView({ behavior: "smooth" }); }} className="mt-6 w-full rounded-full border py-3 font-semibold">{s.orderPackage}</button>

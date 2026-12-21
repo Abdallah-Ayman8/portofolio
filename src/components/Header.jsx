@@ -91,7 +91,7 @@ export default function Header({ absolute = false, hideCv = false }) {
             />
             <span className="hidden min-[560px]:inline">{t.nav.openToWork}</span>
           </a>
-        <span className="mono-label flex min-h-11 items-center gap-1" dir="ltr" role="group" aria-label="Language / اللغة">
+        <span className="mono-label flex min-h-11 items-center gap-1" dir="ltr" role="group" aria-label="Language">
             <button type="button" onClick={() => setLang("en")} aria-pressed={lang === "en"} className={`min-h-11 cursor-pointer px-1 transition-colors hover:text-[#ff6a2b] ${lang === "en" ? "text-[#ff6a2b]" : ""}`}>EN</button>
             <span aria-hidden="true">|</span>
             <button type="button" onClick={() => setLang("ar")} aria-pressed={lang === "ar"} className={`min-h-11 cursor-pointer px-1 transition-colors hover:text-[#ff6a2b] ${lang === "ar" ? "text-[#ff6a2b]" : ""}`}>عربي</button>
