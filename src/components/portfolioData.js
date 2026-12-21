@@ -13,7 +13,7 @@ export const projects = [
     tagAr: "واجهة متجر",
     image: "/primestep-hero.webp",
     badge: "EN / AR · Cart · WhatsApp checkout",
-    badgeAr: "عربي / EN · سلة · طلب واتساب",
+    badgeAr: "عربي / إنجليزي · سلة · طلب واتساب",
     eager: true,
     demoUrl: "https://primestep-ashen.vercel.app/en",
     descriptionAr:
