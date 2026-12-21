@@ -78,7 +78,7 @@ export default function Services() {
       <section id="packages" className="mt-[var(--space-section)] scroll-mt-6">
         <h2 data-reveal="left" className="h2">{s.packagesTitle}</h2>
         <p data-reveal="fade" className="body-copy mt-2">{s.packagesNote}</p>
-        <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid gap-5 md:grid-cols-2">
           {s.packages.map((p, i) => (
             <div key={p.name} data-reveal="scale" className={i === 2 ? "md:col-span-2 lg:col-span-1" : ""}>
             <article
@@ -99,7 +99,7 @@ export default function Services() {
 
       <section className="mt-[var(--space-section)]">
         <h2 data-reveal="left" className="h2">{s.workTitle}</h2>
-        <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid gap-5 md:grid-cols-2">
           {s.work.map(([title, d, img, href], i) => (
             <div key={title} data-reveal="scale">
               <a href={href} target="_blank" rel="noreferrer" className="group premium-card block h-full overflow-hidden rounded-3xl border bg-white/[0.02] transition-[transform,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,0.61,0.36,1)] hover:-translate-y-2 hover:border-[#d98a68]/70 hover:shadow-[0_13px_28px_-14px_rgba(217,138,104,0.124)] motion-reduce:transition-none">
