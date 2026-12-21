@@ -29,6 +29,9 @@ export default function Header({ absolute = false, hideCv = false }) {
           <a className={`${link} hidden sm:flex`} href={`${root}#contact`}>
             Contact
           </a>
+          <Link className={`${link} hidden sm:flex`} href="/services">
+            Services
+          </Link>
           {!hideCv && (
             <Link className={`${link} flex whitespace-nowrap`} href="/cv">
               Show CV
