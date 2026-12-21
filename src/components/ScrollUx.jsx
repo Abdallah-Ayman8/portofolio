@@ -95,11 +95,18 @@ export default function ScrollUx() {
 
   return (
     <>
-      <div aria-hidden="true" className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[3px]">
+      {/* Scroll progress: faint full-width track is always visible so 0%
+          at the top reads clearly; orange fill grows 0 -> 100 anchored
+          at inline-start (left in EN, right in AR/RTL). */}
+      <div
+        aria-hidden="true"
+        data-scroll-track="true"
+        className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[4px] w-full bg-[#ff6a2b]/[0.18]"
+      >
         <div
           ref={barRef}
-          className="absolute top-0 h-full bg-gradient-to-r from-[#ff6a2b] via-[#ff8a4d] to-[#ffb38f] rtl:bg-gradient-to-l"
-          style={{ width: "0%", insetInlineStart: 0, transition: "none" }}
+          className="absolute top-0 h-full min-w-0 bg-gradient-to-r from-[#ff6a2b] via-[#ff8a4d] to-[#ffb38f] shadow-[0_0_12px_rgba(255,106,43,0.8)] rtl:bg-gradient-to-l"
+          style={{ width: "0%", minWidth: 0, insetInlineStart: 0, transition: "none" }}
         />
       </div>
       <button
