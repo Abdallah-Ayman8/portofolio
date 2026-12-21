@@ -89,8 +89,14 @@ export default function ScrollUx() {
         }
         // Enter: top travels 94% -> 64% of viewport height.
         // Exit: bottom travels 36% -> 4% (visible fade/slide out top).
+        // Elements that already sit in that exit zone at scroll 0 (the
+        // hero name and copy) must rest fully in — aligned with the
+        // text around them, no offset or blur — so their exit range
+        // starts at their own resting bottom instead of 36% of vh.
         const enter = clamp01((vh * 0.94 - r.top) / (vh * 0.30));
-        const exit = clamp01((r.bottom - vh * 0.04) / (vh * 0.32));
+        const restingBottom = r.bottom + window.scrollY;
+        const exitStart = Math.min(vh * 0.36, restingBottom);
+        const exit = clamp01((r.bottom - vh * 0.04) / Math.max(1, exitStart - vh * 0.04));
         const p = ease(Math.min(enter, exit));
         const key = p.toFixed(3);
         if (el.dataset.scrubP === key) continue;
