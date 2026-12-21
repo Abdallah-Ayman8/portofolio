@@ -1,7 +1,6 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import Header from "../../components/Header";
 
 const WA = "https://wa.me/201278699198";
 const packages = [
@@ -16,7 +15,6 @@ export default function Services() {
   const [form, setForm] = useState({ name: "", phone: "", pkg: packages[1].ar, msg: "" });
   const waLink = `${WA}?text=${encodeURIComponent(`السلام عليكم، أنا ${form.name || "..."}، مهتم بباقة ${form.pkg}. ${form.msg}`)}`;
   return (<>
-    <Header absolute />
     <div dir="rtl" lang="ar" className="mx-auto max-w-[1100px] px-4 py-16 sm:px-6" style={{ fontFamily: "inherit" }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "ProfessionalService", name: "Abdallah Ayman — Web Development", areaServed: "EG", url: "https://portfolio-tau-coral-97.vercel.app/services" }) }} />
       <p className="font-mono text-xs tracking-widest text-[#ff6a2b]">SERVICES · خدماتي</p>
