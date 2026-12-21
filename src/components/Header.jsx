@@ -18,7 +18,7 @@ function NavMenu() {
     return () => { document.removeEventListener("pointerdown", close); document.removeEventListener("keydown", esc); };
   }, []);
   return (
-    <div ref={ref} className="relative">
+    <div ref={ref} className="relative lg:hidden">
       <button onClick={() => setOpen(!open)} aria-expanded={open} aria-haspopup="menu" aria-label="All pages menu"
         className="mono-label flex min-h-11 min-w-11 items-center justify-center gap-1 px-2 transition-colors hover:text-[#ff6a2b]">
         <span className="relative block h-4 w-6" aria-hidden="true">
