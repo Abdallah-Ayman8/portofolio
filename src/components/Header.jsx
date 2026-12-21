@@ -34,7 +34,7 @@ export default function Header({ absolute = false, hideCv = false }) {
             Services
           </Link>
           {!hideCv && (
-            <Link className={`${link} flex whitespace-nowrap`} href="/cv">
+            <Link className={`${link} hidden whitespace-nowrap sm:flex`} href="/cv">
               Show CV
             </Link>
           )}
