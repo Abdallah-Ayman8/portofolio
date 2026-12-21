@@ -46,8 +46,8 @@ export default function Hero() {
             <div className="mt-7 flex flex-wrap items-center gap-2.5">
               <CardAction
                 className={cvButton}
-                href="/Abdallah-Ayman-CV.pdf"
-                download="Abdallah-Ayman-CV.pdf"
+                href="/Abdallah-Ayman-CV.pdf?v=2"
+                download="Abdallah_Ayman_Frontend.pdf"
               >
                 Download CV<span aria-hidden="true"> ↓</span>
               </CardAction>

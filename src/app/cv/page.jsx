@@ -96,8 +96,8 @@ export default function CvPage() {
           <div className="mt-2 flex flex-wrap items-center gap-2.5">
             <CardAction
               className={downloadButton}
-              href="/Abdallah-Ayman-CV.pdf"
-              download="Abdallah-Ayman-CV.pdf"
+              href="/Abdallah-Ayman-CV.pdf?v=2"
+              download="Abdallah_Ayman_Frontend.pdf"
             >
               Download PDF<span aria-hidden="true"> ↓</span>
             </CardAction>
@@ -239,8 +239,8 @@ export default function CvPage() {
           <div className="mt-10 flex flex-wrap items-center gap-2.5 border-t border-[#2b2521] pt-6">
             <CardAction
               className={downloadButton}
-              href="/Abdallah-Ayman-CV.pdf"
-              download="Abdallah-Ayman-CV.pdf"
+              href="/Abdallah-Ayman-CV.pdf?v=2"
+              download="Abdallah_Ayman_Frontend.pdf"
             >
               Download PDF<span aria-hidden="true"> ↓</span>
             </CardAction>
