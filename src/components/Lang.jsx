@@ -121,6 +121,7 @@ const dict = {
       work: [
         ["PRIME STEP", "Bilingual shoe store with cart and WhatsApp ordering", "/primestep-hero.webp", "https://primestep-ashen.vercel.app/en"],
         ["RecipeLab", "Recipe search with favourites and a random dish", "/recipelab-hero.png", "https://recipe-lab-eta.vercel.app/"],
+        ["Bookify", "Book search with a personal saved library", "/bookify-hero.png", "https://bookify-two-psi.vercel.app/"],
       ],
       steps: [
         ["Understanding the project", "We talk about your business, the site's goal and your audience."],
@@ -251,6 +252,7 @@ const dict = {
       work: [
         ["PRIME STEP", "متجر أحذية ثنائي اللغة مع سلة وطلب واتساب", "/primestep-hero.webp", "https://primestep-ashen.vercel.app/en"],
         ["RecipeLab", "بحث وصفات مع مفضلة وطبق عشوائي", "/recipelab-hero.png", "https://recipe-lab-eta.vercel.app/"],
+        ["Bookify", "بحث كتب مع مكتبة شخصية محفوظة", "/bookify-hero.png", "https://bookify-two-psi.vercel.app/"],
       ],
       steps: [
         ["فهم المشروع", "نتكلم عن نشاطك وهدف الموقع والجمهور المستهدف."],

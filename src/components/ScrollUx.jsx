@@ -62,61 +62,70 @@ export default function ScrollUx() {
     };
   }, [pathname, lang]);
 
-  // Reveal animations run both ways: scrolling down into an element
-  // animates it in to 100%; scrolling back past it reverses the
-  // animation to its initial state, so scrolling down again replays it.
-  // The exit direction is recorded so an element leaving at the top
-  // hides upward (and one leaving at the bottom hides downward) —
-  // hiding toward the edge it left through keeps the shifted box from
-  // re-entering the viewport and flickering at the boundary.
+  // Scroll-scrubbed reveal: opacity/translate are a pure function of
+  // each element's viewport position, so scrolling down plays the
+  // animation in, scrolling back up visibly reverses it as cards exit
+  // the top, and scrolling down again replays it — exactly scrubbed
+  // to scroll, smooth at any speed, nothing stuck displayed.
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (!("IntersectionObserver" in window)) return;
-    document.documentElement.classList.add("js-reveal");
-    const timers = new WeakMap();
-    // Stagger siblings in forward order entering, reverse order leaving;
-    // an explicit data-reveal-delay wins. Delay clears after the run so
-    // hover transitions are never delayed.
-    const stagger = (el, entering) => {
-      if (el.dataset.revealDelay) return Math.min(600, +el.dataset.revealDelay || 0);
-      const sibs = [...(el.parentElement?.children || [])].filter((c) => c.hasAttribute?.("data-reveal"));
-      const i = sibs.indexOf(el);
-      if (i < 0 || sibs.length < 2) return 0;
-      return Math.min(450, (entering ? i : sibs.length - 1 - i) * 90);
+    document.documentElement.classList.add("js-reveal", "js-scrub");
+    const clamp01 = (v) => Math.min(1, Math.max(0, v));
+    const ease = (v) => v * v * (3 - 2 * v);
+    let els = [];
+    const collect = () => { els = [...document.querySelectorAll("[data-reveal]")]; };
+    collect();
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const vh = window.innerHeight;
+      const rtl = document.documentElement.dir === "rtl";
+      const mobile = window.innerWidth < 900;
+      for (const el of els) {
+        const r = el.getBoundingClientRect();
+        if (r.bottom < -60 || r.top > vh + 60) {
+          if (el.dataset.scrubP !== "0") { el.dataset.scrubP = "0"; el.style.opacity = "0"; }
+          continue;
+        }
+        // Enter: top travels 94% -> 64% of viewport height.
+        // Exit: bottom travels 36% -> 4% (visible fade/slide out top).
+        const enter = clamp01((vh * 0.94 - r.top) / (vh * 0.30));
+        const exit = clamp01((r.bottom - vh * 0.04) / (vh * 0.32));
+        const p = ease(Math.min(enter, exit));
+        const key = p.toFixed(3);
+        if (el.dataset.scrubP === key) continue;
+        el.dataset.scrubP = key;
+        const kind = el.dataset.reveal || "";
+        const d = 1 - p;
+        const ty = mobile ? 20 : 30;
+        let transform;
+        if (kind === "left") transform = `translate3d(${(rtl ? 1 : -1) * 38 * d}px, ${14 * d}px, 0)`;
+        else if (kind === "right") transform = `translate3d(${(rtl ? -1 : 1) * 38 * d}px, ${14 * d}px, 0)`;
+        else if (kind === "scale") transform = `translate3d(0, ${24 * d}px, 0) scale(${0.96 + 0.04 * p})`;
+        else if (kind === "line") transform = `scaleX(${p})`;
+        else if (kind === "fade") transform = `translate3d(0, ${12 * d}px, 0)`;
+        else transform = `translate3d(0, ${ty * d}px, 0)`;
+        el.style.opacity = String(p);
+        el.style.transform = p >= 1 ? "none" : transform;
+        el.style.filter = !mobile && p > 0 && p < 1 ? `blur(${(3 * d).toFixed(2)}px)` : "none";
+        el.classList.toggle("is-in", p > 0.5);
+      }
     };
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          const el = e.target;
-          const delay = stagger(el, e.isIntersecting);
-          el.style.transitionDelay = `${delay}ms`;
-          clearTimeout(timers.get(el));
-          timers.set(el, setTimeout(() => { el.style.transitionDelay = "0ms"; }, 900 + delay));
-          if (e.isIntersecting) {
-            el.classList.add("is-in");
-          } else {
-            el.dataset.revealFrom = e.boundingClientRect.bottom <= window.innerHeight * 0.09 ? "top" : "bottom";
-            el.classList.remove("is-in");
-          }
-        });
-      },
-      // Inner band: elements start reversing while still partly visible
-      // at the top edge (so scroll-up replay is seen, not off-screen),
-      // and trigger just after entering at the bottom. Bottom margin is
-      // small so footer/bottom-of-page items still reveal at page end.
-      { threshold: 0, rootMargin: "-9% 0px -4% 0px" },
-    );
-    const seen = new WeakSet();
-    const arm = (root) => root.querySelectorAll?.("[data-reveal]").forEach((el) => {
-      if (!seen.has(el)) { seen.add(el); io.observe(el); }
-    });
-    arm(document);
-    const mo = new MutationObserver((muts) => muts.forEach((m) => m.addedNodes.forEach((n) => {
-      if (n.nodeType === 1) { if (n.hasAttribute?.("data-reveal") && !seen.has(n)) { seen.add(n); io.observe(n); } arm(n); }
-    })));
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    update();
+    const t1 = window.setTimeout(() => { collect(); update(); }, 300);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    const mo = new MutationObserver(() => { collect(); onScroll(); });
     mo.observe(document.body, { childList: true, subtree: true });
-    return () => { io.disconnect(); mo.disconnect(); };
-  }, [pathname]);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      mo.disconnect();
+      if (raf) cancelAnimationFrame(raf);
+      window.clearTimeout(t1);
+    };
+  }, [pathname, lang]);
 
   // Subtle scroll-scrubbed parallax for decorative [data-parallax]
   // layers: position is a pure function of scroll, so it reverses
