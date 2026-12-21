@@ -47,7 +47,7 @@ export default function Hero() {
               <CardAction
                 className={cvButton}
                 href="/Abdallah-Ayman-CV.pdf?v=2"
-                download="Abdallah_Ayman_Frontend.pdf"
+                download="Abdallah Ayman | Front-End Developer.pdf"
               >
                 Download CV<span aria-hidden="true"> ↓</span>
               </CardAction>

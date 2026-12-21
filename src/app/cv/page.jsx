@@ -97,7 +97,7 @@ export default function CvPage() {
             <CardAction
               className={downloadButton}
               href="/Abdallah-Ayman-CV.pdf?v=2"
-              download="Abdallah_Ayman_Frontend.pdf"
+              download="Abdallah Ayman | Front-End Developer.pdf"
             >
               Download PDF<span aria-hidden="true"> ↓</span>
             </CardAction>
@@ -240,7 +240,7 @@ export default function CvPage() {
             <CardAction
               className={downloadButton}
               href="/Abdallah-Ayman-CV.pdf?v=2"
-              download="Abdallah_Ayman_Frontend.pdf"
+              download="Abdallah Ayman | Front-End Developer.pdf"
             >
               Download PDF<span aria-hidden="true"> ↓</span>
             </CardAction>
