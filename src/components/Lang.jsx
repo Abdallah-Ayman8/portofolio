@@ -113,7 +113,7 @@ const dict = {
       sendWhatsapp: "Send via WhatsApp",
       formErrors: { name: "Please enter your name.", phone: "Enter a valid WhatsApp number, e.g. +20 100 123 4567." },
       backHome: "← Back to home",
-      waMessage: (name, pkg, msg) => `Hello, I'm ${name || "..."}, interested in the ${pkg} package. ${msg}`,
+      waMessage: (name, pkg, msg) => `Hello, I'm interested in the ${pkg} package.${msg ? ` ${msg}` : ""}`,
       packages: [
         { name: "Landing Page", sub: "One-page website", days: "4–5 working days", feats: ["One professional page for your product or service", "Responsive design for every screen", "Direct WhatsApp button for orders", "Fast loading and basic SEO"] },
         { name: "Business Website", sub: "Complete company website", days: "7–10 working days", feats: ["Multiple pages: about, services, contact", "Arabic and English with full RTL support", "Dashboard to edit content yourself", "Light and dark mode"] },
@@ -245,7 +245,7 @@ const dict = {
       sendWhatsapp: "إرسال عبر واتساب",
       formErrors: { name: "من فضلك اكتب اسمك.", phone: "اكتب رقم واتساب صحيح، مثل +20 100 123 4567." },
       backHome: "العودة للرئيسية →",
-      waMessage: (name, pkg, msg) => `السلام عليكم، أنا ${name || "..."}، مهتم بباقة ${pkg}. ${msg}`,
+      waMessage: (name, pkg, msg) => `السلام عليكم، مهتم بباقة ${pkg}.${msg ? ` ${msg}` : ""}`,
       packages: [
         { name: "صفحة هبوط", sub: "موقع من صفحة واحدة", days: "٤–٥ أيام عمل", feats: ["صفحة واحدة احترافية لمنتجك أو خدمتك", "تصميم متجاوب مع كل الشاشات", "زر واتساب مباشر للطلبات", "سرعة تحميل عالية وتحسين محركات بحث أساسي"] },
         { name: "موقع شركة متكامل", sub: "موقع شركة كامل", days: "٧–١٠ أيام عمل", feats: ["صفحات متعددة: من نحن، خدماتنا، تواصل", "عربي وإنجليزي مع دعم RTL كامل", "لوحة تحكم لتعديل المحتوى بنفسك", "وضع ليلي ونهاري"] },
@@ -323,6 +323,68 @@ function loadLangFonts() {
   }
 }
 
+
+// Language switch happens client-side (pushState), so Next never
+// re-renders the route metadata: without this the tab title, canonical
+// and social card stay in the previous language after switching.
+// Keep these in step with each route's server metadata.
+const SITE = "https://portfolio-tau-coral-97.vercel.app";
+const routeMeta = {
+  "/": {
+    en: ["Abdallah Ayman | Front-End Developer", "Abdallah Ayman is a front-end developer in Qalyub, Egypt, building web apps with React, Next.js and Tailwind CSS. Three live projects, with code where the repo is public."],
+    ar: ["عبدالله أيمن | مطوّر واجهات أمامية", "مطوّر واجهات أمامية في قليوب، مصر، يبني تطبيقات ويب بـ React وNext.js وTailwind CSS."],
+  },
+  "/services": {
+    en: ["Services | Abdallah Ayman", "Fast, professional websites for small businesses and stores in Egypt — landing pages, business websites and online stores, ordered over WhatsApp."],
+    ar: ["الخدمات | عبدالله أيمن", "مواقع سريعة واحترافية للشركات الصغيرة والمتاجر في مصر — صفحات هبوط ومواقع شركات ومتاجر إلكترونية، والطلب عبر واتساب."],
+  },
+  "/cv": {
+    en: ["CV | Abdallah Ayman", "The CV of Abdallah Ayman, front-end developer in Qalyub, Egypt: profile, education, skills, experience and projects, with a PDF to download."],
+    ar: ["السيرة الذاتية | عبدالله أيمن", "السيرة الذاتية لعبدالله أيمن، مطوّر واجهات أمامية في قليوب، مصر."],
+  },
+  "/work/primestep": {
+    en: ["PRIME STEP | Abdallah Ayman", "PRIME STEP is a bilingual footwear store built for the Egyptian market."],
+    ar: ["PRIME STEP | عبدالله أيمن", "PRIME STEP متجر أحذية ثنائي اللغة مبني للسوق المصري."],
+  },
+  "/work/recipelab": {
+    en: ["RecipeLab | Abdallah Ayman", "RecipeLab is a recipe browser built on the Next.js App Router."],
+    ar: ["RecipeLab | عبدالله أيمن", "RecipeLab متصفح وصفات مبني على Next.js App Router."],
+  },
+  "/work/bookify": {
+    en: ["Bookify | Abdallah Ayman", "Bookify is a book search and library app built with React and Vite."],
+    ar: ["Bookify | عبدالله أيمن", "Bookify تطبيق بحث عن الكتب ومكتبة مبني بـ React وVite."],
+  },
+};
+
+function syncMetadata(next) {
+  const base = window.location.pathname.replace(/^\/ar(?=\/|$)/, "") || "/";
+  const entry = routeMeta[base];
+  if (!entry) return; // 404 etc. manage their own title
+  const [title, description] = entry[next];
+  const path = next === "ar" ? (base === "/" ? "/ar" : `/ar${base}`) : base;
+  const url = SITE + path;
+  document.title = title;
+  const setMeta = (selector, attrs) => {
+    let el = document.head.querySelector(selector);
+    if (!el) { el = document.createElement("meta"); document.head.appendChild(el); }
+    Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
+  };
+  setMeta('meta[name="description"]', { name: "description", content: description });
+  setMeta('meta[property="og:title"]', { property: "og:title", content: title });
+  setMeta('meta[property="og:description"]', { property: "og:description", content: description });
+  setMeta('meta[property="og:url"]', { property: "og:url", content: url });
+  setMeta('meta[property="og:locale"]', { property: "og:locale", content: next === "ar" ? "ar_EG" : "en_US" });
+  setMeta('meta[name="twitter:title"]', { name: "twitter:title", content: title });
+  setMeta('meta[name="twitter:description"]', { name: "twitter:description", content: description });
+  let canonical = document.head.querySelector('link[rel="canonical"]');
+  if (!canonical) {
+    canonical = document.createElement("link");
+    canonical.rel = "canonical";
+    document.head.appendChild(canonical);
+  }
+  canonical.href = url;
+}
+
 export function LangProvider({ children, initialLang = "en" }) {
   const pathname = usePathname();
   // Server already rendered this language (see proxy + root layout),
@@ -343,6 +405,7 @@ export function LangProvider({ children, initialLang = "en" }) {
       langRef.current = next;
       document.documentElement.lang = next;
       document.documentElement.dir = next === "ar" ? "rtl" : "ltr";
+      syncMetadata(next);
       setLangState(next);
     };
     apply();
@@ -372,6 +435,7 @@ export function LangProvider({ children, initialLang = "en" }) {
     // after this call already shows the flipped layout.
     document.documentElement.lang = next;
     document.documentElement.dir = next === "ar" ? "rtl" : "ltr";
+    syncMetadata(next);
     setLangState(next);
     try {
       window.localStorage.setItem("portfolio-lang", next);

@@ -56,7 +56,7 @@ export default function Hero() {
               {spec.map(([key, value]) => (
                 <div
                   key={key}
-                  data-reveal="fade" className="grid grid-cols-[88px_minmax(0,1fr)] items-baseline gap-3 border-t border-[#4a3e34] py-2.5 font-[family-name:var(--font-mono)] text-[11.5px] leading-[1.5] last:border-b"
+                  data-reveal="fade" className="grid grid-cols-[88px_minmax(0,1fr)] items-baseline gap-3 border-t border-[#4a3e34] py-2.5 font-[family-name:var(--font-mono)] text-[13px] leading-[1.5] last:border-b"
                 >
                   <dt className="mono-label text-[10.5px]">{key}</dt>
                   <dd dir="auto">{value}</dd>

@@ -18,6 +18,9 @@ const plexArabic = IBM_Plex_Sans_Arabic({
   subsets: ["arabic"],
   weight: ["400", "500", "600", "700"],
   display: "swap",
+  // Preload on every page (incl. English) so the first switch to
+  // Arabic never paints in a fallback font.
+  preload: true,
 });
 
 const jetbrains = JetBrains_Mono({

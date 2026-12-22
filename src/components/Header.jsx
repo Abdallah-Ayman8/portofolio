@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useLang } from "./Lang";
+import { usePathname } from "next/navigation";
 
 const items = [
   ["home", "/"], ["work", "/#work"], ["about", "/#about"], ["contact", "/#contact"],
@@ -10,6 +11,8 @@ const items = [
 ];
 function NavMenu({ open, setOpen }) {
   const { t, prefix } = useLang();
+  const pathname = usePathname() || "/";
+  const base = pathname.replace(/^\/ar(?=\/|$)/, "") || "/";
   const ref = useRef(null);
   useEffect(() => {
     const close = (e) => { if (!ref.current?.contains(e.target)) setOpen(false); };
@@ -19,8 +22,11 @@ function NavMenu({ open, setOpen }) {
     return () => { document.removeEventListener("pointerdown", close); document.removeEventListener("keydown", esc); };
   }, []);
   const hrefFor = (href) => (href === "/" ? prefix || "/" : `${prefix}${href}`);
+  // No relative on the wrapper: the absolute menu panel must resolve
+  // against the sticky header, so top-[calc(100%+8px)] is 8px below
+  // the header and inset-x-3 spans its width.
   return (
-    <div ref={ref} className="relative lg:hidden">
+    <div ref={ref} className="lg:hidden">
       {open && (
         <button type="button" aria-hidden="true" tabIndex={-1} onClick={() => setOpen(false)}
           className="fixed inset-0 z-40 cursor-pointer bg-[rgba(28,23,18,0.72)] lg:hidden" />
@@ -35,10 +41,11 @@ function NavMenu({ open, setOpen }) {
           <span className={`absolute left-0 top-[11px] block h-[2px] w-6 bg-current transition-all duration-300 ease-out ${open ? "-translate-y-[4px] -rotate-45" : ""}`} />
         </span>
       </button>
-      <div role="menu" aria-hidden={!open} inert={!open ? true : undefined} className={`fixed inset-x-3 top-[72px] z-50 w-auto origin-top rounded-2xl border border-[#4a3e34] bg-[#241d17] p-2 shadow-lg transition-all duration-300 ease-out sm:top-[80px] ${open ? "pointer-events-auto translate-y-0 scale-100 opacity-100" : "pointer-events-none -translate-y-2 scale-95 opacity-0"}`}>
+      <div role="menu" aria-hidden={!open} inert={!open ? true : undefined} className={`absolute inset-x-3 top-[calc(100%+8px)] z-50 w-auto origin-top rounded-2xl border border-[#4a3e34] bg-[#241d17] p-2 shadow-lg transition-all duration-300 ease-out ${open ? "pointer-events-auto translate-y-0 scale-100 opacity-100" : "pointer-events-none -translate-y-2 scale-95 opacity-0"}`}>
         {items.map(([label, href], i) => (
           <Link key={href} href={hrefFor(href)} role="menuitem" tabIndex={open ? 0 : -1} onClick={() => setOpen(false)}
-            className="block rounded-xl px-4 py-2.5 text-sm transition-all duration-200 hover:bg-[#2c241c] hover:text-[#d98a68]"
+            aria-current={!href.includes("#") && base === href ? "page" : undefined}
+            className="flex min-h-11 items-center rounded-xl px-4 py-3 text-sm transition-all duration-200 hover:bg-[#2c241c] hover:text-[#d98a68]"
             style={{ transitionDelay: open ? `${i * 25}ms` : "0ms", opacity: open ? 1 : 0, transform: open ? "none" : "translateY(4px)" }}>
             {t.nav[label] || label}
           </Link>
@@ -54,6 +61,8 @@ const link =
 
 export default function Header({ absolute = false, hideCv = false }) {
   const { lang, setLang, t, prefix } = useLang();
+  const pathname = usePathname() || "/";
+  const base = pathname.replace(/^\/ar(?=\/|$)/, "") || "/";
   const root = prefix;
   const [menuOpen, setMenuOpen] = useState(false);
   const [visible, setVisible] = useState(true);
@@ -210,6 +219,7 @@ export default function Header({ absolute = false, hideCv = false }) {
       <div className="shell flex items-center justify-between gap-3 py-2.5 min-[480px]:gap-6 sm:py-5">
         <a
           href={root || "/"}
+          aria-current={base === "/" ? "page" : undefined}
           className="flex shrink-0 items-baseline gap-2.5 py-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d98a68]"
         >
           <span className={`whitespace-nowrap text-[15px] font-semibold ${lang === "ar" ? "arabic-name text-[16px]" : "tracking-[-.01em]"}`}>
@@ -229,11 +239,11 @@ export default function Header({ absolute = false, hideCv = false }) {
           <a className={`${link} hidden lg:flex`} href={`${root}/#contact`}>
             {t.nav.contact}
           </a>
-          <Link className={`${link} hidden lg:flex`} href={`${root}/services`}>
+          <Link className={`${link} hidden lg:flex`} href={`${root}/services`} aria-current={base === "/services" ? "page" : undefined}>
             {t.nav.services}
           </Link>
           {!hideCv && (
-            <Link className={`${link} hidden whitespace-nowrap lg:flex`} href={`${root}/cv`}>
+            <Link className={`${link} hidden whitespace-nowrap lg:flex`} href={`${root}/cv`} aria-current={base === "/cv" ? "page" : undefined}>
               {t.nav.showCv}
             </Link>
           )}
