@@ -26,40 +26,40 @@ export default function Hero() {
             <h1 data-reveal="left" className="h1 m-0 p-0 text-start">
               <span dir={lang === "ar" ? "rtl" : "ltr"} className={lang === "ar" ? "arabic-name" : undefined}>{t.name}<span className="text-[#d98a68]">.</span></span>
             </h1>
-            <p data-reveal="up" className="mt-2.5 text-[17px] tracking-[-.012em] text-[#b5a898] sm:text-[clamp(1.125rem,2vw,1.55rem)]">
+            <p data-reveal="up" data-reveal-delay="90" className="mt-2.5 text-[17px] tracking-[-.012em] text-[#b5a898] sm:text-[clamp(1.125rem,2vw,1.55rem)]">
               {t.role}
             </p>
-            <p data-reveal="up" className="body-copy mt-6 sm:mt-7">
+            <p data-reveal="up" data-reveal-delay="180" className="body-copy mt-6 sm:mt-7">
               {t.hero.intro}
             </p>
-            <div data-reveal="up" className="mt-7 flex flex-wrap items-center gap-2.5">
-              <CardAction
+            <div className="mt-7 flex flex-wrap items-center gap-2.5">
+              <span data-reveal="pop" data-reveal-delay="270" className="inline-flex"><CardAction
                 className={cvButton}
                 href="/Abdallah-Ayman-CV.pdf?v=2"
                 download="Abdallah Ayman | Front-End Developer.pdf"
               >
                 {t.hero.downloadCv}<span aria-hidden="true"> ↓</span>
-              </CardAction>
-              <CardAction className={cvButton} href={`${prefix}/cv`}>
+              </CardAction></span>
+              <span data-reveal="pop" data-reveal-delay="360" className="inline-flex"><CardAction className={cvButton} href={`${prefix}/cv`}>
                 {t.hero.showCv}<span aria-hidden="true"> →</span>
-              </CardAction>
+              </CardAction></span>
             </div>
           </div>
 
-          <div data-reveal="right">
-            <p className="body-copy">
+          <div>
+            <p data-reveal="right" data-reveal-delay="140" className="body-copy">
               {t.hero.degree}
               {availability.graduating ? t.hero.graduating(availability.graduating) : ""}
               {t.hero.degreeTail}
             </p>
             <dl className="mt-4">
-              {spec.map(([key, value]) => (
+              {spec.map(([key, value], i) => (
                 <div
                   key={key}
-                  data-reveal="fade" className="grid grid-cols-[88px_minmax(0,1fr)] items-baseline gap-3 border-t border-[#4a3e34] py-2.5 font-[family-name:var(--font-mono)] text-[13px] leading-[1.5] last:border-b"
+                  data-reveal={i % 2 ? "left" : "right"} data-reveal-delay={240 + i * 130} data-reveal-speed={0.85 + i * 0.08} className="grid grid-cols-[88px_minmax(0,1fr)] items-baseline gap-3 border-t border-[#4a3e34] py-2.5 font-[family-name:var(--font-mono)] text-[13px] leading-[1.5] last:border-b"
                 >
-                  <dt className="mono-label text-[10.5px]">{key}</dt>
-                  <dd dir="auto">{value}</dd>
+                  <dt data-reveal="fade" data-reveal-delay={300 + i * 130} className="mono-label text-[10.5px]">{key}</dt>
+                  <dd data-reveal="up" data-reveal-delay={360 + i * 130} data-reveal-distance="0.6" dir="auto">{value}</dd>
                 </div>
               ))}
             </dl>
@@ -67,9 +67,9 @@ export default function Hero() {
         </div>
 
         <div className="mt-9 grid grid-cols-1 gap-3.5 border-t border-[#4a3e34] py-6 sm:mt-11 sm:grid-cols-3 sm:gap-6 sm:py-4 sm:pb-8">
-          {strip.map(([label, value]) => (
-            <div key={label} data-reveal="up" className="text-[13.5px] text-[#b5a898]">
-              <span className="mono-label mb-1.5 block text-[10.5px]">
+          {strip.map(([label, value], i) => (
+            <div key={label} data-reveal="tilt" data-reveal-delay={i * 140} className="text-[13.5px] text-[#b5a898]">
+              <span data-reveal="fade" data-reveal-delay={70 + i * 140} className="mono-label mb-1.5 block text-[10.5px]">
                 {label}
               </span>
               {value}

@@ -24,11 +24,11 @@ const contact = [
   ],
 ];
 
-function Section({ title, note, children }) {
+function Section({ title, note, children, delay = 0 }) {
   return (
-    <section data-reveal="up" className="mt-9 border-t border-[#4a3e34] pt-[18px] sm:mt-11 sm:pt-[22px]">
+    <section data-reveal="up" data-reveal-delay={delay} className="mt-9 border-t border-[#4a3e34] pt-[18px] sm:mt-11 sm:pt-[22px]">
       <div className="flex items-baseline justify-between gap-5">
-        <h2 className="text-[15px] font-semibold tracking-[-.01em]">{title}</h2>
+        <h2 data-reveal="left" data-reveal-delay={delay + 60} className="text-[15px] font-semibold tracking-[-.01em]">{title}</h2>
         {note ? <p className="mono-label text-[10.5px]">{note}</p> : null}
       </div>
       <div className="mt-3.5">{children}</div>
@@ -53,11 +53,11 @@ export default function CvContent() {
           </p>
 
           <div data-reveal="fade" className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1">
-            {contact.map(([label, value, href]) => (
+            {contact.map(([label, value, href], i) => (
               <a
                 key={label}
                 href={href}
-                dir="ltr" className="mono-label inline-flex min-h-11 items-center text-[#cdbfb2] transition-colors hover:text-[#d98a68] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d98a68]"
+                data-reveal="fade" data-reveal-delay={i * 90} dir="ltr" className="mono-label inline-flex min-h-11 items-center text-[#cdbfb2] transition-colors hover:text-[#d98a68] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d98a68]"
               >
                 {value}
               </a>
@@ -77,13 +77,13 @@ export default function CvContent() {
             </p>
           </div>
 
-          <Section title={t.cv.profile}>
+          <Section delay={0} title={t.cv.profile}>
             <p className="body-copy">
               {t.cv.profileText}
             </p>
           </Section>
 
-          <Section title={t.cv.education}>
+          <Section delay={70} title={t.cv.education}>
             <p className="text-[15.5px] font-semibold">{t.cv.degree}</p>
             <p className="body-copy mt-1">
               SHA Academy{" "}
@@ -93,12 +93,12 @@ export default function CvContent() {
             </p>
           </Section>
 
-          <Section title={t.cv.skills}>
+          <Section delay={140} title={t.cv.skills}>
             <dl className="grid grid-cols-1 gap-y-2.5 sm:grid-cols-[minmax(0,11rem)_minmax(0,1fr)] sm:gap-x-8">
-              {skills.map(([label, value]) => (
+              {skills.map(([label, value], i) => (
                 <div
                   key={label}
-                  data-reveal="fade" className="grid grid-cols-1 sm:col-span-2 sm:grid-cols-[minmax(0,11rem)_minmax(0,1fr)] sm:gap-x-8"
+                  data-reveal="right" data-reveal-delay={i * 110} className="grid grid-cols-1 sm:col-span-2 sm:grid-cols-[minmax(0,11rem)_minmax(0,1fr)] sm:gap-x-8"
                 >
                   <dt className="mono-label text-[10.5px]">{label}</dt>
                   <dd dir="auto" className="body-copy mt-1 sm:mt-0">
@@ -109,7 +109,7 @@ export default function CvContent() {
             </dl>
           </Section>
 
-          <Section title={t.cv.experience} note="2026">
+          <Section delay={210} title={t.cv.experience} note="2026">
             <p className="text-[15.5px] font-semibold">
               {t.cv.jobTitle}
             </p>
@@ -123,10 +123,10 @@ export default function CvContent() {
             </ul>
           </Section>
 
-          <Section title={t.cv.projects}>
+          <Section delay={280} title={t.cv.projects}>
             <ul className="space-y-6">
-              {projects.map((project) => (
-                <li key={project.slug} data-reveal="up">
+              {projects.map((project, i) => (
+                <li key={project.slug} data-reveal="up" data-reveal-delay={i * 130}>
                   <Link
                     href={`${prefix}/work/${project.slug}`}
                     className="-my-2.5 inline-flex min-h-11 items-center py-2.5 text-[15.5px] font-semibold transition-colors hover:text-[#d98a68] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d98a68]"
@@ -156,8 +156,8 @@ export default function CvContent() {
                     )}
                   </p>
                   <ul className="body-copy mt-2 space-y-1.5">
-                    {(projectLines[project.slug] || []).map((line) => (
-                      <li key={line} className="flex gap-2.5">
+                    {(projectLines[project.slug] || []).map((line, li) => (
+                      <li key={line} data-reveal="fade" data-reveal-delay={80 + li * 80} className="flex gap-2.5">
                         <span aria-hidden="true" className="text-[#a59788]">
                           •
                         </span>
@@ -170,7 +170,7 @@ export default function CvContent() {
             </ul>
           </Section>
 
-          <Section title={t.cv.references}>
+          <Section delay={350} title={t.cv.references}>
             <p className="text-[15.5px] font-semibold">
               Youssef Mahmoud
               <span className="font-normal text-[#b5a898]">

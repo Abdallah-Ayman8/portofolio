@@ -106,7 +106,6 @@ export default function ScrollUx() {
       // Chase rate per 60fps frame: ~0.10 crawling, ~0.62 flicking;
       // at rest a firmer rate so the settle to 1 always completes.
       const base = resting ? Math.max(0.22, 0.10 + 0.52 * speed) : 0.10 + 0.52 * speed;
-      const alpha = 1 - Math.pow(1 - base, dt / 16.7);
 
       const vh = window.innerHeight;
       const rtl = document.documentElement.dir === "rtl";
@@ -115,6 +114,14 @@ export default function ScrollUx() {
       let unsettled = false;
       for (const el of els) {
         const r = el.getBoundingClientRect();
+        // Per-component timing: data-reveal-delay (ms) shifts this
+        // element's own enter/exit window, so siblings stagger one by
+        // one in both scroll directions; data-reveal-speed scales how
+        // fast it chases (still velocity-aware); data-reveal-distance
+        // scales travel. Resting still forces opacity 1 on screen.
+        const delayPx = Math.min(190, Math.max(0, parseFloat(el.dataset.revealDelay) || 0) * 0.22);
+        const speedMul = Math.min(1.6, Math.max(0.45, parseFloat(el.dataset.revealSpeed) || 1));
+        const alpha = 1 - Math.pow(1 - Math.min(0.85, base * speedMul), dt / 16.7);
         let target;
         if (r.bottom < -60 || r.top > vh + 60) target = 0;
         else {
@@ -122,10 +129,10 @@ export default function ScrollUx() {
           // well before mid-screen. Exit: bottom travels 36% -> 4%.
           // Elements already in the exit zone at scroll 0 (hero name)
           // rest fully in: exit starts at their own resting bottom.
-          const enter = clamp01((vh * 0.94 - r.top) / (vh * 0.24));
+          const enter = clamp01((vh * 0.94 - delayPx - r.top) / (vh * 0.24));
           const restingBottom = r.bottom + y;
           const exitStart = Math.min(vh * 0.36, restingBottom);
-          const exit = clamp01((r.bottom - vh * 0.04) / Math.max(1, exitStart - vh * 0.04));
+          const exit = clamp01((r.bottom - delayPx * 0.45 - vh * 0.04) / Math.max(1, exitStart - vh * 0.04));
           const onScreen = r.top < vh && r.bottom > 0;
           target = (atBottom || resting) && onScreen ? 1 : ease(Math.min(enter, exit));
           // Keep frames coming until the resting settle can apply, even
@@ -142,13 +149,16 @@ export default function ScrollUx() {
         el.dataset.scrubP = key;
         const kind = el.dataset.reveal || "";
         const d = 1 - p;
-        const ty = mobile ? 20 : 30;
+        const dist = Math.min(2, Math.max(0.3, parseFloat(el.dataset.revealDistance) || 1));
+        const ty = (mobile ? 20 : 30) * dist;
         let transform;
-        if (kind === "left") transform = `translate3d(${(rtl ? 1 : -1) * 38 * d}px, ${14 * d}px, 0)`;
-        else if (kind === "right") transform = `translate3d(${(rtl ? -1 : 1) * 38 * d}px, ${14 * d}px, 0)`;
-        else if (kind === "scale") transform = `translate3d(0, ${24 * d}px, 0) scale(${0.96 + 0.04 * p})`;
+        if (kind === "left") transform = `translate3d(${(rtl ? 1 : -1) * 38 * dist * d}px, ${14 * d}px, 0)`;
+        else if (kind === "right") transform = `translate3d(${(rtl ? -1 : 1) * 38 * dist * d}px, ${14 * d}px, 0)`;
+        else if (kind === "scale") transform = `translate3d(0, ${24 * dist * d}px, 0) scale(${0.96 + 0.04 * p})`;
+        else if (kind === "pop") transform = `translate3d(0, ${16 * dist * d}px, 0) scale(${0.9 + 0.1 * p})`;
+        else if (kind === "tilt") transform = `perspective(900px) rotateX(${(7 * d).toFixed(2)}deg) translate3d(0, ${26 * dist * d}px, 0)`;
         else if (kind === "line") transform = `scaleX(${p})`;
-        else if (kind === "fade") transform = `translate3d(0, ${12 * d}px, 0)`;
+        else if (kind === "fade") transform = `translate3d(0, ${12 * dist * d}px, 0)`;
         else transform = `translate3d(0, ${ty * d}px, 0)`;
         el.style.opacity = String(p);
         el.style.transform = p >= 1 ? "none" : transform;

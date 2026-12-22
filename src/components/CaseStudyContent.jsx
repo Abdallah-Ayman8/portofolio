@@ -23,17 +23,17 @@ export default function CaseStudyContent({ study, project }) {
         {ar ? "→" : "←"} {t.caseStudy.back}
       </Link>
 
-      <h1 dir="ltr" data-reveal="left" className="h1 mt-2 text-start rtl:text-right">
+      <h1 dir="ltr" data-reveal="left" data-reveal-delay="80" className="h1 mt-2 text-start rtl:text-right">
         {study.title}
         <span className="text-[#d98a68]">.</span>
       </h1>
 
       <div data-reveal="fade" className="mt-3 flex flex-wrap items-baseline gap-x-4 gap-y-1.5">
-        <span className="mono-label text-[10.5px]">{ar ? study.tagAr || study.tag : study.tag}</span>
-        <span dir="ltr" className="mono-label text-[10.5px]">{study.stack}</span>
+        <span data-reveal="fade" data-reveal-delay="170" className="mono-label text-[10.5px]">{ar ? study.tagAr || study.tag : study.tag}</span>
+        <span data-reveal="fade" data-reveal-delay="250" dir="ltr" className="mono-label text-[10.5px]">{study.stack}</span>
       </div>
 
-      <div data-reveal="scale" className="relative mt-7 aspect-[3/2] overflow-hidden border border-[#4a3e34] bg-[#241d17] sm:aspect-[2/1]">
+      <div data-reveal="tilt" data-reveal-delay="120" className="relative mt-7 aspect-[3/2] overflow-hidden border border-[#4a3e34] bg-[#241d17] sm:aspect-[2/1]">
         <LivePreview
           src={project.demoUrl}
           title={study.title}
@@ -45,12 +45,12 @@ export default function CaseStudyContent({ study, project }) {
 
       <div className="body-copy mt-8 grid grid-cols-1 gap-y-5 sm:mt-10 lg:grid-cols-[minmax(0,65ch)]">
         <p data-reveal="up" className="text-[#f1e8db]">{ar ? study.introAr || study.intro : study.intro}</p>
-        {(ar ? study.bodyAr || study.body : study.body).map((paragraph) => (
-          <p key={paragraph.slice(0, 24)} data-reveal="up">{paragraph}</p>
+        {(ar ? study.bodyAr || study.body : study.body).map((paragraph, i) => (
+          <p key={paragraph.slice(0, 24)} data-reveal="up" data-reveal-delay={i * 110}>{paragraph}</p>
         ))}
       </div>
 
-      <div data-reveal="fade" className="mt-8 flex flex-wrap items-center gap-2.5 border-t border-[#4a3e34] pt-6">
+      <div data-reveal="pop" data-reveal-delay="140" className="mt-8 flex flex-wrap items-center gap-2.5 border-t border-[#4a3e34] pt-6">
         <CardAction
           className={button}
           href={project.demoUrl}

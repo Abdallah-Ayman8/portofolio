@@ -27,9 +27,9 @@ export default function Work() {
       </div>
 
       <div className="grid grid-cols-1 gap-[34px] sm:grid-cols-2 sm:gap-x-8 sm:gap-y-[42px] lg:gap-x-[42px]">
-        {projects.map((project) => (
-          <article key={project.title} data-reveal="scale" className="group premium-card flex flex-col rounded-[4px] p-2 -m-2">
-            <div className="card-shine relative aspect-[3/2] overflow-hidden border border-[#4a3e34] bg-[#241d17] transition-[border-color] duration-500 group-hover:border-[#d98a68]/60">
+        {projects.map((project, i) => (
+          <article key={project.title} data-reveal="tilt" data-reveal-delay={i * 130} className="group premium-card flex flex-col rounded-[4px] p-2 -m-2">
+            <div data-reveal="scale" data-reveal-delay={60 + i * 130} className="card-shine relative aspect-[3/2] overflow-hidden border border-[#4a3e34] bg-[#241d17] transition-[border-color] duration-500 group-hover:border-[#d98a68]/60">
               {project.demoUrl ? (
                 <LivePreview
                   src={project.demoUrl}
@@ -54,7 +54,7 @@ export default function Work() {
                 </span>
               )}
             </div>
-            <div className="mt-4 flex items-baseline justify-between gap-3.5">
+            <div data-reveal="up" data-reveal-delay={130 + i * 130} className="mt-4 flex items-baseline justify-between gap-3.5">
               <h3 className="text-[19px] font-semibold tracking-[-.015em]">
                 <Link
                   className="-my-2.5 inline-block py-2.5 transition-colors hover:text-[#d98a68] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d98a68]"
@@ -67,13 +67,13 @@ export default function Work() {
                 {lang === "ar" ? project.tagAr || project.tag : project.tag}
               </span>
             </div>
-            <p className="body-copy mt-2 line-clamp-4">
+            <p data-reveal="up" data-reveal-delay={200 + i * 130} className="body-copy mt-2 line-clamp-4">
               {lang === "ar" ? project.descriptionAr || project.description : project.description}
             </p>
-            <p dir="ltr" className="mono-label mt-2.5 text-start rtl:text-right text-[10.5px] leading-[1.7]">
+            <p data-reveal="fade" data-reveal-delay={270 + i * 130} dir="ltr" className="mono-label mt-2.5 text-start rtl:text-right text-[10.5px] leading-[1.7]">
               {project.stack}
             </p>
-            <div className="mt-4 flex flex-wrap items-center gap-2.5">
+            <div data-reveal="pop" data-reveal-delay={340 + i * 130} className="mt-4 flex flex-wrap items-center gap-2.5">
               <CardAction
                 className={button}
                 href={project.demoUrl}
@@ -108,7 +108,7 @@ export default function Work() {
           </article>
         ))}
 
-        <aside data-reveal="up" className="border-t border-[#4a3e34] pt-4">
+        <aside data-reveal="up" data-reveal-delay="120" className="border-t border-[#4a3e34] pt-4">
           <p className="mono-label">{t.work.more}</p>
           <p className="body-copy mt-2.5">
             {t.work.moreText}
