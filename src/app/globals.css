@@ -235,6 +235,50 @@ html[dir="rtl"] h3 {
   letter-spacing: 0;
 }
 
+/* Language-sweep clone freeze: html dir flips the instant the new
+   language goes live underneath, and every html[dir] rule above would
+   restyle the old-language clone mid-sweep — English clone suddenly
+   gets Arabic line-height and loses its tracking/mono labels, Arabic
+   clone gets -0.045em tracking that disconnects its letters. The clone
+   wrapper carries the OLD dir; these rules pin its typography to that
+   dir no matter what html says now. */
+.lang-clone-wrap[dir="ltr"] body { font-family: var(--font-sans); }
+.lang-clone-wrap[dir="ltr"] .h1 { line-height: 0.98; letter-spacing: -0.045em; }
+.lang-clone-wrap[dir="ltr"] .h2 { letter-spacing: -0.02em; }
+.lang-clone-wrap[dir="ltr"] h1,
+.lang-clone-wrap[dir="ltr"] h2,
+.lang-clone-wrap[dir="ltr"] h3 { letter-spacing: revert-layer; }
+.lang-clone-wrap[dir="ltr"] .h1 { letter-spacing: -0.045em; }
+.lang-clone-wrap[dir="ltr"] .h2 { letter-spacing: -0.02em; }
+.lang-clone-wrap[dir="ltr"] .mono-label,
+.lang-clone-wrap[dir="ltr"] .btn-mono,
+.lang-clone-wrap[dir="ltr"] .mono-note {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+}
+.lang-clone-wrap[dir="ltr"] .mono-label { letter-spacing: 0.14em; }
+.lang-clone-wrap[dir="ltr"] .btn-mono { letter-spacing: 0.12em; }
+.lang-clone-wrap[dir="ltr"] .mono-note { letter-spacing: 0.02em; text-transform: none; }
+.lang-clone-wrap[dir="ltr"] .rtl\:text-right { text-align: start; }
+.lang-clone-wrap[dir="ltr"] .rtl\:origin-right { transform-origin: left; }
+
+.lang-clone-wrap[dir="rtl"] body {
+  font-family: var(--font-sans), var(--font-arabic), system-ui, sans-serif;
+}
+.lang-clone-wrap[dir="rtl"] .h1 { line-height: 1.18; letter-spacing: 0; }
+.lang-clone-wrap[dir="rtl"] .h2 { letter-spacing: 0; }
+.lang-clone-wrap[dir="rtl"] h1,
+.lang-clone-wrap[dir="rtl"] h2,
+.lang-clone-wrap[dir="rtl"] h3 { letter-spacing: 0; }
+.lang-clone-wrap[dir="rtl"] .mono-label,
+.lang-clone-wrap[dir="rtl"] .btn-mono,
+.lang-clone-wrap[dir="rtl"] .mono-note {
+  font-family: var(--font-sans), var(--font-arabic), system-ui, sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.lang-clone-wrap[dir="rtl"] .rtl\:text-right { text-align: right; }
+
 /* Language toggle sweep: an orange diagonal line travels top-left to
    bottom-right, the new language is already behind it, and cream wind
    streaks trail the line and fade as it passes. The reveal is a diagonal

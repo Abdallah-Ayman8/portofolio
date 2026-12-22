@@ -301,6 +301,28 @@ const windParticles = (() => {
   }).filter((p) => p.left > -2);
 })();
 
+// Load every weight of both languages' fonts. The Arabic font's
+// unicode-range means an English page never downloads it (the preload
+// is ignored), so without this the first switch to Arabic paints in a
+// system fallback font and swaps to IBM Plex Sans Arabic mid-sweep —
+// the visible "font changing". Same in reverse for Inter/mono.
+function loadLangFonts() {
+  try {
+    const cs = getComputedStyle(document.documentElement);
+    const fam = (v) => cs.getPropertyValue(v).split(",")[0].trim();
+    const ar = fam("--font-arabic");
+    const sans = fam("--font-sans");
+    const mono = fam("--font-mono");
+    const jobs = [];
+    if (ar) [400, 500, 600, 700].forEach((w) => jobs.push(document.fonts.load(`${w} 16px ${ar}`, "عبدالله أيمن")));
+    if (sans) [400, 500, 600, 700].forEach((w) => jobs.push(document.fonts.load(`${w} 16px ${sans}`, "Abdallah Ayman")));
+    if (mono) [400, 500].forEach((w) => jobs.push(document.fonts.load(`${w} 11px ${mono}`, "WORK 2026")));
+    return Promise.all(jobs).catch(() => {});
+  } catch {
+    return Promise.resolve();
+  }
+}
+
 export function LangProvider({ children, initialLang = "en" }) {
   const pathname = usePathname();
   // Server already rendered this language (see proxy + root layout),
@@ -334,6 +356,15 @@ export function LangProvider({ children, initialLang = "en" }) {
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
   }, [lang]);
+
+  // Warm both languages' fonts while the visitor reads, so switching
+  // never swaps a fallback font for the real one mid-animation.
+  useEffect(() => {
+    const idle = window.requestIdleCallback || ((cb) => setTimeout(cb, 600));
+    const cancel = window.cancelIdleCallback || clearTimeout;
+    const id = idle(() => loadLangFonts(), { timeout: 2500 });
+    return () => cancel(id);
+  }, []);
 
   const applyLang = (next) => {
     langRef.current = next;
@@ -391,17 +422,29 @@ export function LangProvider({ children, initialLang = "en" }) {
     }
     const oldDir = document.documentElement.dir || "ltr";
     const scrollY = window.scrollY;
-    requestAnimationFrame(() => {
+    requestAnimationFrame(async () => {
       const clone = document.body.cloneNode(true);
       clone.querySelectorAll("script, iframe, .lang-sweep-fx").forEach((el) => el.remove());
       clone.querySelectorAll("[data-reveal]").forEach((el) => el.classList.add("is-in"));
       const wrap = document.createElement("div");
       wrap.setAttribute("aria-hidden", "true");
+      // lang-clone-wrap + old dir freeze the clone's typography (see
+      // globals.css) when html dir flips underneath it.
+      wrap.className = "lang-clone-wrap";
       wrap.dir = oldDir;
       wrap.style.cssText = `position:fixed;inset:0;z-index:9998;overflow:hidden;pointer-events:none;background:#1c1712;`;
       clone.style.cssText = `margin:0;width:${window.innerWidth}px;transform:translateY(${-scrollY}px);`;
       wrap.appendChild(clone);
       document.body.appendChild(wrap);
+      // The clone covers the screen, so give the target language's
+      // fonts a brief moment to arrive before it is revealed — no
+      // fallback-font paint swapping to the real font mid-sweep.
+      // Capped so a slow font never stalls the sweep; the clip syncs
+      // to the line below either way.
+      await Promise.race([
+        loadLangFonts(),
+        new Promise((r) => setTimeout(r, 350)),
+      ]);
       // New language goes live underneath, already in place behind the line.
       flushSync(() => applyLang(next));
       window.scrollTo({ top: scrollY, behavior: "instant" });
