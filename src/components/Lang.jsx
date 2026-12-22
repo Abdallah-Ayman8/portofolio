@@ -111,9 +111,9 @@ const dict = {
       packageLabel: "Package",
       projectDetails: "Project details", detailsPlaceholder: "Tell me about your project...",
       sendWhatsapp: "Send via WhatsApp",
-      formErrors: { name: "Please enter your name.", phone: "Enter a valid WhatsApp number, e.g. +20 100 123 4567." },
+      formErrors: { name: "Please enter your name.", phone: "Enter a valid WhatsApp number, e.g. +20 100 123 4567.", pkg: "Please choose a package." },
       backHome: "← Back to home",
-      waMessage: (name, pkg, msg) => `Hello, I'm interested in the ${pkg} package.${msg ? ` ${msg}` : ""}`,
+      waMessage: (name, phone, pkg, msg) => `Hello${name ? `, I'm ${name}` : ""}. ${pkg ? `I'm interested in the ${pkg} package.` : "I'd like to start a project."}${phone ? ` My WhatsApp number: ${phone}.` : ""}${msg ? ` ${msg}` : ""}`,
       packages: [
         { name: "Landing Page", sub: "One-page website", days: "4–5 working days", feats: ["One professional page for your product or service", "Responsive design for every screen", "Direct WhatsApp button for orders", "Fast loading and basic SEO"] },
         { name: "Business Website", sub: "Complete company website", days: "7–10 working days", feats: ["Multiple pages: about, services, contact", "Arabic and English with full RTL support", "Dashboard to edit content yourself", "Light and dark mode"] },
@@ -243,9 +243,9 @@ const dict = {
       packageLabel: "الباقة",
       projectDetails: "تفاصيل المشروع", detailsPlaceholder: "احكيلي عن مشروعك...",
       sendWhatsapp: "إرسال عبر واتساب",
-      formErrors: { name: "من فضلك اكتب اسمك.", phone: "اكتب رقم واتساب صحيح، مثل +20 100 123 4567." },
+      formErrors: { name: "من فضلك اكتب اسمك.", phone: "اكتب رقم واتساب صحيح، مثل +20 100 123 4567.", pkg: "من فضلك اختر باقة." },
       backHome: "العودة للرئيسية →",
-      waMessage: (name, pkg, msg) => `السلام عليكم، مهتم بباقة ${pkg}.${msg ? ` ${msg}` : ""}`,
+      waMessage: (name, phone, pkg, msg) => `السلام عليكم${name ? `، أنا ${name}` : ""}، ${pkg ? `مهتم بباقة ${pkg}.` : "عايز أبدأ مشروع."}${phone ? ` رقم واتساب: ${phone}.` : ""}${msg ? ` ${msg}` : ""}`,
       packages: [
         { name: "صفحة هبوط", sub: "موقع من صفحة واحدة", days: "٤–٥ أيام عمل", feats: ["صفحة واحدة احترافية لمنتجك أو خدمتك", "تصميم متجاوب مع كل الشاشات", "زر واتساب مباشر للطلبات", "سرعة تحميل عالية وتحسين محركات بحث أساسي"] },
         { name: "موقع شركة متكامل", sub: "موقع شركة كامل", days: "٧–١٠ أيام عمل", feats: ["صفحات متعددة: من نحن، خدماتنا، تواصل", "عربي وإنجليزي مع دعم RTL كامل", "لوحة تحكم لتعديل المحتوى بنفسك", "وضع ليلي ونهاري"] },
