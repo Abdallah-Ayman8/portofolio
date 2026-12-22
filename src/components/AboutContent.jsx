@@ -56,7 +56,10 @@ const outlineButton =
 // offsets also clipped at the screen edge; the phone stack is centred
 // as a whole and scaled to 0.94 while stacked so every layered edge
 // stays inside the container, growing to full size as it expands.
-// Tablet/desktop behaviour is unchanged.
+// Tablet (640-1023px, approved 2026-12-22): Skills wrap 2 x 3 and
+// How I Work wraps 3 + 2 with the second row start-aligned (left in
+// English / right in Arabic, not centred); same stack/expand/reverse.
+// Desktop behaviour is unchanged.
 function ExpandCards({ as: Tag = "div", itemAs: Item = "div", anchor = "center", lang, className = "", itemClassName, children }) {
   const boxRef = useRef(null);
   const itemRefs = useRef([]);
@@ -210,7 +213,7 @@ export default function AboutContent() {
           {/* Skills & tools (the 6 CV rows) */}
           <section className="mt-[var(--space-section)]">
             <h2 data-reveal="left" className="h2">{t.cv.skills}<span className="text-[#d98a68]">.</span></h2>
-            <ExpandCards anchor="center" lang={lang} className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            <ExpandCards anchor="center" lang={lang} className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {t.cv.skillRows.map(([label, value], i) => (
                 <div key={label} className="premium-card h-full rounded-3xl border border-[#333333] bg-[#161616] p-6 transition-[transform,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,0.61,0.36,1)] hover:border-[#d98a68]/70 motion-reduce:transition-none">
                   <h3 className="mono-label text-[11px]">{label}</h3>
@@ -283,7 +286,7 @@ export default function AboutContent() {
           {/* How I work (the 5 Services steps) */}
           <section className="mt-[var(--space-section)]">
             <h2 data-reveal="left" className="h2">{s.howTitle}</h2>
-            <ExpandCards as="ol" itemAs="li" anchor="start" lang={lang} className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-5" itemClassName={(i) => (i === 4 ? "sm:col-span-2 lg:col-span-1" : "")}>
+            <ExpandCards as="ol" itemAs="li" anchor="start" lang={lang} className="mt-8 grid gap-5 sm:grid-cols-3 lg:grid-cols-5">
               {s.steps.map(([title, d], i) => (
                 <div key={title} className="premium-card h-full rounded-3xl border border-[#333333] bg-[#161616] p-6 transition-[transform,border-color] duration-500 ease-[cubic-bezier(0.22,0.61,0.36,1)] hover:border-[#d98a68]/70 motion-reduce:transition-none">
                   <span aria-hidden="true" className="flex h-9 w-9 items-center justify-center rounded-full border border-[#333333] bg-[#222222] text-sm font-bold text-[#d98a68]">{i + 1}</span>
