@@ -25,8 +25,11 @@ function NavMenu({ open, setOpen }) {
         <button type="button" aria-hidden="true" tabIndex={-1} onClick={() => setOpen(false)}
           className="fixed inset-0 z-40 cursor-pointer bg-[rgba(28,23,18,0.72)] lg:hidden" />
       )}
+      {/* relative + z-[60]: the toggle/close (✕) button stays above the
+          z-40 scrim overlay and the z-50 menu panel while open, so it
+          is never dimmed by the overlay and always clickable. */}
       <button onClick={() => setOpen(!open)} aria-expanded={open} aria-haspopup="menu" aria-label={t.nav.menu}
-        className="mono-label flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-1 px-2 transition-colors hover:text-[#d98a68]">
+        className="mono-label relative z-[60] flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-1 px-2 transition-colors hover:text-[#d98a68]">
         <span className="relative block h-4 w-6" aria-hidden="true">
           <span className={`absolute left-0 top-[3px] block h-[2px] w-6 bg-current transition-all duration-300 ease-out ${open ? "translate-y-[4px] rotate-45" : ""}`} />
           <span className={`absolute left-0 top-[11px] block h-[2px] w-6 bg-current transition-all duration-300 ease-out ${open ? "-translate-y-[4px] -rotate-45" : ""}`} />
