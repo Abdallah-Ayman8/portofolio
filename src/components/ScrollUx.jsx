@@ -62,131 +62,118 @@ export default function ScrollUx() {
     };
   }, [pathname, lang]);
 
-  // Velocity-aware scroll-scrubbed reveal. Each element has a target
-  // progress from its viewport position (so scrolling up reverses and
-  // scrolling down replays), and the displayed progress chases that
-  // target at a rate set by scroll velocity: a slow scroll eases in
-  // gently, a fast flick catches up almost instantly. When scrolling
-  // stops the chase always settles exactly on the target (opacity 1
-  // in view, footer included), so nothing rests faded.
+  // Calm threshold reveal. Each [data-reveal] element animates ONCE
+  // when it has significantly entered the viewport, and reverses only
+  // after it has fully left — with a wide hysteresis band between the
+  // two, so small scrolls change nothing and nothing on screen ever
+  // sits faded or drifting. The motion itself is time-based (premium
+  // ease, short travel, no blur), staggered per component via
+  // data-reveal-delay; a fast flick only shortens the duration a
+  // little. Scrolling up replays the same calm animation in reverse.
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     document.documentElement.classList.add("js-reveal", "js-scrub");
-    const clamp01 = (v) => Math.min(1, Math.max(0, v));
-    const ease = (v) => v * v * (3 - 2 * v);
     let els = [];
-    const shown = new WeakMap(); // el -> displayed progress
+    const state = new WeakMap(); // el -> { p, from, to, start, dur, inside }
     const collect = () => { els = [...document.querySelectorAll("[data-reveal]")]; };
     collect();
     let raf = 0;
     let lastY = window.scrollY;
     let lastT = performance.now();
-    let velocity = 0; // px per second, smoothed
-    let primed = false;
-    let lastScrollAt = 0; // last frame the scroll position actually changed
+    let velocity = 0; // px/s, only to shorten duration on a fast flick
+
+    const paint = (el, p) => {
+      const key = p.toFixed(3);
+      if (el.dataset.scrubP === key) return;
+      el.dataset.scrubP = key;
+      const rtl = document.documentElement.dir === "rtl";
+      const mobile = window.innerWidth < 900;
+      const kind = el.dataset.reveal || "";
+      const d = 1 - p;
+      const dist = Math.min(1.4, Math.max(0.3, parseFloat(el.dataset.revealDistance) || 1));
+      const ty = (mobile ? 12 : 16) * dist;
+      let transform;
+      if (kind === "left") transform = `translate3d(${(rtl ? 1 : -1) * 18 * dist * d}px, ${6 * d}px, 0)`;
+      else if (kind === "right") transform = `translate3d(${(rtl ? -1 : 1) * 18 * dist * d}px, ${6 * d}px, 0)`;
+      else if (kind === "scale") transform = `translate3d(0, ${12 * dist * d}px, 0) scale(${0.985 + 0.015 * p})`;
+      else if (kind === "pop") transform = `translate3d(0, ${8 * dist * d}px, 0) scale(${0.97 + 0.03 * p})`;
+      else if (kind === "tilt") transform = `perspective(900px) rotateX(${(3 * d).toFixed(2)}deg) translate3d(0, ${12 * dist * d}px, 0)`;
+      else if (kind === "line") transform = `scaleX(${p})`;
+      else if (kind === "fade") transform = `translate3d(0, ${6 * dist * d}px, 0)`;
+      else transform = `translate3d(0, ${ty * d}px, 0)`;
+      el.style.opacity = String(p);
+      el.style.transform = p >= 1 ? "none" : transform;
+      el.style.filter = "none";
+      el.classList.toggle("is-in", p > 0.5);
+    };
 
     const frame = (now) => {
       raf = 0;
       const dt = Math.min(64, Math.max(1, now - lastT));
       const y = window.scrollY;
       const instant = ((y - lastY) / dt) * 1000;
-      if (y !== lastY) lastScrollAt = now;
       lastY = y;
       lastT = now;
-      // Smooth velocity, and let it decay to 0 when scrolling stops.
-      velocity += (instant - velocity) * (Math.abs(instant) > Math.abs(velocity) ? 0.55 : 0.18);
+      velocity += (instant - velocity) * 0.35;
       if (Math.abs(velocity) < 4) velocity = 0;
-      const speed = Math.min(1, Math.abs(velocity) / 2400); // 0 slow .. 1 fast flick
       document.documentElement.dataset.scrollVelocity = String(Math.round(velocity));
-      // Resting: no scroll movement for a beat. Anything on screen then
-      // settles to opacity 1 wherever it sits (contact chips, footer,
-      // WhatsApp button) instead of resting at its scrub position.
-      // While scrolling, the scrub/reverse/velocity behaviour is unchanged.
-      const resting = now - lastScrollAt > 160;
-      // Chase rate per 60fps frame: ~0.10 crawling, ~0.62 flicking;
-      // at rest a firmer rate so the settle to 1 always completes.
-      const base = resting ? Math.max(0.22, 0.10 + 0.52 * speed) : 0.10 + 0.52 * speed;
 
       const vh = window.innerHeight;
-      const rtl = document.documentElement.dir === "rtl";
-      const mobile = window.innerWidth < 900;
-      const atBottom = y + vh >= document.documentElement.scrollHeight - 2;
-      let unsettled = false;
+      let animating = false;
       for (const el of els) {
         const r = el.getBoundingClientRect();
-        // Per-component timing: data-reveal-delay (ms) shifts this
-        // element's own enter/exit window, so siblings stagger one by
-        // one in both scroll directions; data-reveal-speed scales how
-        // fast it chases (still velocity-aware); data-reveal-distance
-        // scales travel. Resting still forces opacity 1 on screen.
-        const delayPx = Math.min(190, Math.max(0, parseFloat(el.dataset.revealDelay) || 0) * 0.22);
-        const speedMul = Math.min(1.6, Math.max(0.45, parseFloat(el.dataset.revealSpeed) || 1));
-        const alpha = 1 - Math.pow(1 - Math.min(0.85, base * speedMul), dt / 16.7);
-        let target;
-        if (r.bottom < -60 || r.top > vh + 60) target = 0;
-        else {
-          // Enter: top travels 94% -> 70% of viewport height, finished
-          // well before mid-screen. Exit: bottom travels 36% -> 4%.
-          // Elements already in the exit zone at scroll 0 (hero name)
-          // rest fully in: exit starts at their own resting bottom.
-          const enter = clamp01((vh * 0.94 - delayPx - r.top) / (vh * 0.24));
-          const restingBottom = r.bottom + y;
-          const exitStart = Math.min(vh * 0.36, restingBottom);
-          const exit = clamp01((r.bottom - delayPx * 0.45 - vh * 0.04) / Math.max(1, exitStart - vh * 0.04));
-          const onScreen = r.top < vh && r.bottom > 0;
-          target = (atBottom || resting) && onScreen ? 1 : ease(Math.min(enter, exit));
-          // Keep frames coming until the resting settle can apply, even
-          // if the chase already reached a faded scrub target.
-          if (!resting && onScreen && target < 1) unsettled = true;
+        // Enter only once well inside; leave only once fully out.
+        // Between those lines the current state simply holds.
+        const atBottom = y + vh >= document.documentElement.scrollHeight - 2;
+        const entered = (r.top < vh * 0.94 && r.bottom > vh * 0.04) ||
+          (atBottom && r.top < vh && r.bottom > 0);
+        const left = r.bottom < vh * 0.01 || r.top > vh * 1.02;
+        let s = state.get(el);
+        if (!s) {
+          // First sight: already on screen rests fully in (the page
+          // entrance handles first paint), off screen rests out.
+          s = { p: entered ? 1 : 0, from: entered ? 1 : 0, to: entered ? 1 : 0, start: 0, dur: 1, inside: entered };
+          state.set(el, s);
+          paint(el, s.p);
+          continue;
         }
-        let p = shown.get(el);
-        if (p === undefined || !primed) p = target; // first paint: no lag, hero aligned
-        else if (Math.abs(target - p) < 0.0015) p = target;
-        else { p += (target - p) * alpha; unsettled = true; }
-        shown.set(el, p);
-        const key = p.toFixed(3);
-        if (el.dataset.scrubP === key) continue;
-        el.dataset.scrubP = key;
-        const kind = el.dataset.reveal || "";
-        const d = 1 - p;
-        const dist = Math.min(2, Math.max(0.3, parseFloat(el.dataset.revealDistance) || 1));
-        const ty = (mobile ? 20 : 30) * dist;
-        let transform;
-        if (kind === "left") transform = `translate3d(${(rtl ? 1 : -1) * 38 * dist * d}px, ${14 * d}px, 0)`;
-        else if (kind === "right") transform = `translate3d(${(rtl ? -1 : 1) * 38 * dist * d}px, ${14 * d}px, 0)`;
-        else if (kind === "scale") transform = `translate3d(0, ${24 * dist * d}px, 0) scale(${0.96 + 0.04 * p})`;
-        else if (kind === "pop") transform = `translate3d(0, ${16 * dist * d}px, 0) scale(${0.9 + 0.1 * p})`;
-        else if (kind === "tilt") transform = `perspective(900px) rotateX(${(7 * d).toFixed(2)}deg) translate3d(0, ${26 * dist * d}px, 0)`;
-        else if (kind === "line") transform = `scaleX(${p})`;
-        else if (kind === "fade") transform = `translate3d(0, ${12 * dist * d}px, 0)`;
-        else transform = `translate3d(0, ${ty * d}px, 0)`;
-        el.style.opacity = String(p);
-        el.style.transform = p >= 1 ? "none" : transform;
-        el.style.filter = !mobile && p > 0 && p < 1 ? `blur(${(3 * d).toFixed(2)}px)` : "none";
-        el.classList.toggle("is-in", p > 0.5);
+        if (entered && !s.inside) {
+          s.inside = true;
+          s.from = s.p;
+          s.to = 1;
+          const delay = Math.min(420, Math.max(0, parseFloat(el.dataset.revealDelay) || 0)) * 0.45;
+          const speedMul = Math.min(1.6, Math.max(0.45, parseFloat(el.dataset.revealSpeed) || 1));
+          s.dur = (Math.abs(velocity) > 1800 ? 440 : 600) / speedMul;
+          s.start = now + delay;
+        } else if (left && s.inside) {
+          s.inside = false;
+          s.from = s.p;
+          s.to = 0;
+          const delay = Math.min(420, Math.max(0, parseFloat(el.dataset.revealDelay) || 0)) * 0.35;
+          s.dur = 520;
+          s.start = now + delay;
+        }
+        if (s.p !== s.to || now < s.start + s.dur) {
+          const t = Math.min(1, Math.max(0, (now - s.start) / s.dur));
+          const eased = s.to === 1 ? 1 - Math.pow(1 - t, 3) : t * t * (3 - 2 * t);
+          s.p = s.from + (s.to - s.from) * eased;
+          if (t >= 1) s.p = s.to;
+          else animating = true;
+          paint(el, s.p);
+        }
       }
-      primed = true;
-      // Keep animating while scrolling or while the chase settles.
-      if (unsettled || velocity !== 0) raf = requestAnimationFrame(frame);
+      if (animating) raf = requestAnimationFrame(frame);
     };
     const kick = () => { if (!raf) { lastT = performance.now(); raf = requestAnimationFrame(frame); } };
-    let restTimer = 0;
-    const onScrollKick = () => {
-      kick();
-      // Re-check after scrolling stops so on-screen elements settle to 1.
-      window.clearTimeout(restTimer);
-      restTimer = window.setTimeout(kick, 220);
-    };
     kick();
     const t1 = window.setTimeout(() => { collect(); kick(); }, 300);
-    window.addEventListener("scroll", onScrollKick, { passive: true });
+    window.addEventListener("scroll", kick, { passive: true });
     window.addEventListener("resize", kick);
     const mo = new MutationObserver(() => { collect(); kick(); });
     mo.observe(document.body, { childList: true, subtree: true });
     return () => {
-      window.removeEventListener("scroll", onScrollKick);
+      window.removeEventListener("scroll", kick);
       window.removeEventListener("resize", kick);
-      window.clearTimeout(restTimer);
       mo.disconnect();
       if (raf) cancelAnimationFrame(raf);
       window.clearTimeout(t1);
@@ -194,9 +181,9 @@ export default function ScrollUx() {
     };
   }, [pathname, lang]);
 
-  // Velocity-aware parallax for decorative [data-parallax] layers:
-  // same chase as the reveal, so fast scrolling moves them quickly
-  // and slow scrolling drifts them, reversing exactly on scroll up.
+  // Calm parallax for decorative [data-parallax] layers: a slow,
+  // heavily damped drift over a short range, so it never draws
+  // the eye while scrolling.
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const els = [...document.querySelectorAll("[data-parallax]")];
@@ -215,15 +202,14 @@ export default function ScrollUx() {
       lastT = now;
       velocity += (instant - velocity) * (Math.abs(instant) > Math.abs(velocity) ? 0.55 : 0.18);
       if (Math.abs(velocity) < 4) velocity = 0;
-      const speed = Math.min(1, Math.abs(velocity) / 2400);
-      const alpha = 1 - Math.pow(1 - (0.10 + 0.52 * speed), dt / 16.7);
+      const alpha = 1 - Math.pow(1 - 0.055, dt / 16.7);
       const vh = window.innerHeight;
       let unsettled = false;
       for (const el of els) {
         const r = el.getBoundingClientRect();
         if (r.bottom < -80 || r.top > vh + 80) continue;
-        const factor = Math.min(0.14, Math.abs(parseFloat(el.dataset.parallax) || 0.06));
-        const target = Math.max(-30, Math.min(30, (vh / 2 - (r.top + r.height / 2)) * factor));
+        const factor = Math.min(0.045, Math.abs(parseFloat(el.dataset.parallax) || 0.06));
+        const target = Math.max(-14, Math.min(14, (vh / 2 - (r.top + r.height / 2)) * factor));
         let cur = shown.get(el);
         if (cur === undefined) cur = target;
         else if (Math.abs(target - cur) < 0.05) cur = target;
