@@ -586,5 +586,5 @@ html[dir="rtl"] .page-enter-glow { animation-name: page-enter-glow-rtl; }
    else about the timeline is Tailwind utilities in the JSX. */
 @media (prefers-reduced-motion: reduce) {
   .steps-fill { transform: scaleY(1) !important; }
-  .steps-desk-fill { transform: scaleX(1) !important; }
+  .steps-desk-fill { transform: translateY(-50%) scaleX(1) !important; }
 }

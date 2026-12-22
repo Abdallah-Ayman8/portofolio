@@ -45,6 +45,7 @@ export default function Services() {
   const stepsFillRef = useRef(null);
   const stepsPinRef = useRef(null);
   const stepsDeskFillRef = useRef(null);
+  const stepsDeskTrackRef = useRef(null);
 
   // Mobile How-we-work timeline (approved video): a vertical line beside
   // every card — left in English, right in Arabic via logical `start` —
@@ -71,18 +72,19 @@ export default function Services() {
         const pin = stepsPinRef.current;
         const deskFill = stepsDeskFillRef.current;
         if (!pin || !deskFill) return;
-        const badges = [...list.querySelectorAll("[data-step-badge]")];
+        const badges = [...document.querySelectorAll("[data-step-desk-circle]")];
         const cards = [...list.querySelectorAll("[data-step-card]")];
         const rect = pin.getBoundingClientRect();
         const range = rect.height - window.innerHeight;
         const raw = reduced || range <= 0 ? 1 : Math.min(1, Math.max(0, -rect.top / range));
         const p = raw > 0.995 ? 1 : raw < 0.005 ? 0 : raw;
-        deskFill.style.transform = `scaleX(${p})`;
+        deskFill.style.transform = `translateY(-50%) scaleX(${p})`;
         // Light each circle exactly when the fill tip reaches its centre
-        // (line spans inset-x-10 of the list; fills from inline-start).
-        const listRect = list.getBoundingClientRect();
-        const lineStart = listRect.left + 40;
-        const lineWidth = Math.max(1, listRect.width - 80);
+        // (the timeline row sits above the cards; measure its track).
+        const trackRect = stepsDeskTrackRef.current?.getBoundingClientRect();
+        if (!trackRect) return;
+        const lineStart = trackRect.left;
+        const lineWidth = Math.max(1, trackRect.width);
         const rtl = document.documentElement.dir === "rtl";
         badges.forEach((b, i) => {
           const r = b.getBoundingClientRect();
@@ -97,7 +99,7 @@ export default function Services() {
       }
       if (window.innerWidth >= 640) {
         // Tablet keeps the current design; clear any laptop lit state.
-        list.querySelectorAll("[data-step-badge], [data-step-card]").forEach((el) => { el.dataset.lit = "false"; });
+        document.querySelectorAll("[data-step-badge], [data-step-desk-circle], [data-step-card]").forEach((el) => { el.dataset.lit = "false"; });
         return;
       }
       const items = [...list.querySelectorAll(":scope > li")];
@@ -210,16 +212,29 @@ export default function Services() {
         <div className="lg:sticky lg:top-0 lg:flex lg:min-h-svh lg:flex-col lg:justify-center lg:py-16 motion-reduce:lg:static motion-reduce:lg:min-h-0">
         <h2 data-reveal="left" className="h2">{s.howTitle}</h2>
         <div className="relative mt-10">
-          {/* Connecting line (laptop): horizontal #333 track through the
-              numbered circles, accent fill scrubbed to the pinned scroll,
-              left-to-right in EN / right-to-left in AR. */}
-          <span aria-hidden="true" className="absolute inset-x-10 top-12 hidden h-[2px] bg-[#333333] lg:block" />
-          <span
-            ref={stepsDeskFillRef}
-            aria-hidden="true"
-            className="steps-desk-fill absolute inset-x-10 top-12 hidden h-[2px] origin-left bg-gradient-to-r from-[#d98a68] via-[#e29b7b] to-[#eec2ab] rtl:origin-right lg:block"
-            style={{ transform: "scaleX(0)" }}
-          />
+          {/* Laptop timeline ABOVE the cards (Abdallah, 2026-12-22):
+              horizontal #333 track + numbered circles 1-5 in their own
+              row, each circle centred over its card, accent fill scrubbed
+              to the pinned scroll, left-to-right EN / right-to-left AR.
+              The track spans first-to-last circle centres: with 5 columns
+              and 20px gaps each centre sits at 10% - 8px from its edge. */}
+          <div aria-hidden="true" className="relative mb-8 hidden lg:block">
+            <span ref={stepsDeskTrackRef} className="absolute inset-x-[calc(10%-8px)] top-1/2 h-[2px] -translate-y-1/2 bg-[#333333]" />
+            <span
+              ref={stepsDeskFillRef}
+              className="steps-desk-fill absolute inset-x-[calc(10%-8px)] top-1/2 h-[2px] -translate-y-1/2 origin-left bg-gradient-to-r from-[#d98a68] via-[#e29b7b] to-[#eec2ab] rtl:origin-right"
+              style={{ transform: "translateY(-50%) scaleX(0)" }}
+            />
+            <div className="relative grid grid-cols-5 gap-5">
+              {s.steps.map((_, i) => (
+                <span key={i} className="flex justify-center">
+                  <span data-step-desk-circle data-lit="false" className="relative z-10 flex h-14 w-14 items-center justify-center rounded-full border border-[#d98a68]/50 bg-[#222222] font-mono text-2xl font-bold text-[#d98a68] shadow-[0_0_0_6px_rgba(0,0,0,0.9)] transition-[background-color,color,border-color] duration-500 data-[lit=true]:border-[#d98a68] data-[lit=true]:bg-[#d98a68] data-[lit=true]:text-[#1c1712] motion-reduce:border-[#d98a68] motion-reduce:bg-[#d98a68] motion-reduce:text-[#1c1712] motion-reduce:transition-none">
+                    {i + 1}
+                  </span>
+                </span>
+              ))}
+            </div>
+          </div>
           <ol ref={stepsRef} className="relative grid gap-5 max-sm:gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
             {/* Mobile timeline rail: vertical line beside every card, on the
                 inline-start side (left in EN, right in AR). #333 track,
@@ -234,14 +249,13 @@ export default function Services() {
                   {i + 1}
                 </span>
                 <div data-step-card data-lit="false" className="group premium-card relative lg:data-[lit=true]:border-[#d98a68]/70 flex h-full flex-col overflow-hidden rounded-3xl border border-[#333333] bg-[#161616] p-6 pt-5 transition-[transform,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,0.61,0.36,1)] hover:-translate-y-2 hover:border-[#d98a68]/70 hover:shadow-[0_11px_24px_-13px_rgba(217,138,104,0.136)] motion-reduce:transition-none">
-                  {/* Tablet: square 01 badge as before. Laptop: numbered
-                      circle sitting on the horizontal line, lighting up
-                      when the pinned scroll progress reaches it. */}
-                  <span data-step-badge data-lit="false" className="relative z-10 flex lg:data-[lit=true]:border-[#d98a68] lg:data-[lit=true]:bg-[#d98a68] lg:data-[lit=true]:text-[#1c1712] motion-reduce:border-[#d98a68] motion-reduce:bg-[#d98a68] motion-reduce:text-[#1c1712] h-14 w-14 items-center justify-center rounded-2xl border border-[#d98a68]/50 bg-[#222222] font-mono text-2xl font-bold text-[#d98a68] shadow-[0_0_0_6px_rgba(0,0,0,0.9)] transition-[background-color,color,transform] duration-500 group-hover:-translate-y-1 group-hover:rotate-3 group-hover:bg-[#d98a68] group-hover:text-[#1c1712] motion-reduce:transition-none max-sm:hidden lg:rounded-full">
-                    <span className="lg:hidden">{String(i + 1).padStart(2, "0")}</span>
-                    <span className="hidden lg:inline">{i + 1}</span>
+                  {/* Tablet only: square 01 badge as before. On laptop the
+                      numbered circles live in the timeline row above the
+                      cards; on mobile beside each card. */}
+                  <span data-step-badge aria-hidden="true" className="relative z-10 flex h-14 w-14 items-center justify-center rounded-2xl border border-[#d98a68]/50 bg-[#222222] font-mono text-2xl font-bold text-[#d98a68] shadow-[0_0_0_6px_rgba(0,0,0,0.9)] transition-[background-color,color,transform] duration-500 group-hover:-translate-y-1 group-hover:rotate-3 group-hover:bg-[#d98a68] group-hover:text-[#1c1712] motion-reduce:transition-none max-sm:hidden lg:hidden">
+                    {String(i + 1).padStart(2, "0")}
                   </span>
-                  <h3 className="relative mt-5 font-bold max-sm:mt-0">{title}</h3>
+                  <h3 className="relative mt-5 font-bold max-sm:mt-0 lg:mt-0">{title}</h3>
                   <p className="body-copy relative mt-2 flex-1">{d}</p>
                   <span aria-hidden="true" className="relative mt-5 h-[3px] w-8 rounded-full bg-gradient-to-r from-[#d98a68] to-[#eec2ab] transition-[width] duration-500 group-hover:w-full motion-reduce:transition-none" />
                 </div>
