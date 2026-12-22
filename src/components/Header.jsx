@@ -60,6 +60,12 @@ export default function Header({ absolute = false, hideCv = false }) {
   const [slideMs, setSlideMs] = useState(300);
   const focusWithin = useRef(false);
   const hoverWithin = useRef(false);
+  const headerRef = useRef(null);
+  // How the user last interacted. A tap fires synthetic mouseenter but
+  // never mouseleave, so touch must never count as "hovering", and a
+  // tap-focused button must not pin the header like keyboard focus does.
+  const lastPointerType = useRef("");
+  const keyboardModality = useRef(false);
   const menuOpenRef = useRef(false);
   menuOpenRef.current = menuOpen;
   const hideTimer = useRef(0);
@@ -74,11 +80,26 @@ export default function Header({ absolute = false, hideCv = false }) {
   const clearHideTimer = () => {
     if (hideTimer.current) { window.clearTimeout(hideTimer.current); hideTimer.current = 0; }
   };
+  // Drop stale hover/focus flags before trusting them: hover only
+  // counts for a real mouse that is still over the header, focus only
+  // while focus is actually inside it. This is what stops the timer
+  // staying off forever after the dropdown was opened and closed.
+  const revalidateGuards = () => {
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (hoverWithin.current && (!finePointer || !headerRef.current?.matches(":hover"))) {
+      hoverWithin.current = false;
+    }
+    if (focusWithin.current && !headerRef.current?.contains(document.activeElement)) {
+      focusWithin.current = false;
+    }
+  };
   const scheduleHide = () => {
     clearHideTimer();
+    revalidateGuards();
     if (window.scrollY <= 80 || menuOpenRef.current || hoverWithin.current || focusWithin.current) return;
     hideTimer.current = window.setTimeout(() => {
       hideTimer.current = 0;
+      revalidateGuards();
       if (window.scrollY > 80 && !menuOpenRef.current && !hoverWithin.current && !focusWithin.current) {
         setVisible(false);
       }
@@ -105,6 +126,7 @@ export default function Header({ absolute = false, hideCv = false }) {
       setSlideMs((prev) => (Math.abs(prev - ms) >= 20 ? ms : prev));
       accum = delta === 0 ? accum : Math.sign(delta) === Math.sign(accum) ? accum + delta : delta;
       setScrolled(y > 8);
+      revalidateGuards();
       if (y <= 80 || focusWithin.current || menuOpenRef.current) {
         setVisible(true);
         clearHideTimer();
@@ -121,10 +143,24 @@ export default function Header({ absolute = false, hideCv = false }) {
       }
     };
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    const onPointerDown = (e) => {
+      lastPointerType.current = e.pointerType || "";
+      keyboardModality.current = false;
+      // Touching/scrolling the page itself ends any header hover/focus.
+      if (!headerRef.current?.contains(e.target)) {
+        hoverWithin.current = false;
+        focusWithin.current = false;
+      }
+    };
+    const onKeyDown = (e) => { if (e.key === "Tab") keyboardModality.current = true; };
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
+    document.addEventListener("pointerdown", onPointerDown, true);
+    document.addEventListener("keydown", onKeyDown, true);
     return () => {
       window.removeEventListener("scroll", onScroll);
+      document.removeEventListener("pointerdown", onPointerDown, true);
+      document.removeEventListener("keydown", onKeyDown, true);
       if (raf) cancelAnimationFrame(raf);
       clearHideTimer();
     };
@@ -132,22 +168,38 @@ export default function Header({ absolute = false, hideCv = false }) {
   }, []);
 
   // Menu just closed while scrolled down: start the auto-hide timer.
+  // Reset the guards a tap leaves behind (synthetic hover with no
+  // mouseleave, tap focus on the button) so the timer works normally
+  // again instead of staying off until the next scroll down. A real
+  // mouse still hovering, or keyboard focus, keeps pausing it.
   useEffect(() => {
     if (menuOpen) { setVisible(true); clearHideTimer(); }
-    else scheduleHide();
+    else {
+      if (lastPointerType.current && lastPointerType.current !== "mouse") {
+        hoverWithin.current = false;
+      }
+      if (!keyboardModality.current) {
+        focusWithin.current = false;
+        if (headerRef.current?.contains(document.activeElement)) {
+          document.activeElement.blur();
+        }
+      }
+      scheduleHide();
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [menuOpen]);
 
   const shown = visible || menuOpen;
   return (
     <header
+      ref={headerRef}
       id="top"
       data-smart-header="true"
       data-header-visible={shown ? "true" : "false"}
-      onFocus={(e) => { if (e.target.matches?.(":focus-visible")) { focusWithin.current = true; setVisible(true); clearHideTimer(); } }}
+      onFocus={(e) => { if (keyboardModality.current && e.target.matches?.(":focus-visible")) { focusWithin.current = true; setVisible(true); clearHideTimer(); } }}
       onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) { focusWithin.current = false; scheduleHide(); } }}
-      onMouseEnter={() => { hoverWithin.current = true; clearHideTimer(); }}
-      onMouseLeave={() => { hoverWithin.current = false; scheduleHide(); }}
+      onPointerEnter={(e) => { if (e.pointerType === "mouse") { hoverWithin.current = true; clearHideTimer(); } }}
+      onPointerLeave={(e) => { if (e.pointerType === "mouse") { hoverWithin.current = false; scheduleHide(); } }}
       data-slide-ms={slideMs}
       className={`sticky top-0 z-50 border-b border-[#4a3e34] bg-[#1c1712] transition-transform ease-[cubic-bezier(0.22,0.61,0.36,1)] motion-reduce:transition-none ${scrolled && shown ? "shadow-[0_10px_30px_-18px_rgba(0,0,0,0.8)]" : ""}`}
       style={{ transform: shown ? "none" : "translateY(-100%)", transitionDuration: `${slideMs}ms` }}
