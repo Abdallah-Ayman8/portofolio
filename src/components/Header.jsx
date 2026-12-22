@@ -8,9 +8,8 @@ const items = [
   ["services", "/services"], ["cv", "/cv"],
   ["PRIME STEP", "/work/primestep"], ["RecipeLab", "/work/recipelab"], ["Bookify", "/work/bookify"],
 ];
-function NavMenu() {
+function NavMenu({ open, setOpen }) {
   const { t, prefix } = useLang();
-  const [open, setOpen] = useState(false);
   const ref = useRef(null);
   useEffect(() => {
     const close = (e) => { if (!ref.current?.contains(e.target)) setOpen(false); };
@@ -53,8 +52,93 @@ const link =
 export default function Header({ absolute = false, hideCv = false }) {
   const { lang, setLang, t, prefix } = useLang();
   const root = prefix;
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [visible, setVisible] = useState(true);
+  const [scrolled, setScrolled] = useState(false);
+  const focusWithin = useRef(false);
+  const hoverWithin = useRef(false);
+  const menuOpenRef = useRef(false);
+  menuOpenRef.current = menuOpen;
+  const hideTimer = useRef(0);
+
+  // Smart header: scrolling down slides it up/hides it; scrolling up
+  // brings it back down; if the user then stops for ~1.2s it slides
+  // up/hides again with the same animation. The auto-hide timer is
+  // disabled while the dropdown menu is open, while the pointer is
+  // over the header, or while focus is inside it — it only starts
+  // once the menu closes / the pointer leaves. Near the top of the
+  // page the header always stays.
+  const clearHideTimer = () => {
+    if (hideTimer.current) { window.clearTimeout(hideTimer.current); hideTimer.current = 0; }
+  };
+  const scheduleHide = () => {
+    clearHideTimer();
+    if (window.scrollY <= 80 || menuOpenRef.current || hoverWithin.current || focusWithin.current) return;
+    hideTimer.current = window.setTimeout(() => {
+      hideTimer.current = 0;
+      if (window.scrollY > 80 && !menuOpenRef.current && !hoverWithin.current && !focusWithin.current) {
+        setVisible(false);
+      }
+    }, 1200);
+  };
+
+  useEffect(() => {
+    let lastY = window.scrollY;
+    let accum = 0;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const y = Math.max(0, window.scrollY);
+      const delta = y - lastY;
+      lastY = y;
+      accum = delta === 0 ? accum : Math.sign(delta) === Math.sign(accum) ? accum + delta : delta;
+      setScrolled(y > 8);
+      if (y <= 80 || focusWithin.current || menuOpenRef.current) {
+        setVisible(true);
+        clearHideTimer();
+      } else if (accum > 12 && y > 140) {
+        setVisible(false);
+        clearHideTimer();
+      } else if (accum < -6) {
+        setVisible(true);
+        scheduleHide();
+      } else {
+        // Still moving (or just stopped): push the auto-hide out so it
+        // only fires after ~1.2s of no scrolling.
+        scheduleHide();
+      }
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+      clearHideTimer();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Menu just closed while scrolled down: start the auto-hide timer.
+  useEffect(() => {
+    if (menuOpen) { setVisible(true); clearHideTimer(); }
+    else scheduleHide();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [menuOpen]);
+
+  const shown = visible || menuOpen;
   return (
-    <header id="top" className="border-b border-[#4a3e34]">
+    <header
+      id="top"
+      data-smart-header="true"
+      data-header-visible={shown ? "true" : "false"}
+      onFocus={(e) => { if (e.target.matches?.(":focus-visible")) { focusWithin.current = true; setVisible(true); clearHideTimer(); } }}
+      onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) { focusWithin.current = false; scheduleHide(); } }}
+      onMouseEnter={() => { hoverWithin.current = true; clearHideTimer(); }}
+      onMouseLeave={() => { hoverWithin.current = false; scheduleHide(); }}
+      className={`sticky top-0 z-50 border-b border-[#4a3e34] bg-[#1c1712] transition-transform duration-300 ease-[cubic-bezier(0.22,0.61,0.36,1)] motion-reduce:transition-none ${scrolled && shown ? "shadow-[0_10px_30px_-18px_rgba(0,0,0,0.8)]" : ""}`}
+      style={{ transform: shown ? "none" : "translateY(-100%)" }}
+    >
       <div className="shell flex items-center justify-between gap-6 py-2.5 sm:py-5">
         <a
           href={root || "/"}
@@ -101,7 +185,7 @@ export default function Header({ absolute = false, hideCv = false }) {
             <span aria-hidden="true">|</span>
             <button type="button" onClick={() => setLang("ar")} aria-pressed={lang === "ar"} className={`min-h-11 cursor-pointer px-1 transition-colors hover:text-[#d98a68] ${lang === "ar" ? "text-[#d98a68]" : ""}`}>عربي</button>
           </span>
-        <NavMenu /></nav>
+        <NavMenu open={menuOpen} setOpen={setMenuOpen} /></nav>
       </div>
     </header>
   );
