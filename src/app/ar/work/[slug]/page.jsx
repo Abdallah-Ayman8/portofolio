@@ -2,6 +2,9 @@ import { caseStudies } from "../../../../components/caseStudies";
 
 export { default, generateStaticParams } from "../../../work/[slug]/page";
 
+// Unknown slugs are a real 404, same as the English route.
+export const dynamicParams = false;
+
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const study = caseStudies[slug];
