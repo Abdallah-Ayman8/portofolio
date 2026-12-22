@@ -204,7 +204,7 @@ export default function Header({ absolute = false, hideCv = false }) {
       className={`sticky top-0 z-50 border-b border-[#4a3e34] bg-[#1c1712] transition-transform ease-[cubic-bezier(0.22,0.61,0.36,1)] motion-reduce:transition-none ${scrolled && shown ? "shadow-[0_10px_30px_-18px_rgba(0,0,0,0.8)]" : ""}`}
       style={{ transform: shown ? "none" : "translateY(-100%)", transitionDuration: `${slideMs}ms` }}
     >
-      <div className="shell flex items-center justify-between gap-6 py-2.5 sm:py-5">
+      <div className="shell flex items-center justify-between gap-3 py-2.5 min-[480px]:gap-6 sm:py-5">
         <a
           href={root || "/"}
           className="flex shrink-0 items-baseline gap-2.5 py-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d98a68]"
@@ -216,7 +216,7 @@ export default function Header({ absolute = false, hideCv = false }) {
             {t.roleSlash}
           </span>
         </a>
-        <nav aria-label={t.nav.mainNav} className="flex items-center gap-2 sm:gap-5 lg:gap-[26px]">
+        <nav aria-label={t.nav.mainNav} className="flex items-center gap-1 min-[480px]:gap-2 sm:gap-5 lg:gap-[26px]">
           <a className={`${link} hidden lg:flex`} href={`${root}/#work`}>
             {t.nav.work}
           </a>
@@ -235,7 +235,7 @@ export default function Header({ absolute = false, hideCv = false }) {
             </Link>
           )}
           <a
-            className={`${link} flex gap-2 whitespace-nowrap text-[#f1e8db]`}
+            className={`${link} hidden gap-2 whitespace-nowrap text-[#f1e8db] min-[480px]:flex`}
             href={`${root}/#contact`}
             aria-label={t.nav.openToWork}
           >

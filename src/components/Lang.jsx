@@ -301,10 +301,12 @@ const windParticles = (() => {
   }).filter((p) => p.left > -2);
 })();
 
-export function LangProvider({ children }) {
+export function LangProvider({ children, initialLang = "en" }) {
   const pathname = usePathname();
-  const [lang, setLangState] = useState("en");
-  const langRef = useRef("en");
+  // Server already rendered this language (see proxy + root layout),
+  // so the first client paint matches — no flip on /ar.
+  const [lang, setLangState] = useState(initialLang);
+  const langRef = useRef(initialLang);
   const animatingRef = useRef(false);
   const fxRef = useRef(null);
 

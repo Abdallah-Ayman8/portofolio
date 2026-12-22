@@ -83,12 +83,14 @@ export default function ScrollUx() {
     let lastT = performance.now();
     let velocity = 0; // px per second, smoothed
     let primed = false;
+    let lastScrollAt = 0; // last frame the scroll position actually changed
 
     const frame = (now) => {
       raf = 0;
       const dt = Math.min(64, Math.max(1, now - lastT));
       const y = window.scrollY;
       const instant = ((y - lastY) / dt) * 1000;
+      if (y !== lastY) lastScrollAt = now;
       lastY = y;
       lastT = now;
       // Smooth velocity, and let it decay to 0 when scrolling stops.
@@ -96,8 +98,15 @@ export default function ScrollUx() {
       if (Math.abs(velocity) < 4) velocity = 0;
       const speed = Math.min(1, Math.abs(velocity) / 2400); // 0 slow .. 1 fast flick
       document.documentElement.dataset.scrollVelocity = String(Math.round(velocity));
-      // Chase rate per 60fps frame: ~0.10 crawling, ~0.62 flicking.
-      const alpha = 1 - Math.pow(1 - (0.10 + 0.52 * speed), dt / 16.7);
+      // Resting: no scroll movement for a beat. Anything on screen then
+      // settles to opacity 1 wherever it sits (contact chips, footer,
+      // WhatsApp button) instead of resting at its scrub position.
+      // While scrolling, the scrub/reverse/velocity behaviour is unchanged.
+      const resting = now - lastScrollAt > 160;
+      // Chase rate per 60fps frame: ~0.10 crawling, ~0.62 flicking;
+      // at rest a firmer rate so the settle to 1 always completes.
+      const base = resting ? Math.max(0.22, 0.10 + 0.52 * speed) : 0.10 + 0.52 * speed;
+      const alpha = 1 - Math.pow(1 - base, dt / 16.7);
 
       const vh = window.innerHeight;
       const rtl = document.documentElement.dir === "rtl";
@@ -117,7 +126,11 @@ export default function ScrollUx() {
           const restingBottom = r.bottom + y;
           const exitStart = Math.min(vh * 0.36, restingBottom);
           const exit = clamp01((r.bottom - vh * 0.04) / Math.max(1, exitStart - vh * 0.04));
-          target = atBottom && r.top < vh && r.bottom > 0 ? 1 : ease(Math.min(enter, exit));
+          const onScreen = r.top < vh && r.bottom > 0;
+          target = (atBottom || resting) && onScreen ? 1 : ease(Math.min(enter, exit));
+          // Keep frames coming until the resting settle can apply, even
+          // if the chase already reached a faded scrub target.
+          if (!resting && onScreen && target < 1) unsettled = true;
         }
         let p = shown.get(el);
         if (p === undefined || !primed) p = target; // first paint: no lag, hero aligned
@@ -147,15 +160,23 @@ export default function ScrollUx() {
       if (unsettled || velocity !== 0) raf = requestAnimationFrame(frame);
     };
     const kick = () => { if (!raf) { lastT = performance.now(); raf = requestAnimationFrame(frame); } };
+    let restTimer = 0;
+    const onScrollKick = () => {
+      kick();
+      // Re-check after scrolling stops so on-screen elements settle to 1.
+      window.clearTimeout(restTimer);
+      restTimer = window.setTimeout(kick, 220);
+    };
     kick();
     const t1 = window.setTimeout(() => { collect(); kick(); }, 300);
-    window.addEventListener("scroll", kick, { passive: true });
+    window.addEventListener("scroll", onScrollKick, { passive: true });
     window.addEventListener("resize", kick);
     const mo = new MutationObserver(() => { collect(); kick(); });
     mo.observe(document.body, { childList: true, subtree: true });
     return () => {
-      window.removeEventListener("scroll", kick);
+      window.removeEventListener("scroll", onScrollKick);
       window.removeEventListener("resize", kick);
+      window.clearTimeout(restTimer);
       mo.disconnect();
       if (raf) cancelAnimationFrame(raf);
       window.clearTimeout(t1);

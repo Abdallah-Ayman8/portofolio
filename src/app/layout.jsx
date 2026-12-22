@@ -1,4 +1,5 @@
 import { Inter, JetBrains_Mono, IBM_Plex_Sans_Arabic } from "next/font/google";
+import { headers } from "next/headers";
 import "./globals.css";
 import PrefetchRoutes from "../components/PrefetchRoutes";
 import { LangProvider } from "../components/Lang";
@@ -66,14 +67,18 @@ export const metadata = {
   },
 };
 
-export default function RootLayout({ children }) {
+export default async function RootLayout({ children }) {
+  // Set by src/proxy.js from the URL, so /ar is Arabic + RTL in the
+  // server HTML itself — no English first paint, no flip, no CLS.
+  const lang = (await headers()).get("x-portfolio-lang") === "ar" ? "ar" : "en";
   return (
     <html
-      lang="en"
+      lang={lang}
+      dir={lang === "ar" ? "rtl" : "ltr"}
       className={`${inter.variable} ${plexArabic.variable} ${jetbrains.variable} h-full antialiased`}
     >
       <body className="min-h-full bg-[#1c1712] font-[family-name:var(--font-sans)] text-[#f1e8db]">
-        <LangProvider><SkipLink />{children}<ScrollUx /></LangProvider>
+        <LangProvider initialLang={lang}><SkipLink />{children}<ScrollUx /></LangProvider>
         <PrefetchRoutes />
         <Analytics />
       </body>
