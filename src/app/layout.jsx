@@ -34,6 +34,8 @@ const title = "Abdallah Ayman | Front-End Developer";
 const description =
   "Abdallah Ayman is a front-end developer in Qalyub, Egypt, building web apps with React, Next.js and Tailwind CSS. Three live projects, with code where the repo is public.";
 
+export const viewport = { themeColor: "#000000" };
+
 export const metadata = {
   metadataBase: new URL("https://portfolio-tau-coral-97.vercel.app"),
   title,
@@ -80,7 +82,7 @@ export default async function RootLayout({ children }) {
       dir={lang === "ar" ? "rtl" : "ltr"}
       className={`${inter.variable} ${plexArabic.variable} ${jetbrains.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-[#1c1712] font-[family-name:var(--font-sans)] text-[#f1e8db]">
+      <body className="min-h-full bg-black font-[family-name:var(--font-sans)] text-[#f1e8db]">
         <LangProvider initialLang={lang}><SkipLink />{children}<ScrollUx /></LangProvider>
         <Analytics />
       </body>

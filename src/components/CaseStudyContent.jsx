@@ -33,7 +33,7 @@ export default function CaseStudyContent({ study, project }) {
         <span data-reveal="fade" data-reveal-delay="250" dir="ltr" className="mono-label text-[10.5px]">{study.stack}</span>
       </div>
 
-      <div data-reveal="tilt" data-reveal-delay="120" className="relative mt-7 aspect-[3/2] overflow-hidden border border-[#4a3e34] bg-[#241d17] sm:aspect-[2/1]">
+      <div data-reveal="tilt" data-reveal-delay="120" className="relative mt-7 aspect-[3/2] overflow-hidden border border-[#4a3e34] bg-black sm:aspect-[2/1]">
         <LivePreview
           src={project.demoUrl}
           title={study.title}

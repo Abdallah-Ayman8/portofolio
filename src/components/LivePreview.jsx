@@ -58,7 +58,7 @@ export default function LivePreview({
   }, [near]);
 
   return (
-    <div ref={wrapRef} dir="ltr" className="absolute inset-0 overflow-hidden bg-[#241d17]">
+    <div ref={wrapRef} dir="ltr" className="absolute inset-0 overflow-hidden bg-black">
       {poster && (
         <Image
           src={poster}
@@ -85,7 +85,7 @@ export default function LivePreview({
       />}
       {near && !loaded && !gaveUp && (
         <div
-          className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-[#1c1712]/70"
+          className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-black/70"
           role="status"
           aria-label={t.work.loadingPreviewOf(title)}
         >

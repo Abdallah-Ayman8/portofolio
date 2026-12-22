@@ -504,7 +504,7 @@ export function LangProvider({ children, initialLang = "en" }) {
       // globals.css) when html dir flips underneath it.
       wrap.className = "lang-clone-wrap";
       wrap.dir = oldDir;
-      wrap.style.cssText = `position:fixed;inset:0;z-index:9998;overflow:hidden;pointer-events:none;background:#1c1712;`;
+      wrap.style.cssText = `position:fixed;inset:0;z-index:9998;overflow:hidden;pointer-events:none;background:#000;`;
       clone.style.cssText = `margin:0;width:${window.innerWidth}px;transform:translateY(${-scrollY}px);`;
       wrap.appendChild(clone);
       document.body.appendChild(wrap);

@@ -29,7 +29,7 @@ export default function Work() {
       <div className="grid grid-cols-1 gap-[34px] sm:grid-cols-2 sm:gap-x-8 sm:gap-y-[42px] lg:gap-x-[42px]">
         {projects.map((project, i) => (
           <article key={project.title} data-reveal="tilt" data-reveal-delay={i * 130} className="group premium-card flex flex-col rounded-[4px] p-2 -m-2">
-            <div data-reveal="scale" data-reveal-delay={60 + i * 130} className="card-shine relative aspect-[3/2] overflow-hidden border border-[#4a3e34] bg-[#241d17] transition-[border-color] duration-500 group-hover:border-[#d98a68]/60">
+            <div data-reveal="scale" data-reveal-delay={60 + i * 130} className="card-shine relative aspect-[3/2] overflow-hidden border border-[#4a3e34] bg-black transition-[border-color] duration-500 group-hover:border-[#d98a68]/60">
               {project.demoUrl ? (
                 <LivePreview
                   src={project.demoUrl}
@@ -49,7 +49,7 @@ export default function Work() {
               />
               )}
               {project.badge && (
-                <span className="absolute bottom-[14px] left-[14px] pointer-events-none z-10 rounded-full border border-white/50 bg-[#1a1511cc] px-3 py-2 text-[10px] text-white shadow-md backdrop-blur-sm">
+                <span className="absolute bottom-[14px] left-[14px] pointer-events-none z-10 rounded-full border border-white/50 bg-black/80 px-3 py-2 text-[10px] text-white shadow-md backdrop-blur-sm">
                   {lang === "ar" ? project.badgeAr || project.badge : project.badge}
                 </span>
               )}

@@ -68,7 +68,6 @@ export default function Services() {
     <Header absolute />
     <main id="main">
     <div className="relative mx-auto max-w-[1100px] overflow-x-clip px-4 py-12 sm:px-6 sm:py-16">
-      <div aria-hidden="true" data-parallax="0.07" className="pointer-events-none absolute -top-20 end-[-10%] h-72 w-72 rounded-full bg-[#d98a68]/[0.08] blur-3xl sm:h-96 sm:w-96" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "ProfessionalService", name: "Abdallah Ayman — Web Development", areaServed: "EG", url: "https://portfolio-tau-coral-97.vercel.app/services" }) }} />
       <p data-reveal="fade" className="relative font-mono text-xs tracking-widest text-[#d98a68]">{s.eyebrow}</p>
       <h1 data-reveal="left" data-reveal-delay="80" className="h1 relative mt-4">{s.h1}</h1>
@@ -85,7 +84,7 @@ export default function Services() {
           {s.packages.map((p, i) => (
             <div key={p.name} data-reveal="tilt" data-reveal-delay={i * 140} className={i === 2 ? "md:col-span-2 lg:col-span-1" : ""}>
             <article
-              onClick={() => { choosePkg(i); document.getElementById("contact-form")?.scrollIntoView({ behavior: "smooth" }); }} className={`group premium-card relative flex h-full flex-col overflow-hidden rounded-3xl border p-7 transition-[transform,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,0.61,0.36,1)] hover:-translate-y-2 hover:border-[#d98a68]/70 hover:shadow-[0_11px_25px_-12px_rgba(217,138,104,0.112)] motion-reduce:transition-none ${i === 1 ? "border-[#d98a68] bg-gradient-to-b from-[#d98a68]/[0.14] via-[#d98a68]/[0.05] to-transparent shadow-[0_9px_25px_-14px_rgba(217,138,104,0.161)] md:-translate-y-3 md:hover:-translate-y-5" : "bg-white/[0.02]"}`}
+              onClick={() => { choosePkg(i); document.getElementById("contact-form")?.scrollIntoView({ behavior: "smooth" }); }} className={`group premium-card relative flex h-full flex-col overflow-hidden rounded-3xl border p-7 transition-[transform,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,0.61,0.36,1)] hover:-translate-y-2 hover:border-[#d98a68]/70 hover:shadow-[0_11px_25px_-12px_rgba(217,138,104,0.112)] motion-reduce:transition-none ${i === 1 ? "border-[#d98a68] bg-gradient-to-b from-[#d98a68]/[0.14] via-[#d98a68]/[0.05] to-transparent shadow-[0_9px_25px_-14px_rgba(217,138,104,0.161)] md:-translate-y-3 md:hover:-translate-y-5" : "bg-[#161616]"}`}
             >
               <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-[#d98a68] to-[#eec2ab] transition-transform duration-500 ease-out group-hover:scale-x-100 rtl:origin-right motion-reduce:transition-none" />
               {i === 1 && <span className="absolute -top-0 start-6 rounded-b-2xl bg-[#d98a68] px-3 py-1.5 text-xs font-bold text-[#1c1712] shadow-[0_4px_12px_-5px_rgba(217,138,104,0.223)]">{s.mostRequested}</span>}
@@ -105,11 +104,11 @@ export default function Services() {
         <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {s.work.map(([title, d, img, href], i) => (
             <div key={title} data-reveal="tilt" data-reveal-delay={i * 140}>
-              <a href={href} target="_blank" rel="noreferrer" className="group premium-card block h-full overflow-hidden rounded-3xl border bg-white/[0.02] transition-[transform,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,0.61,0.36,1)] hover:-translate-y-2 hover:border-[#d98a68]/70 hover:shadow-[0_13px_28px_-14px_rgba(217,138,104,0.124)] motion-reduce:transition-none">
+              <a href={href} target="_blank" rel="noreferrer" className="group premium-card block h-full overflow-hidden rounded-3xl border bg-[#161616] transition-[transform,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,0.61,0.36,1)] hover:-translate-y-2 hover:border-[#d98a68]/70 hover:shadow-[0_13px_28px_-14px_rgba(217,138,104,0.124)] motion-reduce:transition-none">
                 <span className="card-shine relative block overflow-hidden">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={img} alt={title} className="aspect-[16/10] w-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.22,0.61,0.36,1)] group-hover:scale-[1.06] motion-reduce:transition-none" />
-                  <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#1c1712]/85 via-[#1c1712]/10 to-transparent opacity-70 transition-opacity duration-500 group-hover:opacity-100" />
+                  <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent opacity-70 transition-opacity duration-500 group-hover:opacity-100" />
                   <span aria-hidden="true" className="absolute bottom-4 end-4 flex h-11 w-11 translate-y-2 items-center justify-center rounded-full bg-[#d98a68] text-lg font-bold text-[#1c1712] opacity-0 shadow-[0_5px_16px_-6px_rgba(217,138,104,0.235)] transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,0.61,0.36,1)] group-hover:translate-y-0 group-hover:opacity-100 motion-reduce:transition-none">↗</span>
                 </span>
                 <div className="p-6">
@@ -135,8 +134,8 @@ export default function Services() {
           <ol className="relative grid gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
             {s.steps.map(([title, d], i) => (
               <li key={title} data-reveal="up" data-reveal-delay={i * 180}>
-                <div className="group premium-card relative flex h-full flex-col overflow-hidden rounded-3xl border bg-[#241d17]/80 p-6 pt-5 transition-[transform,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,0.61,0.36,1)] hover:-translate-y-2 hover:border-[#d98a68]/70 hover:shadow-[0_11px_24px_-13px_rgba(217,138,104,0.136)] motion-reduce:transition-none">
-                  <span className="relative z-10 flex h-14 w-14 items-center justify-center rounded-2xl border border-[#d98a68]/50 bg-[#1c1712] font-mono text-2xl font-bold text-[#d98a68] shadow-[0_0_0_6px_rgba(28,23,18,0.9)] transition-[background-color,color,transform] duration-500 group-hover:-translate-y-1 group-hover:rotate-3 group-hover:bg-[#d98a68] group-hover:text-[#1c1712] motion-reduce:transition-none">
+                <div className="group premium-card relative flex h-full flex-col overflow-hidden rounded-3xl border bg-[#161616] p-6 pt-5 transition-[transform,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,0.61,0.36,1)] hover:-translate-y-2 hover:border-[#d98a68]/70 hover:shadow-[0_11px_24px_-13px_rgba(217,138,104,0.136)] motion-reduce:transition-none">
+                  <span className="relative z-10 flex h-14 w-14 items-center justify-center rounded-2xl border border-[#d98a68]/50 bg-black font-mono text-2xl font-bold text-[#d98a68] shadow-[0_0_0_6px_rgba(0,0,0,0.9)] transition-[background-color,color,transform] duration-500 group-hover:-translate-y-1 group-hover:rotate-3 group-hover:bg-[#d98a68] group-hover:text-[#1c1712] motion-reduce:transition-none">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <h3 className="relative mt-5 font-bold">{title}</h3>
@@ -155,7 +154,7 @@ export default function Services() {
           {s.faqs.map(([q, a], i) => {
             const open = openFaq === i;
             return (
-              <div key={q} data-reveal="up" data-reveal-delay={i * 90} className="premium-card rounded-2xl border p-5 transition-[border-color,box-shadow] duration-500 hover:border-[#d98a68]/60">
+              <div key={q} data-reveal="up" data-reveal-delay={i * 90} className="premium-card rounded-2xl border bg-[#111111] p-5 transition-[border-color,box-shadow] duration-500 hover:border-[#d98a68]/60">
                 <button
                   type="button"
                   onClick={() => setOpenFaq(open ? null : i)}
@@ -191,7 +190,7 @@ export default function Services() {
         </div>
       </section>
 
-      <section id="contact-form" data-reveal="scale" className="relative mt-[var(--space-section)] scroll-mt-6 overflow-hidden rounded-[2rem] border border-[#7a6857] bg-gradient-to-b from-white/[0.04] via-transparent to-[#d98a68]/[0.06] p-7 shadow-[0_18px_45px_-30px_rgba(217,138,104,0.136)] sm:p-10">
+      <section id="contact-form" data-reveal="scale" className="relative mt-[var(--space-section)] scroll-mt-6 overflow-hidden rounded-[2rem] border border-[#7a6857] bg-[#101010] p-7 shadow-[0_18px_45px_-30px_rgba(217,138,104,0.136)] sm:p-10">
         <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-transparent via-[#d98a68] to-transparent" />
         <h2 data-reveal="left" className="h2">{s.formTitle}</h2>
         <form noValidate className="mt-9 grid gap-6 sm:grid-cols-2" onSubmit={(e) => {
@@ -208,14 +207,14 @@ export default function Services() {
             window.open(waLink, "_blank");
             window.setTimeout(() => { sendingRef.current = false; setSending(false); }, 2000);
           }}>
-          <label data-reveal="up" data-reveal-delay="0" className="block text-sm font-semibold tracking-wide">{s.fullName}<input id="field-name" name="name" maxLength={80} required autoComplete="name" aria-invalid={!!errors.name} aria-describedby={errors.name ? "error-name" : undefined} value={form.name} onChange={(e) => { setForm({ ...form, name: e.target.value }); setErrors((x) => ({ ...x, name: undefined })); }} className={`mt-2.5 min-h-14 w-full rounded-2xl border bg-white/[0.03] px-5 py-4 text-[#f1e8db] placeholder:text-[#a59788] outline-none transition-[border-color,box-shadow,background-color] duration-300 focus:border-[#d98a68] focus:bg-white/[0.05] focus:shadow-[0_0_0_4px_rgba(217,138,104,0.099)] ${errors.name ? "border-[#e8a183]" : "border-[#7a6857]"}`} placeholder={s.namePlaceholder} />{errors.name && <span id="error-name" role="alert" className="mt-2 block text-sm font-normal text-[#e8a183]">{errors.name}</span>}</label>
-          <label data-reveal="up" data-reveal-delay="110" className="block text-sm font-semibold tracking-wide">{s.whatsappNumber}<input id="field-phone" name="phone" type="tel" required autoComplete="tel" inputMode="tel" dir="ltr" pattern="\+?[0-9 ]{8,16}" aria-invalid={!!errors.phone} aria-describedby={errors.phone ? "error-phone" : undefined} value={form.phone} onChange={(e) => { setForm({ ...form, phone: e.target.value }); setErrors((x) => ({ ...x, phone: undefined })); }} className={`mt-2.5 min-h-14 w-full rounded-2xl border bg-white/[0.03] px-5 py-4 text-left text-[#f1e8db] placeholder:text-[#a59788] outline-none transition-[border-color,box-shadow,background-color] duration-300 focus:border-[#d98a68] focus:bg-white/[0.05] focus:shadow-[0_0_0_4px_rgba(217,138,104,0.099)] ${errors.phone ? "border-[#e8a183]" : "border-[#7a6857]"}`} placeholder="+20 ..." />{errors.phone && <span id="error-phone" role="alert" className="mt-2 block text-sm font-normal text-[#e8a183]">{errors.phone}</span>}</label>
+          <label data-reveal="up" data-reveal-delay="0" className="block text-sm font-semibold tracking-wide">{s.fullName}<input id="field-name" name="name" maxLength={80} required autoComplete="name" aria-invalid={!!errors.name} aria-describedby={errors.name ? "error-name" : undefined} value={form.name} onChange={(e) => { setForm({ ...form, name: e.target.value }); setErrors((x) => ({ ...x, name: undefined })); }} className={`mt-2.5 min-h-14 w-full rounded-2xl border bg-[#1a1a1a] px-5 py-4 text-[#f1e8db] placeholder:text-[#a59788] outline-none transition-[border-color,box-shadow,background-color] duration-300 focus:border-[#d98a68] focus:bg-[#222222] focus:shadow-[0_0_0_4px_rgba(217,138,104,0.099)] ${errors.name ? "border-[#e8a183]" : "border-[#7a6857]"}`} placeholder={s.namePlaceholder} />{errors.name && <span id="error-name" role="alert" className="mt-2 block text-sm font-normal text-[#e8a183]">{errors.name}</span>}</label>
+          <label data-reveal="up" data-reveal-delay="110" className="block text-sm font-semibold tracking-wide">{s.whatsappNumber}<input id="field-phone" name="phone" type="tel" required autoComplete="tel" inputMode="tel" dir="ltr" pattern="\+?[0-9 ]{8,16}" aria-invalid={!!errors.phone} aria-describedby={errors.phone ? "error-phone" : undefined} value={form.phone} onChange={(e) => { setForm({ ...form, phone: e.target.value }); setErrors((x) => ({ ...x, phone: undefined })); }} className={`mt-2.5 min-h-14 w-full rounded-2xl border bg-[#1a1a1a] px-5 py-4 text-left text-[#f1e8db] placeholder:text-[#a59788] outline-none transition-[border-color,box-shadow,background-color] duration-300 focus:border-[#d98a68] focus:bg-[#222222] focus:shadow-[0_0_0_4px_rgba(217,138,104,0.099)] ${errors.phone ? "border-[#e8a183]" : "border-[#7a6857]"}`} placeholder="+20 ..." />{errors.phone && <span id="error-phone" role="alert" className="mt-2 block text-sm font-normal text-[#e8a183]">{errors.phone}</span>}</label>
           <fieldset data-reveal="up" data-reveal-delay="220" className="sm:col-span-2">
             <legend className="text-sm font-semibold tracking-wide">{s.packageLabel}</legend>
             <div className="mt-3 grid gap-3 sm:grid-cols-3" role="radiogroup" aria-label={s.packageLabel} aria-invalid={!!errors.pkg} aria-describedby={errors.pkg ? "error-package" : undefined}>
               {s.packages.map((p, i) => (
                 <button key={p.name} id={`field-package-${i}`} type="button" name="package" role="radio" aria-checked={form.pkg === i} onClick={() => choosePkg(i)}
-                  className={`group premium-card relative min-h-32 overflow-hidden rounded-2xl border p-5 text-start transition-[border-color,box-shadow,background-color,transform] duration-400 ${form.pkg === i ? "border-[#d98a68] bg-[#d98a68]/[0.12] shadow-[0_9px_22px_-12px_rgba(217,138,104,0.198)]" : "border-[#7a6857] bg-white/[0.02] hover:border-[#d98a68]/60"}`}>
+                  className={`group premium-card relative min-h-32 overflow-hidden rounded-2xl border p-5 text-start transition-[border-color,box-shadow,background-color,transform] duration-400 ${form.pkg === i ? "border-[#d98a68] bg-[#d98a68]/[0.12] shadow-[0_9px_22px_-12px_rgba(217,138,104,0.198)]" : "border-[#7a6857] bg-[#161616] hover:border-[#d98a68]/60"}`}>
                   <span aria-hidden="true" className={`absolute end-4 top-4 flex h-6 w-6 items-center justify-center rounded-full border text-[11px] font-bold transition-colors duration-300 ${form.pkg === i ? "border-[#d98a68] bg-[#d98a68] text-[#1c1712]" : "border-[#7a6857] text-transparent group-hover:border-[#d98a68]"}`}>✓</span>
                   <span className="block pe-8 font-bold">{p.name}</span>
                   <span className="mt-1 block text-sm opacity-60">{p.sub}</span>
@@ -225,7 +224,7 @@ export default function Services() {
             </div>
             {errors.pkg && <span id="error-package" role="alert" className="mt-2 block text-sm font-normal text-[#e8a183]">{errors.pkg}</span>}
           </fieldset>
-          <label data-reveal="up" data-reveal-delay="330" className="block text-sm font-semibold tracking-wide sm:col-span-2">{s.projectDetails}<textarea id="field-details" name="details" maxLength={1000} value={form.msg} onChange={(e) => setForm({ ...form, msg: e.target.value })} rows={4} className="mt-2.5 min-h-32 w-full rounded-2xl border border-[#7a6857] bg-white/[0.03] px-5 py-4 text-[#f1e8db] placeholder:text-[#a59788] outline-none transition-[border-color,box-shadow,background-color] duration-300 focus:border-[#d98a68] focus:bg-white/[0.05] focus:shadow-[0_0_0_4px_rgba(217,138,104,0.099),0_7px_20px_-12px_rgba(217,138,104,0.149)] resize-y" placeholder={s.detailsPlaceholder} /></label>
+          <label data-reveal="up" data-reveal-delay="330" className="block text-sm font-semibold tracking-wide sm:col-span-2">{s.projectDetails}<textarea id="field-details" name="details" maxLength={1000} value={form.msg} onChange={(e) => setForm({ ...form, msg: e.target.value })} rows={4} className="mt-2.5 min-h-32 w-full rounded-2xl border border-[#7a6857] bg-[#1a1a1a] px-5 py-4 text-[#f1e8db] placeholder:text-[#a59788] outline-none transition-[border-color,box-shadow,background-color] duration-300 focus:border-[#d98a68] focus:bg-[#222222] focus:shadow-[0_0_0_4px_rgba(217,138,104,0.099),0_7px_20px_-12px_rgba(217,138,104,0.149)] resize-y" placeholder={s.detailsPlaceholder} /></label>
           <button type="submit" disabled={sending} aria-disabled={sending} data-reveal="pop" data-reveal-delay="460" style={{ "--button-fill": "#f1e8db" }} className="fill-button inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-[#d98a68] py-4 text-base font-bold text-[#1c1712] shadow-[0_8px_22px_-8px_rgba(217,138,104,0.223)] transition-transform duration-300 hover:-translate-y-0.5 motion-reduce:transition-none sm:col-span-2"><FillLabel>{s.sendWhatsapp}</FillLabel></button>
         </form>
       </section>
