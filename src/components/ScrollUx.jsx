@@ -91,15 +91,15 @@ export default function ScrollUx() {
       const kind = el.dataset.reveal || "";
       const d = 1 - p;
       const dist = Math.min(1.4, Math.max(0.3, parseFloat(el.dataset.revealDistance) || 1));
-      const ty = (mobile ? 12 : 16) * dist;
+      const ty = (mobile ? 9 : 12) * dist;
       let transform;
-      if (kind === "left") transform = `translate3d(${(rtl ? 1 : -1) * 18 * dist * d}px, ${6 * d}px, 0)`;
-      else if (kind === "right") transform = `translate3d(${(rtl ? -1 : 1) * 18 * dist * d}px, ${6 * d}px, 0)`;
-      else if (kind === "scale") transform = `translate3d(0, ${12 * dist * d}px, 0) scale(${0.985 + 0.015 * p})`;
-      else if (kind === "pop") transform = `translate3d(0, ${8 * dist * d}px, 0) scale(${0.97 + 0.03 * p})`;
-      else if (kind === "tilt") transform = `perspective(900px) rotateX(${(3 * d).toFixed(2)}deg) translate3d(0, ${12 * dist * d}px, 0)`;
+      if (kind === "left") transform = `translate3d(${(rtl ? 1 : -1) * 12 * dist * d}px, ${4 * d}px, 0)`;
+      else if (kind === "right") transform = `translate3d(${(rtl ? -1 : 1) * 12 * dist * d}px, ${4 * d}px, 0)`;
+      else if (kind === "scale") transform = `translate3d(0, ${9 * dist * d}px, 0) scale(${0.99 + 0.01 * p})`;
+      else if (kind === "pop") transform = `translate3d(0, ${6 * dist * d}px, 0) scale(${0.985 + 0.015 * p})`;
+      else if (kind === "tilt") transform = `perspective(900px) rotateX(${(1.5 * d).toFixed(2)}deg) translate3d(0, ${9 * dist * d}px, 0)`;
       else if (kind === "line") transform = `scaleX(${p})`;
-      else if (kind === "fade") transform = `translate3d(0, ${6 * dist * d}px, 0)`;
+      else if (kind === "fade") transform = `translate3d(0, ${4 * dist * d}px, 0)`;
       else transform = `translate3d(0, ${ty * d}px, 0)`;
       el.style.opacity = String(p);
       el.style.transform = p >= 1 ? "none" : transform;
@@ -141,16 +141,16 @@ export default function ScrollUx() {
           s.inside = true;
           s.from = s.p;
           s.to = 1;
-          const delay = Math.min(420, Math.max(0, parseFloat(el.dataset.revealDelay) || 0)) * 0.45;
+          const delay = Math.min(260, Math.max(0, parseFloat(el.dataset.revealDelay) || 0)) * 0.3;
           const speedMul = Math.min(1.6, Math.max(0.45, parseFloat(el.dataset.revealSpeed) || 1));
-          s.dur = (Math.abs(velocity) > 1800 ? 440 : 600) / speedMul;
+          s.dur = (Math.abs(velocity) > 1800 ? 340 : 460) / speedMul;
           s.start = now + delay;
         } else if (left && s.inside) {
           s.inside = false;
           s.from = s.p;
           s.to = 0;
-          const delay = Math.min(420, Math.max(0, parseFloat(el.dataset.revealDelay) || 0)) * 0.35;
-          s.dur = 520;
+          const delay = Math.min(260, Math.max(0, parseFloat(el.dataset.revealDelay) || 0)) * 0.25;
+          s.dur = 400;
           s.start = now + delay;
         }
         if (s.p !== s.to || now < s.start + s.dur) {
@@ -208,8 +208,8 @@ export default function ScrollUx() {
       for (const el of els) {
         const r = el.getBoundingClientRect();
         if (r.bottom < -80 || r.top > vh + 80) continue;
-        const factor = Math.min(0.045, Math.abs(parseFloat(el.dataset.parallax) || 0.06));
-        const target = Math.max(-14, Math.min(14, (vh / 2 - (r.top + r.height / 2)) * factor));
+        const factor = Math.min(0.03, Math.abs(parseFloat(el.dataset.parallax) || 0.06));
+        const target = Math.max(-8, Math.min(8, (vh / 2 - (r.top + r.height / 2)) * factor));
         let cur = shown.get(el);
         if (cur === undefined) cur = target;
         else if (Math.abs(target - cur) < 0.05) cur = target;
@@ -253,7 +253,7 @@ export default function ScrollUx() {
         type="button"
         onClick={toTop}
         aria-label={lang === "ar" ? "العودة للأعلى" : "Back to top"}
-        className={`fixed bottom-5 end-5 z-[60] flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-[#d98a68]/60 bg-[#241d17]/90 text-lg text-[#d98a68] shadow-[0_7px_20px_-7px_rgba(217,138,104,0.173)] backdrop-blur transition-[opacity,transform,background-color,color] duration-500 ease-[cubic-bezier(0.22,0.61,0.36,1)] hover:-translate-y-1 hover:bg-[#d98a68] hover:text-[#1c1712] motion-reduce:transition-none ${
+        className={`fixed bottom-5 end-5 z-[60] flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-[#d98a68]/60 bg-[#241d17]/90 text-lg text-[#d98a68] shadow-[0_7px_20px_-7px_rgba(217,138,104,0.173)] backdrop-blur transition-[opacity,transform,background-color,color] duration-300 ease-[cubic-bezier(0.22,0.61,0.36,1)] hover:-translate-y-1 hover:bg-[#d98a68] hover:text-[#1c1712] motion-reduce:transition-none ${
           showTop ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0"
         }`}
       >

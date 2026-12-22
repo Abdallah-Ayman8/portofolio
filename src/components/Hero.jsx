@@ -16,10 +16,8 @@ export default function Hero() {
   return (
     <section
       id="about"
-      className="relative overflow-hidden scroll-mt-6 bg-[#1c1712] bg-[radial-gradient(52%_100%_at_88%_-14%,rgba(140,92,66,.16),rgba(28,23,18,0)_68%)]"
+      className="relative overflow-hidden scroll-mt-6 bg-black"
     >
-      <div aria-hidden="true" data-parallax="0.08" className="pointer-events-none absolute -top-28 end-[-12%] h-72 w-72 rounded-full bg-[#d98a68]/[0.09] blur-3xl sm:h-96 sm:w-96" />
-      <div aria-hidden="true" data-parallax="0.05" className="pointer-events-none absolute bottom-[-20%] start-[-8%] h-64 w-64 rounded-full bg-[#f1e8db]/[0.05] blur-3xl" />
       <div className="shell relative pt-[44px] sm:pt-[82px]">
         <div className="grid grid-cols-1 gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:gap-y-0">
           <div>

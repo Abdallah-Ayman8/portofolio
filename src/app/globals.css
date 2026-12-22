@@ -439,21 +439,20 @@ html { scroll-padding-top: 96px; }
 
 .premium-card {
   cursor: pointer;
-  transition: transform 520ms cubic-bezier(0.22,0.61,0.36,1), box-shadow 520ms cubic-bezier(0.22,0.61,0.36,1), border-color 520ms;
-  will-change: transform;
+  transition: transform 360ms cubic-bezier(0.22,0.61,0.36,1), box-shadow 360ms cubic-bezier(0.22,0.61,0.36,1), border-color 360ms;
 }
 @media (hover: hover) {
   .premium-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 24px -14px rgba(217,138,104,0.14), 0 0 0 1px rgba(217,138,104,0.12), 0 8px 20px -12px rgba(0,0,0,0.45);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px -14px rgba(217,138,104,0.14), 0 0 0 1px rgba(217,138,104,0.12), 0 8px 20px -12px rgba(0,0,0,0.45);
   }
 }
 /* Shine sweep across a card's media on hover */
 .card-shine { position: relative; }
 .card-shine::after {
   content: ""; position: absolute; inset: 0; z-index: 20; pointer-events: none;
-  background: linear-gradient(105deg, transparent 35%, rgba(255,243,214,0.09) 48%, rgba(255,255,255,0.15) 52%, transparent 65%);
-  transform: translateX(-130%); transition: transform 900ms cubic-bezier(0.22,0.61,0.36,1);
+  background: linear-gradient(105deg, transparent 35%, rgba(255,243,214,0.05) 48%, rgba(255,255,255,0.08) 52%, transparent 65%);
+  transform: translateX(-130%); transition: transform 600ms cubic-bezier(0.22,0.61,0.36,1);
 }
 @media (hover: hover) {
   .group:hover .card-shine::after, .premium-card:hover .card-shine::after { transform: translateX(130%); }
@@ -468,31 +467,31 @@ html[dir="rtl"] .card-shine::after { transform: translateX(130%); }
    scrolled past — downward if it left at the bottom, upward if it
    left at the top, so it replays cleanly on the next pass. */
 html, body { overflow-x: clip; }
-html.js-reveal [data-reveal] { opacity: 0; transform: translateY(30px); filter: blur(3px); transition: opacity 820ms cubic-bezier(0.22,0.61,0.36,1), transform 820ms cubic-bezier(0.22,0.61,0.36,1), filter 820ms cubic-bezier(0.22,0.61,0.36,1), color 300ms ease, border-color 500ms ease, box-shadow 520ms cubic-bezier(0.22,0.61,0.36,1); }
-html.js-reveal [data-reveal="fade"] { transform: translateY(12px); }
-html.js-reveal [data-reveal="scale"] { transform: translateY(24px) scale(0.96); }
-html.js-reveal [data-reveal="left"] { transform: translateX(-38px); }
-html.js-reveal [data-reveal="right"] { transform: translateX(38px); }
-html[dir="rtl"].js-reveal [data-reveal="left"] { transform: translateX(38px); }
-html[dir="rtl"].js-reveal [data-reveal="right"] { transform: translateX(-38px); }
+html.js-reveal [data-reveal] { opacity: 0; transform: translateY(16px); transition: opacity 520ms cubic-bezier(0.22,0.61,0.36,1), transform 520ms cubic-bezier(0.22,0.61,0.36,1), color 300ms ease, border-color 360ms ease, box-shadow 360ms cubic-bezier(0.22,0.61,0.36,1); }
+html.js-reveal [data-reveal="fade"] { transform: translateY(8px); }
+html.js-reveal [data-reveal="scale"] { transform: translateY(12px) scale(0.99); }
+html.js-reveal [data-reveal="left"] { transform: translateX(-20px); }
+html.js-reveal [data-reveal="right"] { transform: translateX(20px); }
+html[dir="rtl"].js-reveal [data-reveal="left"] { transform: translateX(20px); }
+html[dir="rtl"].js-reveal [data-reveal="right"] { transform: translateX(-20px); }
 html.js-reveal [data-reveal="line"] { transform: scaleX(0); transform-origin: left center; filter: none; }
 html[dir="rtl"].js-reveal [data-reveal="line"] { transform-origin: right center; }
-html.js-reveal [data-reveal][data-reveal-from="top"]:not([data-reveal="line"]) { transform: translateY(-30px); }
-html.js-reveal [data-reveal="left"][data-reveal-from="top"] { transform: translate(-24px,-14px); }
-html.js-reveal [data-reveal="right"][data-reveal-from="top"] { transform: translate(24px,-14px); }
-html[dir="rtl"].js-reveal [data-reveal="left"][data-reveal-from="top"] { transform: translate(24px,-14px); }
-html[dir="rtl"].js-reveal [data-reveal="right"][data-reveal-from="top"] { transform: translate(-24px,-14px); }
-html.js-reveal [data-reveal].is-in { opacity: 1; transform: none; filter: none; }
+html.js-reveal [data-reveal][data-reveal-from="top"]:not([data-reveal="line"]) { transform: translateY(-16px); }
+html.js-reveal [data-reveal="left"][data-reveal-from="top"] { transform: translate(-14px,-8px); }
+html.js-reveal [data-reveal="right"][data-reveal-from="top"] { transform: translate(14px,-8px); }
+html[dir="rtl"].js-reveal [data-reveal="left"][data-reveal-from="top"] { transform: translate(14px,-8px); }
+html[dir="rtl"].js-reveal [data-reveal="right"][data-reveal-from="top"] { transform: translate(-14px,-8px); }
+html.js-reveal [data-reveal].is-in { opacity: 1; transform: none; }
 /* Tablet/mobile: shorter travel, no blur (keeps 60fps on touch GPUs) */
 @media (max-width: 1023px) {
-  html.js-reveal [data-reveal] { transform: translateY(20px); filter: none; transition-duration: 680ms; }
-  html.js-reveal [data-reveal="fade"] { transform: translateY(10px); }
-  html.js-reveal [data-reveal="scale"] { transform: translateY(16px) scale(0.975); }
-  html.js-reveal [data-reveal="left"] { transform: translateX(-22px); }
-  html.js-reveal [data-reveal="right"] { transform: translateX(22px); }
-  html[dir="rtl"].js-reveal [data-reveal="left"] { transform: translateX(22px); }
-  html[dir="rtl"].js-reveal [data-reveal="right"] { transform: translateX(-22px); }
-  html.js-reveal [data-reveal][data-reveal-from="top"]:not([data-reveal="line"]) { transform: translateY(-20px); }
+  html.js-reveal [data-reveal] { transform: translateY(12px); transition-duration: 440ms; }
+  html.js-reveal [data-reveal="fade"] { transform: translateY(6px); }
+  html.js-reveal [data-reveal="scale"] { transform: translateY(10px) scale(0.99); }
+  html.js-reveal [data-reveal="left"] { transform: translateX(-14px); }
+  html.js-reveal [data-reveal="right"] { transform: translateX(14px); }
+  html[dir="rtl"].js-reveal [data-reveal="left"] { transform: translateX(14px); }
+  html[dir="rtl"].js-reveal [data-reveal="right"] { transform: translateX(-14px); }
+  html.js-reveal [data-reveal][data-reveal-from="top"]:not([data-reveal="line"]) { transform: translateY(-12px); }
   html.js-reveal [data-reveal="line"] { transform: scaleX(0); }
   html.js-reveal [data-reveal].is-in { transform: none; }
 }
@@ -503,7 +502,7 @@ html.js-reveal [data-reveal].is-in { opacity: 1; transform: none; filter: none; 
   html.js-reveal [data-reveal] { opacity: 1; transform: none; filter: none; transition: none; }
 }
 @media (hover: hover) {
-  html.js-reveal [data-reveal].is-in.premium-card:hover { transform: translateY(-5px); }
+  html.js-reveal [data-reveal].is-in.premium-card:hover { transform: translateY(-3px); }
 }
 
 /* Dark native controls: dropdown options, date/scroll widgets */
@@ -511,53 +510,54 @@ html.js-reveal [data-reveal].is-in { opacity: 1; transform: none; filter: none; 
 select option { background-color: #241d17; color: #f1e8db; }
 input, select, textarea { color-scheme: dark; }
 
-html.js-scrub [data-reveal] { transition: color 300ms ease, border-color 500ms ease, box-shadow 520ms cubic-bezier(0.22,0.61,0.36,1); }
+html.js-scrub [data-reveal] { transition: color 300ms ease, border-color 360ms ease, box-shadow 360ms cubic-bezier(0.22,0.61,0.36,1); }
 
 /* Decorative footer glow must never widen the page (services desktop +24px). */
 footer { position: relative; overflow-x: clip; }
 footer::before { max-width: 100%; }
 
 /* Page entrance — plays on first entry and every navigation via
-   src/app/template.jsx. Content rises and un-blurs into place while a
-   warm peach glow sweeps across the top and fades. Nothing blocks:
-   the overlay is pointer-events:none and content is clickable from
-   frame one. Ends at transform:none (fill backwards only) so no
-   containing block lingers for the sticky header / fixed scrim. */
+   src/app/template.jsx. Light by design: opacity + a short rise only
+   (no blur or scale on the whole page, which repainted the full
+   viewport every frame and felt heavy), while a faint warm line
+   sweeps across the top and fades. Nothing blocks: the overlay is
+   pointer-events:none and content is clickable from frame one.
+   Ends at transform:none (fill backwards only) so no containing
+   block lingers for the sticky header / fixed scrim. */
 .page-enter {
-  animation: page-enter 760ms cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
+  animation: page-enter 420ms cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
 }
 @keyframes page-enter {
-  0% { opacity: 0; transform: translateY(24px) scale(0.996); filter: blur(8px); }
-  55% { opacity: 1; filter: blur(2px); }
-  100% { opacity: 1; transform: none; filter: none; }
+  0% { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: none; }
 }
 .page-enter-glow {
   position: fixed;
   inset: 0 0 auto 0;
-  height: 46vh;
+  height: 28vh;
   z-index: 55;
   pointer-events: none;
   background:
-    linear-gradient(90deg, transparent, rgba(217, 138, 104, 0.55), transparent) top / 55% 2px no-repeat,
-    radial-gradient(60% 100% at 50% 0%, rgba(217, 138, 104, 0.16), transparent 70%);
-  animation: page-enter-glow 900ms cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
+    linear-gradient(90deg, transparent, rgba(217, 138, 104, 0.35), transparent) top / 55% 2px no-repeat,
+    radial-gradient(60% 100% at 50% 0%, rgba(217, 138, 104, 0.08), transparent 70%);
+  animation: page-enter-glow 520ms cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
 }
 @keyframes page-enter-glow {
-  0% { opacity: 0; transform: translateX(-6%); }
+  0% { opacity: 0; transform: translateX(-3%); }
   35% { opacity: 1; }
-  100% { opacity: 0; transform: translateX(6%); }
+  100% { opacity: 0; transform: translateX(3%); }
 }
 html[dir="rtl"] .page-enter-glow { animation-name: page-enter-glow-rtl; }
 @keyframes page-enter-glow-rtl {
-  0% { opacity: 0; transform: translateX(6%); }
+  0% { opacity: 0; transform: translateX(3%); }
   35% { opacity: 1; }
-  100% { opacity: 0; transform: translateX(-6%); }
+  100% { opacity: 0; transform: translateX(-3%); }
 }
-/* Phones/tablets: shorter travel, no blur (keeps 60fps on touch GPUs) */
+/* Phones/tablets: even shorter and lighter */
 @media (max-width: 1023px) {
-  .page-enter { animation-duration: 620ms; }
+  .page-enter { animation-duration: 360ms; }
   @keyframes page-enter {
-    0% { opacity: 0; transform: translateY(16px); }
+    0% { opacity: 0; transform: translateY(8px); }
     100% { opacity: 1; transform: none; }
   }
 }
