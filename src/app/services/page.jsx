@@ -138,6 +138,9 @@ export default function Services() {
     };
   }, [lang]);
   const choosePkg = (i) => { setForm((f) => ({ ...f, pkg: i })); setErrors((x) => ({ ...x, pkg: undefined })); };
+  // Clicking the selected package again deselects it (approved video);
+  // deselecting never shows an error — that only appears on submit.
+  const togglePkg = (i) => { setForm((f) => ({ ...f, pkg: f.pkg === i ? null : i })); setErrors((x) => ({ ...x, pkg: undefined })); };
   const waLink = `${WA}?text=${encodeURIComponent(s.waMessage(form.name.trim(), form.phone.trim(), form.pkg == null ? null : s.packages[form.pkg].name, form.msg.trim()))}`;
   const nameOk = form.name.trim().length >= 2;
   const phoneOk = /^\+?[0-9 ]{8,16}$/.test(form.phone.trim()) && form.phone.replace(/\D/g, "").length >= 10;
@@ -372,9 +375,9 @@ export default function Services() {
             <GroupHead n={2} label={s.packageLabel} done={groupDone[1]} />
             <div className="mt-3 grid gap-2 sm:grid-cols-3 sm:gap-3" role="radiogroup" aria-label={s.packageLabel} aria-invalid={!!errors.pkg} aria-describedby={errors.pkg ? "error-package" : undefined}>
               {s.packages.map((p, i) => (
-                <button key={p.name} id={`field-package-${i}`} type="button" name="package" role="radio" aria-checked={form.pkg === i} onClick={() => choosePkg(i)}
+                <button key={p.name} id={`field-package-${i}`} type="button" name="package" role="radio" aria-checked={form.pkg === i} onClick={() => togglePkg(i)}
                   onKeyDown={(e) => { const d = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0; if (d) { e.preventDefault(); const n = (i + d + s.packages.length) % s.packages.length; choosePkg(n); document.getElementById(`field-package-${n}`)?.focus(); } }}
-                  className={`relative flex min-h-14 cursor-pointer items-center gap-3 rounded-2xl border-2 px-3.5 py-2.5 text-start transition-[border-color,background-color] duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d98a68] motion-reduce:transition-none ${form.pkg === i ? "border-[#d98a68] bg-[#261e1a]" : "border-[#333333] bg-[#161616] hover:border-[#d98a68]/60"}`}>
+                  className={`relative flex min-h-14 cursor-pointer items-center gap-3 rounded-2xl border-2 px-3.5 py-2.5 text-start transition-[transform,border-color,background-color,box-shadow,opacity] duration-[320ms] ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d98a68] motion-reduce:transition-none motion-reduce:translate-y-0 motion-reduce:scale-100 ${form.pkg === i ? "z-10 -translate-y-2 scale-[1.015] border-[#d98a68] bg-[#261e1a] shadow-[0_14px_28px_rgba(217,138,104,0.20)]" : `border-[#333333] bg-[#161616] hover:border-[#d98a68]/60 ${form.pkg != null ? "opacity-90" : ""}`}`}>
                   <span aria-hidden="true" className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border text-[10px] font-bold transition-[background-color,border-color,color] duration-300 motion-reduce:transition-none ${form.pkg === i ? "border-[#d98a68] bg-[#d98a68] text-[#1c1712]" : "border-[#333333] bg-[#222222] text-transparent"}`}>✓</span>
                   <span className="min-w-0 flex-1">
                     <span className="block truncate font-bold leading-tight">{p.name}</span>
