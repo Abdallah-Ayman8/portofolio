@@ -1,4 +1,4 @@
-import { Inter, JetBrains_Mono, IBM_Plex_Sans_Arabic } from "next/font/google";
+import { Inter, Space_Grotesk, JetBrains_Mono, Readex_Pro } from "next/font/google";
 import { headers } from "next/headers";
 import "./globals.css";
 import { LangProvider } from "../components/Lang";
@@ -7,13 +7,27 @@ import ScrollUx from "../components/ScrollUx";
 import SkipLink from "../components/SkipLink";
 
 const inter = Inter({
-  variable: "--font-sans",
+  variable: "--font-inter",
   subsets: ["latin"],
   display: "swap",
 });
 
-const plexArabic = IBM_Plex_Sans_Arabic({
-  variable: "--font-arabic",
+// English display font: Space Grotesk gives headings a technical
+// character Inter lacks; Inter stays the English body/UI font.
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-space-grotesk",
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  display: "swap",
+});
+
+// Arabic font: Readex Pro is designed for Arabic interfaces — open
+// letterforms and tall x-height stay legible at body sizes on black,
+// and its weights match the English hierarchy. Arabic subset only, so
+// Latin tech names inside Arabic pages fall through to Inter/Space
+// Grotesk instead of rendering in an Arabic font's Latin glyphs.
+const readexArabic = Readex_Pro({
+  variable: "--font-readex-pro",
   subsets: ["arabic"],
   weight: ["400", "500", "600", "700"],
   display: "swap",
@@ -23,7 +37,7 @@ const plexArabic = IBM_Plex_Sans_Arabic({
 });
 
 const jetbrains = JetBrains_Mono({
-  variable: "--font-mono",
+  variable: "--font-jetbrains-mono",
   subsets: ["latin"],
   weight: ["400", "500"],
   display: "swap",
@@ -80,9 +94,9 @@ export default async function RootLayout({ children }) {
     <html
       lang={lang}
       dir={lang === "ar" ? "rtl" : "ltr"}
-      className={`${inter.variable} ${plexArabic.variable} ${jetbrains.variable} h-full antialiased`}
+      className={`${inter.variable} ${spaceGrotesk.variable} ${readexArabic.variable} ${jetbrains.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-black font-[family-name:var(--font-sans)] text-[#f1e8db]">
+      <body className="min-h-full bg-black font-sans text-[#f1e8db]">
         <LangProvider initialLang={lang}><SkipLink />{children}<ScrollUx /></LangProvider>
         <Analytics />
       </body>

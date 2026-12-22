@@ -310,18 +310,20 @@ const windParticles = (() => {
 // Load every weight of both languages' fonts. The Arabic font's
 // unicode-range means an English page never downloads it (the preload
 // is ignored), so without this the first switch to Arabic paints in a
-// system fallback font and swaps to IBM Plex Sans Arabic mid-sweep —
-// the visible "font changing". Same in reverse for Inter/mono.
+// system fallback font and swaps to Readex Pro mid-sweep —
+// the visible "font changing". Same in reverse for Inter/Space Grotesk/mono.
 function loadLangFonts() {
   try {
     const cs = getComputedStyle(document.documentElement);
     const fam = (v) => cs.getPropertyValue(v).split(",")[0].trim();
-    const ar = fam("--font-arabic");
-    const sans = fam("--font-sans");
-    const mono = fam("--font-mono");
+    const ar = fam("--font-readex-pro");
+    const sans = fam("--font-inter");
+    const display = fam("--font-space-grotesk");
+    const mono = fam("--font-jetbrains-mono");
     const jobs = [];
     if (ar) [400, 500, 600, 700].forEach((w) => jobs.push(document.fonts.load(`${w} 16px ${ar}`, "عبدالله أيمن")));
     if (sans) [400, 500, 600, 700].forEach((w) => jobs.push(document.fonts.load(`${w} 16px ${sans}`, "Abdallah Ayman")));
+    if (display) [500, 600, 700].forEach((w) => jobs.push(document.fonts.load(`${w} 16px ${display}`, "Abdallah Ayman")));
     if (mono) [400, 500].forEach((w) => jobs.push(document.fonts.load(`${w} 11px ${mono}`, "WORK 2026")));
     return Promise.all(jobs).catch(() => {});
   } catch {

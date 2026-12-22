@@ -222,7 +222,7 @@ export default function Header({ absolute = false, hideCv = false }) {
           aria-current={base === "/" ? "page" : undefined}
           aria-hidden={menuOpen || undefined} tabIndex={menuOpen ? -1 : undefined} className={`flex shrink-0 items-baseline gap-2.5 py-2 transition-opacity duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d98a68] ${menuOpen ? "pointer-events-none opacity-0 lg:pointer-events-auto lg:opacity-100" : ""}`}
         >
-          <span className={`whitespace-nowrap text-[15px] font-semibold ${lang === "ar" ? "arabic-name text-[16px]" : "tracking-[-.01em]"}`}>
+          <span className={`whitespace-nowrap text-[15px] font-semibold ${lang === "ar" ? "arabic-name text-[16px]" : "font-display tracking-[-.01em]"}`}>
             {t.name}
           </span>
           <span className="mono-label hidden text-[11px] lg:inline">
