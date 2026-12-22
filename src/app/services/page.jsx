@@ -62,6 +62,62 @@ export default function Services() {
   const [sending, setSending] = useState(false);
   const sendingRef = useRef(false);
   const [processRef, processIn] = useInView();
+  const stepsRef = useRef(null);
+  const stepsTrackRef = useRef(null);
+  const stepsFillRef = useRef(null);
+
+  // Mobile How-we-work timeline (approved video): a vertical line beside
+  // every card — left in English, right in Arabic via logical `start` —
+  // with a numbered circle on the line beside each card. The accent fill
+  // is scrubbed directly to scroll: it draws down as you scroll, retreats
+  // the way it came on scroll up (circles un-light, cards reverse via
+  // data-reveal), and replays scrolling down. Transform only, no blur.
+  // Reduced motion: line fully drawn, every circle lit, static.
+  useEffect(() => {
+    const list = stepsRef.current;
+    const track = stepsTrackRef.current;
+    const fill = stepsFillRef.current;
+    if (!list || !track || !fill) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      if (window.innerWidth >= 640) return;
+      const items = [...list.querySelectorAll(":scope > li")];
+      const circles = [...list.querySelectorAll("[data-step-circle]")];
+      if (!items.length) return;
+      const listRect = list.getBoundingClientRect();
+      const centers = items.map((li) => {
+        const r = li.getBoundingClientRect();
+        return r.top + r.height / 2;
+      });
+      const first = centers[0];
+      const last = centers[centers.length - 1];
+      track.style.top = `${first - listRect.top}px`;
+      track.style.height = `${Math.max(0, last - first)}px`;
+      const trigger = window.innerHeight * 0.65;
+      const raw = reduced || last <= first ? 1 : Math.min(1, Math.max(0, (trigger - first) / (last - first)));
+      const p = raw > 0.995 ? 1 : raw < 0.005 ? 0 : raw;
+      fill.style.transform = `scaleY(${p})`;
+      circles.forEach((c, i) => {
+        c.dataset.lit = reduced || trigger >= centers[i] - 2 ? "true" : "false";
+      });
+      list.dataset.stepsProgress = p.toFixed(3);
+    };
+    const kick = () => { if (!raf) raf = requestAnimationFrame(update); };
+    kick();
+    const t1 = window.setTimeout(kick, 120);
+    const t2 = window.setTimeout(kick, 600);
+    window.addEventListener("scroll", kick, { passive: true });
+    window.addEventListener("resize", kick);
+    return () => {
+      window.removeEventListener("scroll", kick);
+      window.removeEventListener("resize", kick);
+      window.clearTimeout(t1);
+      window.clearTimeout(t2);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, [lang]);
   const choosePkg = (i) => { setForm((f) => ({ ...f, pkg: i })); setErrors((x) => ({ ...x, pkg: undefined })); };
   const waLink = `${WA}?text=${encodeURIComponent(s.waMessage(form.name.trim(), form.phone.trim(), form.pkg == null ? null : s.packages[form.pkg].name, form.msg.trim()))}`;
   return (<>
@@ -131,14 +187,24 @@ export default function Services() {
             aria-hidden="true"
             className={`absolute inset-x-10 top-12 hidden h-[2px] origin-left bg-gradient-to-r from-[#d98a68] via-[#e29b7b] to-[#eec2ab] transition-transform duration-[1400ms] ease-[cubic-bezier(0.22,0.61,0.36,1)] rtl:origin-right motion-reduce:transition-none lg:block ${processIn ? "scale-x-100" : "scale-x-0"}`}
           />
-          <ol className="relative grid gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
+          <ol ref={stepsRef} className="relative grid gap-5 max-sm:gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
+            {/* Mobile timeline rail: vertical line beside every card, on the
+                inline-start side (left in EN, right in AR). #333 track,
+                accent fill scrubbed to scroll in the effect above. */}
+            <span ref={stepsTrackRef} aria-hidden="true" className="absolute start-[17px] top-0 h-full w-[2px] bg-[#333333] sm:hidden">
+              <span ref={stepsFillRef} className="steps-fill block h-full w-full origin-top bg-gradient-to-b from-[#d98a68] via-[#e29b7b] to-[#eec2ab]" style={{ transform: "scaleY(0)" }} />
+            </span>
             {s.steps.map(([title, d], i) => (
-              <li key={title} data-reveal="up" data-reveal-delay={i * 180}>
+              <li key={title} data-reveal="up" data-reveal-delay={i * 180} className="relative max-sm:ps-[52px]">
+                {/* Numbered circle on the mobile line, beside the card. */}
+                <span data-step-circle data-lit="false" aria-hidden="true" className="step-circle absolute start-0 top-1/2 z-10 hidden h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full font-mono text-sm font-bold max-sm:flex">
+                  {i + 1}
+                </span>
                 <div className="group premium-card relative flex h-full flex-col overflow-hidden rounded-3xl border border-[#333333] bg-[#161616] p-6 pt-5 transition-[transform,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,0.61,0.36,1)] hover:-translate-y-2 hover:border-[#d98a68]/70 hover:shadow-[0_11px_24px_-13px_rgba(217,138,104,0.136)] motion-reduce:transition-none">
-                  <span className="relative z-10 flex h-14 w-14 items-center justify-center rounded-2xl border border-[#d98a68]/50 bg-[#222222] font-mono text-2xl font-bold text-[#d98a68] shadow-[0_0_0_6px_rgba(0,0,0,0.9)] transition-[background-color,color,transform] duration-500 group-hover:-translate-y-1 group-hover:rotate-3 group-hover:bg-[#d98a68] group-hover:text-[#1c1712] motion-reduce:transition-none">
+                  <span className="relative z-10 flex h-14 w-14 items-center justify-center rounded-2xl border border-[#d98a68]/50 bg-[#222222] font-mono text-2xl font-bold text-[#d98a68] shadow-[0_0_0_6px_rgba(0,0,0,0.9)] transition-[background-color,color,transform] duration-500 group-hover:-translate-y-1 group-hover:rotate-3 group-hover:bg-[#d98a68] group-hover:text-[#1c1712] motion-reduce:transition-none max-sm:hidden">
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <h3 className="relative mt-5 font-bold">{title}</h3>
+                  <h3 className="relative mt-5 font-bold max-sm:mt-0">{title}</h3>
                   <p className="body-copy relative mt-2 flex-1">{d}</p>
                   <span aria-hidden="true" className="relative mt-5 h-[3px] w-8 rounded-full bg-gradient-to-r from-[#d98a68] to-[#eec2ab] transition-[width] duration-500 group-hover:w-full motion-reduce:transition-none" />
                 </div>

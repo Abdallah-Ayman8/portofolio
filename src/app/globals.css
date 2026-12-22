@@ -579,3 +579,26 @@ html[dir="rtl"] .page-enter-glow { animation-name: page-enter-glow-rtl; }
   .page-enter, .page-enter-glow { animation: none; }
   .page-enter-glow { display: none; }
 }
+
+/* Mobile How-we-work timeline circles: charcoal until the scroll-drawn
+   line reaches the card, then peach-terracotta like the approved video. */
+.step-circle {
+  background-color: #161616;
+  border: 1px solid #333333;
+  color: #b5a898;
+  transition: background-color 350ms ease, border-color 350ms ease, color 350ms ease;
+}
+.step-circle[data-lit="true"] {
+  background-color: #d98a68;
+  border-color: #d98a68;
+  color: #1c1712;
+}
+@media (prefers-reduced-motion: reduce) {
+  .step-circle {
+    background-color: #d98a68;
+    border-color: #d98a68;
+    color: #1c1712;
+    transition: none;
+  }
+  .steps-fill { transform: scaleY(1) !important; }
+}
