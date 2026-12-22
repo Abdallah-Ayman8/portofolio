@@ -516,3 +516,52 @@ html.js-scrub [data-reveal] { transition: color 300ms ease, border-color 500ms e
 /* Decorative footer glow must never widen the page (services desktop +24px). */
 footer { position: relative; overflow-x: clip; }
 footer::before { max-width: 100%; }
+
+/* Page entrance — plays on first entry and every navigation via
+   src/app/template.jsx. Content rises and un-blurs into place while a
+   warm peach glow sweeps across the top and fades. Nothing blocks:
+   the overlay is pointer-events:none and content is clickable from
+   frame one. Ends at transform:none (fill backwards only) so no
+   containing block lingers for the sticky header / fixed scrim. */
+.page-enter {
+  animation: page-enter 760ms cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
+}
+@keyframes page-enter {
+  0% { opacity: 0; transform: translateY(24px) scale(0.996); filter: blur(8px); }
+  55% { opacity: 1; filter: blur(2px); }
+  100% { opacity: 1; transform: none; filter: none; }
+}
+.page-enter-glow {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 46vh;
+  z-index: 55;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, transparent, rgba(217, 138, 104, 0.55), transparent) top / 55% 2px no-repeat,
+    radial-gradient(60% 100% at 50% 0%, rgba(217, 138, 104, 0.16), transparent 70%);
+  animation: page-enter-glow 900ms cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
+}
+@keyframes page-enter-glow {
+  0% { opacity: 0; transform: translateX(-6%); }
+  35% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(6%); }
+}
+html[dir="rtl"] .page-enter-glow { animation-name: page-enter-glow-rtl; }
+@keyframes page-enter-glow-rtl {
+  0% { opacity: 0; transform: translateX(6%); }
+  35% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(-6%); }
+}
+/* Phones/tablets: shorter travel, no blur (keeps 60fps on touch GPUs) */
+@media (max-width: 1023px) {
+  .page-enter { animation-duration: 620ms; }
+  @keyframes page-enter {
+    0% { opacity: 0; transform: translateY(16px); }
+    100% { opacity: 1; transform: none; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-enter, .page-enter-glow { animation: none; }
+  .page-enter-glow { display: none; }
+}
