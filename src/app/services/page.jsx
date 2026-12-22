@@ -26,7 +26,7 @@ function FillLabel({ children }) {
 function GroupHead({ n, label, done }) {
   return (
     <div className="flex items-center gap-2">
-      <span aria-hidden="true" className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border text-[11px] font-bold transition-[background-color,border-color,color] duration-300 motion-reduce:transition-none ${done ? "border-[#d98a68] bg-[#d98a68] text-[#1c1712]" : "border-[#333333] bg-[#222222] text-[#b5a898]"}`}>{done ? "✓" : n}</span>
+      <span aria-hidden="true" className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border text-[11px] font-bold transition-[background-color,border-color,color] duration-[520ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${done ? "border-[#d98a68] bg-[#d98a68] text-[#1c1712]" : "border-[#333333] bg-[#222222] text-[#b5a898]"}`}>{done ? "✓" : n}</span>
       <span className="text-[13px] font-bold">{label}</span>
     </div>
   );
@@ -337,7 +337,7 @@ export default function Services() {
           <div aria-hidden="true" className="flex w-full gap-1.5 sm:w-52 sm:pb-2">
           {groupProgress.map((v, i) => (
             <span key={i} className="h-[3px] flex-1 overflow-hidden rounded-full bg-[#333333]">
-              <span className="block h-full origin-left rounded-full bg-[#d98a68] transition-transform duration-500 ease-out rtl:origin-right motion-reduce:transition-none" style={{ transform: `scaleX(${v})` }} />
+              <span className="block h-full origin-left rounded-full bg-[#d98a68] transition-transform duration-[520ms] ease-[cubic-bezier(0.22,1,0.36,1)] rtl:origin-right motion-reduce:transition-none" style={{ transform: `scaleX(${v})` }} />
             </span>
             ))}
           </div>
@@ -377,8 +377,8 @@ export default function Services() {
               {s.packages.map((p, i) => (
                 <button key={p.name} id={`field-package-${i}`} type="button" name="package" role="radio" aria-checked={form.pkg === i} onClick={() => togglePkg(i)}
                   onKeyDown={(e) => { const d = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0; if (d) { e.preventDefault(); const n = (i + d + s.packages.length) % s.packages.length; choosePkg(n); document.getElementById(`field-package-${n}`)?.focus(); } }}
-                  className={`relative flex min-h-14 cursor-pointer items-center gap-3 rounded-2xl border-2 px-3.5 py-2.5 text-start transition-[transform,border-color,background-color,box-shadow,opacity] duration-[320ms] ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d98a68] motion-reduce:transition-none motion-reduce:translate-y-0 motion-reduce:scale-100 ${form.pkg === i ? "z-10 -translate-y-2 scale-[1.015] border-[#d98a68] bg-[#261e1a] shadow-[0_14px_28px_rgba(217,138,104,0.20)]" : `border-[#333333] bg-[#161616] hover:border-[#d98a68]/60 ${form.pkg != null ? "opacity-90" : ""}`}`}>
-                  <span aria-hidden="true" className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border text-[10px] font-bold transition-[background-color,border-color,color] duration-300 motion-reduce:transition-none ${form.pkg === i ? "border-[#d98a68] bg-[#d98a68] text-[#1c1712]" : "border-[#333333] bg-[#222222] text-transparent"}`}>✓</span>
+                  className={`relative flex min-h-14 cursor-pointer items-center gap-3 rounded-2xl border-2 px-3.5 py-2.5 text-start transition-[translate,scale,border-color,background-color,box-shadow,opacity] duration-[520ms] ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d98a68] motion-reduce:transition-none motion-reduce:translate-y-0 motion-reduce:scale-100 ${form.pkg === i ? "z-10 -translate-y-2 scale-[1.015] border-[#d98a68] bg-[#261e1a] shadow-[0_14px_28px_rgba(217,138,104,0.20)]" : `border-[#333333] bg-[#161616] hover:border-[#d98a68]/60 ${form.pkg != null ? "opacity-90" : ""}`}`}>
+                  <span aria-hidden="true" className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border text-[10px] font-bold transition-[background-color,border-color,color] duration-[520ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${form.pkg === i ? "border-[#d98a68] bg-[#d98a68] text-[#1c1712]" : "border-[#333333] bg-[#222222] text-transparent"}`}><span className={`transition-[opacity,scale] duration-[520ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${form.pkg === i ? "scale-100 opacity-100" : "scale-50 opacity-0"}`}>✓</span></span>
                   <span className="min-w-0 flex-1">
                     <span className="block truncate font-bold leading-tight">{p.name}</span>
                     <span className="mt-0.5 block text-[13px] leading-tight opacity-60">{p.days}</span>
@@ -408,10 +408,10 @@ export default function Services() {
           )}
 
           <div className={detailsOk ? "" : "lg:col-start-2"}>
-          <button type="submit" disabled={sending} aria-disabled={sending} className={`flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border-2 py-3 text-base font-bold transition-[background-color,border-color,color] duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d98a68] motion-reduce:transition-none ${formReady ? "border-[#d98a68] bg-[#d98a68] text-[#1c1712] hover:bg-[#e29b7b]" : "border-[#333333] bg-[#222222] text-[#f1e8db] hover:border-[#d98a68]/60"}`}>
+          <button type="submit" disabled={sending} aria-disabled={sending} className={`flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border-2 py-3 text-base font-bold transition-[background-color,border-color,color] duration-[520ms] ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d98a68] motion-reduce:transition-none ${formReady ? "border-[#d98a68] bg-[#d98a68] text-[#1c1712] hover:bg-[#e29b7b]" : "border-[#333333] bg-[#222222] text-[#f1e8db] hover:border-[#d98a68]/60"}`}>
             {formReady && <span aria-hidden="true">✓</span>}{s.sendWhatsapp}
           </button>
-          <p aria-live="polite" className={`mt-1.5 text-center text-[13px] leading-5 text-[#d98a68] transition-opacity duration-300 motion-reduce:transition-none ${formReady ? "opacity-100" : "opacity-0"}`}>{formReady ? s.readyToSend : "\u00a0"}</p>
+          <p aria-live="polite" className={`mt-1.5 text-center text-[13px] leading-5 text-[#d98a68] transition-opacity duration-[520ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${formReady ? "opacity-100" : "opacity-0"}`}>{formReady ? s.readyToSend : "\u00a0"}</p>
           </div>
           </div>
         </form>
