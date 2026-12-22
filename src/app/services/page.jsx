@@ -186,12 +186,25 @@ export default function Services() {
         <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {s.work.map(([title, d, img, href], i) => (
             <div key={title} data-reveal="tilt" data-reveal-delay={i * 140}>
-              <a href={href} target="_blank" rel="noreferrer" className="group premium-card block h-full overflow-hidden rounded-3xl border border-[#333333] bg-[#161616] transition-[transform,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,0.61,0.36,1)] hover:-translate-y-2 hover:border-[#d98a68]/70 hover:shadow-[0_13px_28px_-14px_rgba(217,138,104,0.124)] motion-reduce:transition-none">
+              <a href={href} target="_blank" rel="noreferrer" className="group premium-card block h-full overflow-hidden rounded-3xl border border-[#333333] bg-[#161616] transition-[transform,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,0.61,0.36,1)] hover:-translate-y-2 hover:border-[#d98a68]/70 hover:shadow-[0_13px_28px_-14px_rgba(217,138,104,0.124)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d98a68] focus-visible:ring-offset-2 focus-visible:ring-offset-black motion-reduce:transition-none">
                 <span className="card-shine relative block overflow-hidden">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={img} alt={title} className="aspect-[16/10] w-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.22,0.61,0.36,1)] group-hover:scale-[1.06] motion-reduce:transition-none" />
                   <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent opacity-70 transition-opacity duration-500 group-hover:opacity-100" />
-                  <span aria-hidden="true" className="absolute bottom-4 end-4 flex h-11 w-11 translate-y-2 items-center justify-center rounded-full bg-[#d98a68] text-lg font-bold text-[#1c1712] opacity-0 shadow-[0_5px_16px_-6px_rgba(217,138,104,0.235)] transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,0.61,0.36,1)] group-hover:translate-y-0 group-hover:opacity-100 motion-reduce:transition-none">↗</span>
+                  {/* Always-visible "Visit site" pill (approved video,
+                      2026-12-22): dark glass label + accent arrow circle
+                      at the image's bottom-end corner (bottom-right EN,
+                      bottom-left AR). Hover fills it accent and slides
+                      the arrow out; RTL flips side and arrow direction. */}
+                  <span data-visit-pill className="absolute bottom-4 end-4 flex h-[46px] min-w-[148px] items-center justify-between gap-2.5 rounded-full border border-[#333333] bg-[#111111]/90 py-[7px] ps-4 pe-[7px] text-sm font-semibold text-[#f1e8db] shadow-[0_8px_20px_-8px_rgba(0,0,0,0.8)] backdrop-blur transition-[background-color,border-color,color,transform] duration-300 ease-out group-hover:border-[#d98a68] group-hover:bg-[#d98a68] group-hover:text-[#1c1712] group-focus-visible:border-[#d98a68] group-focus-visible:bg-[#d98a68] group-focus-visible:text-[#1c1712] group-active:scale-95 motion-reduce:transition-none motion-reduce:group-active:scale-100">
+                    {s.visitSite}
+                    <span aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#d98a68] text-[#1c1712] transition-colors duration-300 group-hover:bg-[#1c1712] group-hover:text-[#d98a68] group-focus-visible:bg-[#1c1712] group-focus-visible:text-[#d98a68] motion-reduce:transition-none">
+                      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4 transition-transform duration-300 ease-out group-hover:-translate-y-[3px] group-hover:translate-x-[3px] rtl:-scale-x-100 rtl:group-hover:-translate-x-[3px] motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0 rtl:motion-reduce:group-hover:translate-x-0">
+                        <path d="M7 17L17 7" />
+                        <path d="M9 7h8v8" />
+                      </svg>
+                    </span>
+                  </span>
                 </span>
                 <div className="p-6">
                   <h3 className="flex items-center justify-between gap-3 text-xl font-bold"><span dir="ltr">{title}</span><span aria-hidden="true" className="h-[3px] w-10 shrink-0 rounded-full bg-gradient-to-r from-[#d98a68] to-[#eec2ab] transition-[width] duration-500 group-hover:w-16 motion-reduce:transition-none" /></h3>
