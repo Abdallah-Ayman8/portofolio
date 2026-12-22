@@ -7,39 +7,6 @@ import { useLang } from "../../components/Lang";
 
 const WA = "https://wa.me/201278699198";
 
-// Reveal-on-scroll, both ways: scrolling down into the section
-// animates it in to 100%; scrolling back past it reverses the
-// animation to its initial state, so the next pass replays it.
-// `fromTop` records which edge it left through, so it hides toward
-// that edge and never flickers at the boundary. Reduced-motion users
-// (and no-IO browsers) see everything immediately, permanently.
-function useInView() {
-  const ref = useRef(null);
-  const [state, setState] = useState({ inView: false, fromTop: false });
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
-      setState({ inView: true, fromTop: false });
-      return;
-    }
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setState((s) => (s.inView ? s : { inView: true, fromTop: s.fromTop }));
-        } else {
-          const fromTop = entry.boundingClientRect.bottom <= 0;
-          setState((s) => (!s.inView && s.fromTop === fromTop ? s : { inView: false, fromTop }));
-        }
-      },
-      { threshold: 0, rootMargin: "-9% 0px -4% 0px" },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-  return [ref, state.inView, state.fromTop];
-}
-
-
 // Fill-sweep label: a second copy rides inside the sliding fill (globals.css
 // .fill-button), so the wipe uncovers the new colour instead of repainting.
 function FillLabel({ children }) {
@@ -73,10 +40,11 @@ export default function Services() {
   const [errors, setErrors] = useState({});
   const [sending, setSending] = useState(false);
   const sendingRef = useRef(false);
-  const [processRef, processIn] = useInView();
   const stepsRef = useRef(null);
   const stepsTrackRef = useRef(null);
   const stepsFillRef = useRef(null);
+  const stepsPinRef = useRef(null);
+  const stepsDeskFillRef = useRef(null);
 
   // Mobile How-we-work timeline (approved video): a vertical line beside
   // every card — left in English, right in Arabic via logical `start` —
@@ -94,7 +62,44 @@ export default function Services() {
     let raf = 0;
     const update = () => {
       raf = 0;
-      if (window.innerWidth >= 640) return;
+      // Laptop (lg+): the section is pinned by a tall sticky wrapper, so
+      // the page visually stops while native scrolling drives the
+      // horizontal line 0 -> 5; scrolling up reverses it 5 -> 0, and
+      // only then does the page continue. Native scroll throughout:
+      // keyboard, trackpad, scrollbar and anchors all keep working.
+      if (window.innerWidth >= 1024) {
+        const pin = stepsPinRef.current;
+        const deskFill = stepsDeskFillRef.current;
+        if (!pin || !deskFill) return;
+        const badges = [...list.querySelectorAll("[data-step-badge]")];
+        const cards = [...list.querySelectorAll("[data-step-card]")];
+        const rect = pin.getBoundingClientRect();
+        const range = rect.height - window.innerHeight;
+        const raw = reduced || range <= 0 ? 1 : Math.min(1, Math.max(0, -rect.top / range));
+        const p = raw > 0.995 ? 1 : raw < 0.005 ? 0 : raw;
+        deskFill.style.transform = `scaleX(${p})`;
+        // Light each circle exactly when the fill tip reaches its centre
+        // (line spans inset-x-10 of the list; fills from inline-start).
+        const listRect = list.getBoundingClientRect();
+        const lineStart = listRect.left + 40;
+        const lineWidth = Math.max(1, listRect.width - 80);
+        const rtl = document.documentElement.dir === "rtl";
+        badges.forEach((b, i) => {
+          const r = b.getBoundingClientRect();
+          const cx = r.left + r.width / 2;
+          const at = rtl ? (lineStart + lineWidth - cx) / lineWidth : (cx - lineStart) / lineWidth;
+          const lit = reduced || p >= at - 0.001;
+          b.dataset.lit = lit ? "true" : "false";
+          if (cards[i]) cards[i].dataset.lit = lit ? "true" : "false";
+        });
+        list.dataset.stepsProgress = p.toFixed(3);
+        return;
+      }
+      if (window.innerWidth >= 640) {
+        // Tablet keeps the current design; clear any laptop lit state.
+        list.querySelectorAll("[data-step-badge], [data-step-card]").forEach((el) => { el.dataset.lit = "false"; });
+        return;
+      }
       const items = [...list.querySelectorAll(":scope > li")];
       const circles = [...list.querySelectorAll("[data-step-circle]")];
       if (!items.length) return;
@@ -196,15 +201,24 @@ export default function Services() {
         </div>
       </section>
 
-      <section ref={processRef} className="mt-[var(--space-section)]">
+      <section className="mt-[var(--space-section)]">
+        {/* Laptop: tall wrapper + sticky inner pins the section while
+            scrolling drives the horizontal line through all 5 steps;
+            the page continues only after it finishes (and reverses
+            fully on the way back up). No pin under reduced motion. */}
+        <div ref={stepsPinRef} data-steps-pin className="lg:h-[240vh] motion-reduce:lg:h-auto">
+        <div className="lg:sticky lg:top-0 lg:flex lg:min-h-svh lg:flex-col lg:justify-center lg:py-16 motion-reduce:lg:static motion-reduce:lg:min-h-0">
         <h2 data-reveal="left" className="h2">{s.howTitle}</h2>
         <div className="relative mt-10">
-          {/* Connecting line (desktop): the orange progress draws itself
-              across the steps as they reveal, left-to-right / right-to-left in RTL. */}
-          <span aria-hidden="true" className="absolute inset-x-10 top-12 hidden h-px bg-[#333333] lg:block" />
+          {/* Connecting line (laptop): horizontal #333 track through the
+              numbered circles, accent fill scrubbed to the pinned scroll,
+              left-to-right in EN / right-to-left in AR. */}
+          <span aria-hidden="true" className="absolute inset-x-10 top-12 hidden h-[2px] bg-[#333333] lg:block" />
           <span
+            ref={stepsDeskFillRef}
             aria-hidden="true"
-            className={`absolute inset-x-10 top-12 hidden h-[2px] origin-left bg-gradient-to-r from-[#d98a68] via-[#e29b7b] to-[#eec2ab] transition-transform duration-[1400ms] ease-[cubic-bezier(0.22,0.61,0.36,1)] rtl:origin-right motion-reduce:transition-none lg:block ${processIn ? "scale-x-100" : "scale-x-0"}`}
+            className="steps-desk-fill absolute inset-x-10 top-12 hidden h-[2px] origin-left bg-gradient-to-r from-[#d98a68] via-[#e29b7b] to-[#eec2ab] rtl:origin-right lg:block"
+            style={{ transform: "scaleX(0)" }}
           />
           <ol ref={stepsRef} className="relative grid gap-5 max-sm:gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
             {/* Mobile timeline rail: vertical line beside every card, on the
@@ -216,12 +230,16 @@ export default function Services() {
             {s.steps.map(([title, d], i) => (
               <li key={title} data-reveal="up" data-reveal-delay={i * 180} className="relative max-sm:ps-[52px]">
                 {/* Numbered circle on the mobile line, beside the card. */}
-                <span data-step-circle data-lit="false" aria-hidden="true" className="step-circle absolute start-0 top-1/2 z-10 hidden h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full font-mono text-sm font-bold max-sm:flex">
+                <span data-step-circle data-lit="false" aria-hidden="true" className="absolute start-0 top-1/2 z-10 hidden h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-[#333333] bg-[#161616] font-mono text-sm font-bold text-[#b5a898] transition-colors duration-350 max-sm:flex data-[lit=true]:border-[#d98a68] data-[lit=true]:bg-[#d98a68] data-[lit=true]:text-[#1c1712] motion-reduce:border-[#d98a68] motion-reduce:bg-[#d98a68] motion-reduce:text-[#1c1712] motion-reduce:transition-none">
                   {i + 1}
                 </span>
-                <div className="group premium-card relative flex h-full flex-col overflow-hidden rounded-3xl border border-[#333333] bg-[#161616] p-6 pt-5 transition-[transform,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,0.61,0.36,1)] hover:-translate-y-2 hover:border-[#d98a68]/70 hover:shadow-[0_11px_24px_-13px_rgba(217,138,104,0.136)] motion-reduce:transition-none">
-                  <span className="relative z-10 flex h-14 w-14 items-center justify-center rounded-2xl border border-[#d98a68]/50 bg-[#222222] font-mono text-2xl font-bold text-[#d98a68] shadow-[0_0_0_6px_rgba(0,0,0,0.9)] transition-[background-color,color,transform] duration-500 group-hover:-translate-y-1 group-hover:rotate-3 group-hover:bg-[#d98a68] group-hover:text-[#1c1712] motion-reduce:transition-none max-sm:hidden">
-                    {String(i + 1).padStart(2, "0")}
+                <div data-step-card data-lit="false" className="group premium-card relative lg:data-[lit=true]:border-[#d98a68]/70 flex h-full flex-col overflow-hidden rounded-3xl border border-[#333333] bg-[#161616] p-6 pt-5 transition-[transform,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,0.61,0.36,1)] hover:-translate-y-2 hover:border-[#d98a68]/70 hover:shadow-[0_11px_24px_-13px_rgba(217,138,104,0.136)] motion-reduce:transition-none">
+                  {/* Tablet: square 01 badge as before. Laptop: numbered
+                      circle sitting on the horizontal line, lighting up
+                      when the pinned scroll progress reaches it. */}
+                  <span data-step-badge data-lit="false" className="relative z-10 flex lg:data-[lit=true]:border-[#d98a68] lg:data-[lit=true]:bg-[#d98a68] lg:data-[lit=true]:text-[#1c1712] motion-reduce:border-[#d98a68] motion-reduce:bg-[#d98a68] motion-reduce:text-[#1c1712] h-14 w-14 items-center justify-center rounded-2xl border border-[#d98a68]/50 bg-[#222222] font-mono text-2xl font-bold text-[#d98a68] shadow-[0_0_0_6px_rgba(0,0,0,0.9)] transition-[background-color,color,transform] duration-500 group-hover:-translate-y-1 group-hover:rotate-3 group-hover:bg-[#d98a68] group-hover:text-[#1c1712] motion-reduce:transition-none max-sm:hidden lg:rounded-full">
+                    <span className="lg:hidden">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="hidden lg:inline">{i + 1}</span>
                   </span>
                   <h3 className="relative mt-5 font-bold max-sm:mt-0">{title}</h3>
                   <p className="body-copy relative mt-2 flex-1">{d}</p>
@@ -230,6 +248,8 @@ export default function Services() {
               </li>
             ))}
           </ol>
+        </div>
+        </div>
         </div>
       </section>
 

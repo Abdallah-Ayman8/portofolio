@@ -1,26 +1,5 @@
 @import "tailwindcss";
 
-/* Tailwind v4 theme fonts. next/font exposes each family as a CSS
-   variable on <html> (--font-inter, --font-space-grotesk,
-   --font-readex-pro, --font-jetbrains-mono); @theme inline maps them
-   to Tailwind font utilities, so font-sans / font-display /
-   font-arabic / font-mono classes carry the per-language stacks:
-   - font-sans:    Inter (English body/UI), Arabic falls to Readex Pro
-   - font-display: Space Grotesk (English headings), Arabic falls to
-                   Readex Pro
-   - font-arabic:  Readex Pro first (Arabic names), Latin falls to Inter
-   - font-mono:    JetBrains Mono labels, Arabic falls to Readex Pro
-   Stacks are ordered per script: the English fonts have no Arabic
-   glyphs and the Readex Pro Arabic subset has no Latin, so each
-   script renders in its own font and Latin tech/proper names inside
-   Arabic pages stay in the English fonts. */
-@theme inline {
-  --font-sans: var(--font-inter), var(--font-readex-pro), system-ui, sans-serif;
-  --font-display: var(--font-space-grotesk), var(--font-readex-pro), var(--font-inter), system-ui, sans-serif;
-  --font-arabic: var(--font-readex-pro), var(--font-inter), system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), var(--font-readex-pro), var(--font-inter), ui-monospace, monospace;
-}
-
 html {
   scroll-behavior: smooth;
   background: #000;
@@ -67,30 +46,18 @@ section, footer {
   --space-section: 64px;
 }
 @media (min-width: 1024px) { :root { --space-section: 96px; } }
-
-/* Headings use the display utility in both languages (Space Grotesk
-   for English glyphs, Readex Pro for Arabic); body inherits the
-   font-sans utility set on <body> in layout.jsx. */
-@layer base {
-  h1, h2, h3 {
-    @apply font-display;
-  }
-  input, textarea, select, button {
-    font-family: inherit;
-  }
-}
 .h1 {
   font-size: clamp(2.1rem, 5.6vw, 4.6rem);
-  line-height: 1.02;
+  line-height: 0.98;
   font-weight: 600;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.045em;
 }
 html[dir="rtl"] .h1 { letter-spacing: 0; }
 .h2 {
   font-size: clamp(1.75rem, 3.5vw, 2.25rem);
-  line-height: 1.18;
-  font-weight: 600;
-  letter-spacing: -0.015em;
+  line-height: 1.15;
+  font-weight: 650;
+  letter-spacing: -0.02em;
 }
 html[dir="rtl"] .h2 { letter-spacing: 0; }
 .cv-page .body-copy { font-size: 16px; max-width: 68ch; }
@@ -105,7 +72,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
   color: #cdbfb2;
 }
 .mono-label {
-  @apply font-mono;
+  font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -113,7 +80,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
 }
 
 .mono-note {
-  @apply font-mono;
+  font-family: var(--font-mono);
   font-size: 11.5px;
   letter-spacing: 0.02em;
   color: #a59788;
@@ -183,7 +150,7 @@ a:focus-visible {
 }
 
 .btn-mono {
-  @apply font-mono;
+  font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -261,26 +228,19 @@ a:focus-visible {
 /* Arabic: letter-spacing breaks letter joining, and the mono font has no
    Arabic glyphs, so labels fall back to the sans stack without tracking. */
 html[dir="rtl"] body {
-  @apply font-sans;
-  line-height: 1.75;
+  font-family: var(--font-sans), var(--font-arabic), system-ui, sans-serif;
 }
-html[dir="rtl"] .h1 { line-height: 1.3; }
-html[dir="rtl"] .h2 { line-height: 1.45; }
-html[dir="rtl"] .body-copy { line-height: 1.85; }
-/* Tracking utilities (tracking-wide etc.) would disconnect Arabic
-   letters, so Arabic pages never letter-space — except inside the
-   English language-sweep clone, which keeps its own tracking. */
-html[dir="rtl"] body *:not(.lang-clone-wrap *) { letter-spacing: 0 !important; }
+html[dir="rtl"] .h1 { line-height: 1.35; }
 .arabic-name {
-  @apply font-arabic;
+  font-family: var(--font-arabic), var(--font-sans), system-ui, sans-serif;
   letter-spacing: 0;
 }
 html[dir="rtl"] .mono-label,
 html[dir="rtl"] .btn-mono,
 html[dir="rtl"] .mono-note {
   /* JetBrains Mono first so Latin/tech labels stay mono; Arabic
-     glyphs fall through to Readex Pro. */
-  @apply font-mono;
+     glyphs fall through to IBM Plex Sans Arabic. */
+  font-family: var(--font-mono), var(--font-arabic), var(--font-sans), system-ui, sans-serif;
   letter-spacing: 0;
   text-transform: none;
 }
@@ -295,22 +255,21 @@ html[dir="rtl"] h3 {
    language goes live underneath, and every html[dir] rule above would
    restyle the old-language clone mid-sweep — English clone suddenly
    gets Arabic line-height and loses its tracking/mono labels, Arabic
-   clone gets negative tracking that disconnects its letters. The clone
+   clone gets -0.045em tracking that disconnects its letters. The clone
    wrapper carries the OLD dir; these rules pin its typography to that
    dir no matter what html says now. */
-.lang-clone-wrap[dir="ltr"] body { @apply font-sans; line-height: normal; }
-.lang-clone-wrap[dir="ltr"] .h1 { line-height: 1.02; letter-spacing: -0.03em; }
-.lang-clone-wrap[dir="ltr"] .h2 { line-height: 1.18; letter-spacing: -0.015em; }
+.lang-clone-wrap[dir="ltr"] body { font-family: var(--font-sans); }
+.lang-clone-wrap[dir="ltr"] .h1 { line-height: 0.98; letter-spacing: -0.045em; }
+.lang-clone-wrap[dir="ltr"] .h2 { letter-spacing: -0.02em; }
 .lang-clone-wrap[dir="ltr"] h1,
 .lang-clone-wrap[dir="ltr"] h2,
 .lang-clone-wrap[dir="ltr"] h3 { letter-spacing: revert-layer; }
-.lang-clone-wrap[dir="ltr"] .h1 { letter-spacing: -0.03em; }
-.lang-clone-wrap[dir="ltr"] .body-copy { line-height: 1.6; }
-.lang-clone-wrap[dir="ltr"] .h2 { line-height: 1.18; letter-spacing: -0.015em; }
+.lang-clone-wrap[dir="ltr"] .h1 { letter-spacing: -0.045em; }
+.lang-clone-wrap[dir="ltr"] .h2 { letter-spacing: -0.02em; }
 .lang-clone-wrap[dir="ltr"] .mono-label,
 .lang-clone-wrap[dir="ltr"] .btn-mono,
 .lang-clone-wrap[dir="ltr"] .mono-note {
-  @apply font-mono;
+  font-family: var(--font-mono);
   text-transform: uppercase;
 }
 .lang-clone-wrap[dir="ltr"] .mono-label { letter-spacing: 0.14em; }
@@ -320,20 +279,17 @@ html[dir="rtl"] h3 {
 .lang-clone-wrap[dir="ltr"] .rtl\:origin-right { transform-origin: left; }
 
 .lang-clone-wrap[dir="rtl"] body {
-  @apply font-sans;
-  line-height: 1.75;
+  font-family: var(--font-sans), var(--font-arabic), system-ui, sans-serif;
 }
-.lang-clone-wrap[dir="rtl"] .h1 { line-height: 1.3; letter-spacing: 0; }
-.lang-clone-wrap[dir="rtl"] .h2 { line-height: 1.45; letter-spacing: 0; }
-.lang-clone-wrap[dir="rtl"] .body-copy { line-height: 1.85; }
-.lang-clone-wrap[dir="rtl"] * { letter-spacing: 0 !important; }
+.lang-clone-wrap[dir="rtl"] .h1 { line-height: 1.35; letter-spacing: 0; }
+.lang-clone-wrap[dir="rtl"] .h2 { letter-spacing: 0; }
 .lang-clone-wrap[dir="rtl"] h1,
 .lang-clone-wrap[dir="rtl"] h2,
 .lang-clone-wrap[dir="rtl"] h3 { letter-spacing: 0; }
 .lang-clone-wrap[dir="rtl"] .mono-label,
 .lang-clone-wrap[dir="rtl"] .btn-mono,
 .lang-clone-wrap[dir="rtl"] .mono-note {
-  @apply font-mono;
+  font-family: var(--font-mono), var(--font-arabic), var(--font-sans), system-ui, sans-serif;
   letter-spacing: 0;
   text-transform: none;
 }
@@ -624,25 +580,11 @@ html[dir="rtl"] .page-enter-glow { animation-name: page-enter-glow-rtl; }
   .page-enter-glow { display: none; }
 }
 
-/* Mobile How-we-work timeline circles: charcoal until the scroll-drawn
-   line reaches the card, then peach-terracotta like the approved video. */
-.step-circle {
-  background-color: #161616;
-  border: 1px solid #333333;
-  color: #b5a898;
-  transition: background-color 350ms ease, border-color 350ms ease, color 350ms ease;
-}
-.step-circle[data-lit="true"] {
-  background-color: #d98a68;
-  border-color: #d98a68;
-  color: #1c1712;
-}
+
+/* How-we-work timeline fills are scrubbed inline by JS; under reduced
+   motion they rest fully drawn even before/without that JS. Everything
+   else about the timeline is Tailwind utilities in the JSX. */
 @media (prefers-reduced-motion: reduce) {
-  .step-circle {
-    background-color: #d98a68;
-    border-color: #d98a68;
-    color: #1c1712;
-    transition: none;
-  }
   .steps-fill { transform: scaleY(1) !important; }
+  .steps-desk-fill { transform: scaleX(1) !important; }
 }
