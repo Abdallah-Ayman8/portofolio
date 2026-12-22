@@ -4,10 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import { useLang } from "./Lang";
 import { usePathname } from "next/navigation";
 
+// Only meaningful destinations (approved design, 2026-12-22): no Home
+// (the name already goes home), no Work, no project links (they live
+// in the home Work section and on Services/About).
 const items = [
-  ["home", "/"], ["work", "/#work"], ["about", "/#about"], ["contact", "/#contact"],
+  ["about", "/about"], ["contact", "/#contact"],
   ["services", "/services"], ["cv", "/cv"],
-  ["PRIME STEP", "/work/primestep"], ["RecipeLab", "/work/recipelab"], ["Bookify", "/work/bookify"],
 ];
 function NavMenu({ open, setOpen }) {
   const { t, prefix } = useLang();
@@ -230,12 +232,9 @@ export default function Header({ absolute = false, hideCv = false }) {
           </span>
         </a>
         <nav aria-label={t.nav.mainNav} className="flex items-center gap-1 min-[480px]:gap-2 sm:gap-5 lg:gap-[26px]">
-          <a className={`${link} hidden lg:flex`} href={`${root}/#work`}>
-            {t.nav.work}
-          </a>
-          <a className={`${link} hidden lg:flex`} href={`${root}/#about`}>
+          <Link className={`${link} hidden lg:flex`} href={`${root}/about`} aria-current={base === "/about" ? "page" : undefined}>
             {t.nav.about}
-          </a>
+          </Link>
           <a className={`${link} hidden lg:flex`} href={`${root}/#contact`}>
             {t.nav.contact}
           </a>
@@ -247,17 +246,6 @@ export default function Header({ absolute = false, hideCv = false }) {
               {t.nav.showCv}
             </Link>
           )}
-          <a
-            className={`${link} hidden gap-2 whitespace-nowrap text-[#f1e8db] min-[480px]:flex`}
-            href={`${root}/#contact`}
-            aria-label={t.nav.openToWork}
-          >
-            <span
-              aria-hidden="true"
-              className="hidden size-1.5 rounded-full bg-[#d98a68] min-[560px]:block"
-            />
-            <span className="text-[10px] min-[560px]:text-[11px]">{t.nav.openToWork}</span>
-          </a>
         <span className="mono-label flex min-h-11 items-center gap-1" dir="ltr" role="group" aria-label="Language">
             <button type="button" onClick={() => setLang("en")} aria-pressed={lang === "en"} className={`min-h-11 cursor-pointer px-1 transition-colors hover:text-[#d98a68] ${lang === "en" ? "text-[#d98a68]" : ""}`}>EN</button>
             <span aria-hidden="true">|</span>

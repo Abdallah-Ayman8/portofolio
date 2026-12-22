@@ -45,6 +45,28 @@ const dict = {
       title: "Let's talk", email: "Email", whatsapp: "WhatsApp", github: "GitHub", linkedin: "LinkedIn",
       note: "// No form here. Each row opens your own mail or chat app, and I answer within a day.",
     },
+    about: {
+      eyebrow: "ABOUT",
+      chatWhatsapp: "Chat on WhatsApp",
+      spec: [
+        ["Based", "Qalyub, Egypt"],
+        ["Status", "Open to junior roles and freelance"],
+        ["Experience", "EagleHit, junior React front-end developer, 2026"],
+        ["Education", "SHA Academy — Bachelor of Computer Science, in progress"],
+        ["Work mode", "Remote only"],
+        ["Available", "Immediately"],
+        ["Languages", "English · Arabic"],
+      ],
+      storyTitle: "About me",
+      story: [
+        "Front-end developer focused on building clean, responsive web interfaces with React, Next.js, TypeScript and Tailwind CSS, alongside a Bachelor of Computer Science degree (in progress) at SHA Academy. Comfortable across the front-end stack: component-driven architecture, state management with Redux Toolkit, REST API integration with Axios, form handling and validation with React Hook Form, Formik and Yup, and UI built on Material UI and shadcn/ui, with Git and GitHub for version control. Hands-on experience shipping and deploying live projects to Vercel.",
+        "At EagleHit, as a junior React front-end developer, I built a real estate web app with React, Tailwind CSS, Redux Toolkit, axios, yup and formik.",
+        "For small businesses and stores in Egypt, I build fast, professional websites — landing pages, complete business websites and online stores — in Arabic and English with full RTL support, built to turn visitors into WhatsApp customers.",
+      ],
+      buildTitle: "What I build",
+      projectsTitle: "Selected projects",
+      ctaButton: "Start your project",
+    },
     footer: { left: "Abdallah Ayman · Front-end developer", right: "Built with Next.js and Tailwind CSS", privacy: "Privacy", terms: "Terms" },
     caseStudy: { back: "Selected work", liveDemo: "Live demo", source: "Source", sourcePrivate: "Source private", repoPrivate: "The repository is private", allWork: "All work" },
     notFound: {
@@ -179,6 +201,28 @@ const dict = {
     contact: {
       title: "لنتحدث", email: "البريد الإلكتروني", whatsapp: "واتساب", github: "GitHub", linkedin: "LinkedIn",
       note: "// لا يوجد نموذج هنا. كل صف يفتح تطبيق البريد أو المحادثة لديك، وأرد خلال يوم.",
+    },
+    about: {
+      eyebrow: "عني",
+      chatWhatsapp: "محادثة عبر واتساب",
+      spec: [
+        ["المقر", "قليوب، مصر"],
+        ["الحالة", "متاح لوظائف المبتدئين والعمل الحر"],
+        ["الخبرة", "EagleHit، مطوّر واجهات React مبتدئ، 2026"],
+        ["التعليم", "أكاديمية SHA — بكالوريوس علوم الحاسب، قيد الدراسة"],
+        ["طريقة العمل", "عن بُعد فقط"],
+        ["الإتاحة", "فوراً"],
+        ["اللغات", "الإنجليزية · العربية"],
+      ],
+      storyTitle: "نبذة عني",
+      story: [
+        "مطوّر واجهات أمامية يركّز على بناء واجهات ويب نظيفة ومتجاوبة باستخدام React وNext.js وTypeScript وTailwind CSS، إلى جانب بكالوريوس علوم الحاسب (قيد الدراسة) في أكاديمية SHA. متمكّن من منظومة الواجهات الأمامية: معمارية قائمة على المكونات، وإدارة الحالة بـ Redux Toolkit، وربط REST APIs بـ Axios، ومعالجة النماذج والتحقق منها بـ React Hook Form وFormik وYup، وواجهات مبنية على Material UI وshadcn/ui، مع Git وGitHub للتحكم في الإصدارات. خبرة عملية في إطلاق ونشر مشاريع مباشرة على Vercel.",
+        "في EagleHit، كمطوّر واجهات React مبتدئ، بنيت تطبيق ويب عقارياً باستخدام React وTailwind CSS وRedux Toolkit وaxios وyup وformik.",
+        "للشركات الصغيرة والمتاجر في مصر، أبني مواقع سريعة واحترافية — صفحات هبوط ومواقع شركات متكاملة ومتاجر إلكترونية — بالعربية والإنجليزية مع دعم كامل للاتجاه من اليمين إلى اليسار، ومبنية لتحويل الزوار إلى عملاء عبر واتساب.",
+      ],
+      buildTitle: "ما أبنيه",
+      projectsTitle: "مشاريع مختارة",
+      ctaButton: "ابدأ مشروعك",
     },
     footer: { left: "عبدالله أيمن · مطوّر واجهات أمامية", right: "مبني بـ Next.js وTailwind CSS", privacy: "الخصوصية", terms: "الشروط" },
     caseStudy: { back: "أعمال مختارة", liveDemo: "عرض مباشر", source: "الكود", sourcePrivate: "الكود خاص", repoPrivate: "المستودع خاص", allWork: "كل الأعمال" },
@@ -341,6 +385,10 @@ const routeMeta = {
   "/": {
     en: ["Abdallah Ayman | Front-End Developer", "Abdallah Ayman is a front-end developer in Qalyub, Egypt, building web apps with React, Next.js and Tailwind CSS. Three live projects, with code where the repo is public."],
     ar: ["عبدالله أيمن | مطوّر واجهات أمامية", "مطوّر واجهات أمامية في قليوب، مصر، يبني تطبيقات ويب بـ React وNext.js وTailwind CSS."],
+  },
+  "/about": {
+    en: ["About | Abdallah Ayman", "About Abdallah Ayman, front-end developer in Qalyub, Egypt: story, skills, selected projects, how he works and how to contact him."],
+    ar: ["عني | عبدالله أيمن", "نبذة عن عبدالله أيمن، مطوّر واجهات أمامية في قليوب، مصر: قصته ومهاراته ومشاريعه المختارة وطريقة عمله ووسائل التواصل معه."],
   },
   "/services": {
     en: ["Services | Abdallah Ayman", "Fast, professional websites for small businesses and stores in Egypt — landing pages, business websites and online stores, ordered over WhatsApp."],
