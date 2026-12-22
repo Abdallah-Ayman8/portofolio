@@ -56,13 +56,14 @@ function FillLabel({ children }) {
 export default function Services() {
   const { lang, t, prefix } = useLang();
   const s = t.services;
-  const [form, setForm] = useState({ name: "", phone: "", pkg: 1, msg: "" });
+  const [form, setForm] = useState({ name: "", phone: "", pkg: null, msg: "" });
   const [openFaq, setOpenFaq] = useState(null);
   const [errors, setErrors] = useState({});
   const [sending, setSending] = useState(false);
   const sendingRef = useRef(false);
   const [processRef, processIn] = useInView();
-  const waLink = `${WA}?text=${encodeURIComponent(s.waMessage(form.name, s.packages[form.pkg].name, form.msg))}`;
+  const choosePkg = (i) => { setForm((f) => ({ ...f, pkg: i })); setErrors((x) => ({ ...x, pkg: undefined })); };
+  const waLink = `${WA}?text=${encodeURIComponent(s.waMessage(form.name.trim(), form.phone.trim(), form.pkg == null ? null : s.packages[form.pkg].name, form.msg.trim()))}`;
   return (<>
     <Header absolute />
     <main id="main">
@@ -84,7 +85,7 @@ export default function Services() {
           {s.packages.map((p, i) => (
             <div key={p.name} data-reveal="tilt" data-reveal-delay={i * 140} className={i === 2 ? "md:col-span-2 lg:col-span-1" : ""}>
             <article
-              onClick={() => { setForm({ ...form, pkg: i }); document.getElementById("contact-form")?.scrollIntoView({ behavior: "smooth" }); }} className={`group premium-card relative flex h-full flex-col overflow-hidden rounded-3xl border p-7 transition-[transform,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,0.61,0.36,1)] hover:-translate-y-2 hover:border-[#d98a68]/70 hover:shadow-[0_11px_25px_-12px_rgba(217,138,104,0.112)] motion-reduce:transition-none ${i === 1 ? "border-[#d98a68] bg-gradient-to-b from-[#d98a68]/[0.14] via-[#d98a68]/[0.05] to-transparent shadow-[0_9px_25px_-14px_rgba(217,138,104,0.161)] md:-translate-y-3 md:hover:-translate-y-5" : "bg-white/[0.02]"}`}
+              onClick={() => { choosePkg(i); document.getElementById("contact-form")?.scrollIntoView({ behavior: "smooth" }); }} className={`group premium-card relative flex h-full flex-col overflow-hidden rounded-3xl border p-7 transition-[transform,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,0.61,0.36,1)] hover:-translate-y-2 hover:border-[#d98a68]/70 hover:shadow-[0_11px_25px_-12px_rgba(217,138,104,0.112)] motion-reduce:transition-none ${i === 1 ? "border-[#d98a68] bg-gradient-to-b from-[#d98a68]/[0.14] via-[#d98a68]/[0.05] to-transparent shadow-[0_9px_25px_-14px_rgba(217,138,104,0.161)] md:-translate-y-3 md:hover:-translate-y-5" : "bg-white/[0.02]"}`}
             >
               <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-[#d98a68] to-[#eec2ab] transition-transform duration-500 ease-out group-hover:scale-x-100 rtl:origin-right motion-reduce:transition-none" />
               {i === 1 && <span className="absolute -top-0 start-6 rounded-b-2xl bg-[#d98a68] px-3 py-1.5 text-xs font-bold text-[#1c1712] shadow-[0_4px_12px_-5px_rgba(217,138,104,0.223)]">{s.mostRequested}</span>}
@@ -92,7 +93,7 @@ export default function Services() {
               <p className="font-mono text-xs opacity-60" dir={lang === "ar" ? "rtl" : "ltr"}>{p.sub}</p>
               <p className="mt-4 font-semibold text-[#d98a68]">{s.delivery}: {p.days}</p>
               <ul className="mt-4 flex-1 space-y-2.5">{p.feats.map((f, fi) => <li key={f} data-reveal="fade" data-reveal-delay={120 + fi * 70} className="flex gap-2.5"><span aria-hidden="true" className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#d98a68]/15 text-[11px] font-bold text-[#d98a68] transition-colors duration-300 group-hover:bg-[#d98a68] group-hover:text-[#1c1712]">✓</span><span>{f}</span></li>)}</ul>
-              <button onClick={() => { setForm({ ...form, pkg: i }); document.getElementById("contact-form")?.scrollIntoView({ behavior: "smooth" }); }} className={`mt-6 w-full cursor-pointer rounded-full py-3 font-semibold transition-[background-color,color,transform] duration-300 hover:-translate-y-0.5 motion-reduce:transition-none ${i === 1 ? "bg-[#d98a68] text-[#1c1712] shadow-[0_5px_16px_-7px_rgba(217,138,104,0.211)] hover:bg-[#e29b7b]" : "border hover:border-[#d98a68] hover:bg-[#d98a68] hover:text-[#1c1712]"}`}>{s.orderPackage}</button>
+              <button onClick={() => { choosePkg(i); document.getElementById("contact-form")?.scrollIntoView({ behavior: "smooth" }); }} className={`mt-6 w-full cursor-pointer rounded-full py-3 font-semibold transition-[background-color,color,transform] duration-300 hover:-translate-y-0.5 motion-reduce:transition-none ${i === 1 ? "bg-[#d98a68] text-[#1c1712] shadow-[0_5px_16px_-7px_rgba(217,138,104,0.211)] hover:bg-[#e29b7b]" : "border hover:border-[#d98a68] hover:bg-[#d98a68] hover:text-[#1c1712]"}`}>{s.orderPackage}</button>
             </article>
             </div>
           ))}
@@ -198,8 +199,9 @@ export default function Services() {
             const errs = {};
             if (form.name.trim().length < 2) errs.name = s.formErrors.name;
             if (!/^\+?[0-9 ]{8,16}$/.test(form.phone.trim()) || form.phone.replace(/\D/g, "").length < 10) errs.phone = s.formErrors.phone;
+            if (form.pkg == null) errs.pkg = s.formErrors.pkg;
             setErrors(errs);
-            if (errs.name || errs.phone) { document.getElementById(errs.name ? "field-name" : "field-phone")?.focus(); return; }
+            if (errs.name || errs.phone || errs.pkg) { document.getElementById(errs.name ? "field-name" : errs.phone ? "field-phone" : "field-package-0")?.focus(); return; }
             if (sendingRef.current) return;
             sendingRef.current = true;
             setSending(true);
@@ -210,9 +212,9 @@ export default function Services() {
           <label data-reveal="up" data-reveal-delay="110" className="block text-sm font-semibold tracking-wide">{s.whatsappNumber}<input id="field-phone" name="phone" type="tel" required autoComplete="tel" inputMode="tel" dir="ltr" pattern="\+?[0-9 ]{8,16}" aria-invalid={!!errors.phone} aria-describedby={errors.phone ? "error-phone" : undefined} value={form.phone} onChange={(e) => { setForm({ ...form, phone: e.target.value }); setErrors((x) => ({ ...x, phone: undefined })); }} className="mt-2.5 w-full rounded-2xl border border-[#7a6857] bg-white/[0.03] px-5 py-4 text-[#f1e8db] placeholder:text-[#a59788] outline-none transition-[border-color,box-shadow,background-color] duration-300 focus:border-[#d98a68] focus:bg-white/[0.05] focus:shadow-[0_0_0_4px_rgba(217,138,104,0.099),0_7px_20px_-12px_rgba(217,138,104,0.149)] text-left" placeholder="+20 ..." />{errors.phone && <span id="error-phone" role="alert" className="mt-2 block text-sm font-normal text-[#e8a183]">{errors.phone}</span>}</label>
           <fieldset data-reveal="up" data-reveal-delay="220" className="sm:col-span-2">
             <legend className="text-sm font-semibold tracking-wide">{s.packageLabel}</legend>
-            <div className="mt-3 grid gap-3 sm:grid-cols-3" role="radiogroup" aria-label={s.packageLabel}>
+            <div className="mt-3 grid gap-3 sm:grid-cols-3" role="radiogroup" aria-label={s.packageLabel} aria-invalid={!!errors.pkg} aria-describedby={errors.pkg ? "error-package" : undefined}>
               {s.packages.map((p, i) => (
-                <button key={p.name} type="button" name="package" role="radio" aria-checked={form.pkg === i} onClick={() => setForm({ ...form, pkg: i })}
+                <button key={p.name} id={`field-package-${i}`} type="button" name="package" role="radio" aria-checked={form.pkg === i} onClick={() => choosePkg(i)}
                   className={`group premium-card relative overflow-hidden rounded-2xl border p-5 text-start transition-[border-color,box-shadow,background-color,transform] duration-400 ${form.pkg === i ? "border-[#d98a68] bg-[#d98a68]/[0.12] shadow-[0_9px_22px_-12px_rgba(217,138,104,0.198)]" : "border-[#7a6857] bg-white/[0.02] hover:border-[#d98a68]/60"}`}>
                   <span aria-hidden="true" className={`absolute end-4 top-4 flex h-6 w-6 items-center justify-center rounded-full border text-[11px] font-bold transition-colors duration-300 ${form.pkg === i ? "border-[#d98a68] bg-[#d98a68] text-[#1c1712]" : "border-[#7a6857] text-transparent group-hover:border-[#d98a68]"}`}>✓</span>
                   <span className="block pe-8 font-bold">{p.name}</span>
@@ -221,6 +223,7 @@ export default function Services() {
                 </button>
               ))}
             </div>
+            {errors.pkg && <span id="error-package" role="alert" className="mt-2 block text-sm font-normal text-[#e8a183]">{errors.pkg}</span>}
           </fieldset>
           <label data-reveal="up" data-reveal-delay="330" className="block text-sm font-semibold tracking-wide sm:col-span-2">{s.projectDetails}<textarea id="field-details" name="details" maxLength={1000} value={form.msg} onChange={(e) => setForm({ ...form, msg: e.target.value })} rows={4} className="mt-2.5 w-full rounded-2xl border border-[#7a6857] bg-white/[0.03] px-5 py-4 text-[#f1e8db] placeholder:text-[#a59788] outline-none transition-[border-color,box-shadow,background-color] duration-300 focus:border-[#d98a68] focus:bg-white/[0.05] focus:shadow-[0_0_0_4px_rgba(217,138,104,0.099),0_7px_20px_-12px_rgba(217,138,104,0.149)] resize-y" placeholder={s.detailsPlaceholder} /></label>
           <button type="submit" disabled={sending} aria-disabled={sending} data-reveal="pop" data-reveal-delay="460" style={{ "--button-fill": "#f1e8db" }} className="fill-button inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-[#d98a68] py-4 text-base font-bold text-[#1c1712] shadow-[0_8px_22px_-8px_rgba(217,138,104,0.223)] transition-transform duration-300 hover:-translate-y-0.5 motion-reduce:transition-none sm:col-span-2"><FillLabel>{s.sendWhatsapp}</FillLabel></button>
