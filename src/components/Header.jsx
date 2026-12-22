@@ -55,6 +55,9 @@ export default function Header({ absolute = false, hideCv = false }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [visible, setVisible] = useState(true);
   const [scrolled, setScrolled] = useState(false);
+  // Slide speed follows scroll speed: a fast flick hides/shows the
+  // header in ~150ms, a slow scroll takes ~460ms.
+  const [slideMs, setSlideMs] = useState(300);
   const focusWithin = useRef(false);
   const hoverWithin = useRef(false);
   const menuOpenRef = useRef(false);
@@ -84,13 +87,22 @@ export default function Header({ absolute = false, hideCv = false }) {
 
   useEffect(() => {
     let lastY = window.scrollY;
+    let lastT = performance.now();
+    let velocity = 0; // px per second, smoothed
     let accum = 0;
     let raf = 0;
     const update = () => {
       raf = 0;
+      const now = performance.now();
+      const dt = Math.min(120, Math.max(1, now - lastT));
+      lastT = now;
       const y = Math.max(0, window.scrollY);
       const delta = y - lastY;
       lastY = y;
+      const instant = (delta / dt) * 1000;
+      velocity += (instant - velocity) * (Math.abs(instant) > Math.abs(velocity) ? 0.55 : 0.2);
+      const ms = Math.round(Math.max(150, Math.min(460, 460 - Math.abs(velocity) * 0.12)));
+      setSlideMs((prev) => (Math.abs(prev - ms) >= 20 ? ms : prev));
       accum = delta === 0 ? accum : Math.sign(delta) === Math.sign(accum) ? accum + delta : delta;
       setScrolled(y > 8);
       if (y <= 80 || focusWithin.current || menuOpenRef.current) {
@@ -136,8 +148,9 @@ export default function Header({ absolute = false, hideCv = false }) {
       onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) { focusWithin.current = false; scheduleHide(); } }}
       onMouseEnter={() => { hoverWithin.current = true; clearHideTimer(); }}
       onMouseLeave={() => { hoverWithin.current = false; scheduleHide(); }}
-      className={`sticky top-0 z-50 border-b border-[#4a3e34] bg-[#1c1712] transition-transform duration-300 ease-[cubic-bezier(0.22,0.61,0.36,1)] motion-reduce:transition-none ${scrolled && shown ? "shadow-[0_10px_30px_-18px_rgba(0,0,0,0.8)]" : ""}`}
-      style={{ transform: shown ? "none" : "translateY(-100%)" }}
+      data-slide-ms={slideMs}
+      className={`sticky top-0 z-50 border-b border-[#4a3e34] bg-[#1c1712] transition-transform ease-[cubic-bezier(0.22,0.61,0.36,1)] motion-reduce:transition-none ${scrolled && shown ? "shadow-[0_10px_30px_-18px_rgba(0,0,0,0.8)]" : ""}`}
+      style={{ transform: shown ? "none" : "translateY(-100%)", transitionDuration: `${slideMs}ms` }}
     >
       <div className="shell flex items-center justify-between gap-6 py-2.5 sm:py-5">
         <a

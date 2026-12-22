@@ -62,46 +62,68 @@ export default function ScrollUx() {
     };
   }, [pathname, lang]);
 
-  // Scroll-scrubbed reveal: opacity/translate are a pure function of
-  // each element's viewport position, so scrolling down plays the
-  // animation in, scrolling back up visibly reverses it as cards exit
-  // the top, and scrolling down again replays it — exactly scrubbed
-  // to scroll, smooth at any speed, nothing stuck displayed.
+  // Velocity-aware scroll-scrubbed reveal. Each element has a target
+  // progress from its viewport position (so scrolling up reverses and
+  // scrolling down replays), and the displayed progress chases that
+  // target at a rate set by scroll velocity: a slow scroll eases in
+  // gently, a fast flick catches up almost instantly. When scrolling
+  // stops the chase always settles exactly on the target (opacity 1
+  // in view, footer included), so nothing rests faded.
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     document.documentElement.classList.add("js-reveal", "js-scrub");
     const clamp01 = (v) => Math.min(1, Math.max(0, v));
     const ease = (v) => v * v * (3 - 2 * v);
     let els = [];
+    const shown = new WeakMap(); // el -> displayed progress
     const collect = () => { els = [...document.querySelectorAll("[data-reveal]")]; };
     collect();
     let raf = 0;
-    const update = () => {
+    let lastY = window.scrollY;
+    let lastT = performance.now();
+    let velocity = 0; // px per second, smoothed
+    let primed = false;
+
+    const frame = (now) => {
       raf = 0;
+      const dt = Math.min(64, Math.max(1, now - lastT));
+      const y = window.scrollY;
+      const instant = ((y - lastY) / dt) * 1000;
+      lastY = y;
+      lastT = now;
+      // Smooth velocity, and let it decay to 0 when scrolling stops.
+      velocity += (instant - velocity) * (Math.abs(instant) > Math.abs(velocity) ? 0.55 : 0.18);
+      if (Math.abs(velocity) < 4) velocity = 0;
+      const speed = Math.min(1, Math.abs(velocity) / 2400); // 0 slow .. 1 fast flick
+      document.documentElement.dataset.scrollVelocity = String(Math.round(velocity));
+      // Chase rate per 60fps frame: ~0.10 crawling, ~0.62 flicking.
+      const alpha = 1 - Math.pow(1 - (0.10 + 0.52 * speed), dt / 16.7);
+
       const vh = window.innerHeight;
       const rtl = document.documentElement.dir === "rtl";
       const mobile = window.innerWidth < 900;
+      const atBottom = y + vh >= document.documentElement.scrollHeight - 2;
+      let unsettled = false;
       for (const el of els) {
         const r = el.getBoundingClientRect();
-        if (r.bottom < -60 || r.top > vh + 60) {
-          if (el.dataset.scrubP !== "0") { el.dataset.scrubP = "0"; el.style.opacity = "0"; }
-          continue;
+        let target;
+        if (r.bottom < -60 || r.top > vh + 60) target = 0;
+        else {
+          // Enter: top travels 94% -> 70% of viewport height, finished
+          // well before mid-screen. Exit: bottom travels 36% -> 4%.
+          // Elements already in the exit zone at scroll 0 (hero name)
+          // rest fully in: exit starts at their own resting bottom.
+          const enter = clamp01((vh * 0.94 - r.top) / (vh * 0.24));
+          const restingBottom = r.bottom + y;
+          const exitStart = Math.min(vh * 0.36, restingBottom);
+          const exit = clamp01((r.bottom - vh * 0.04) / Math.max(1, exitStart - vh * 0.04));
+          target = atBottom && r.top < vh && r.bottom > 0 ? 1 : ease(Math.min(enter, exit));
         }
-        // Enter: top travels 94% -> 70% of viewport height, so the
-        // reveal is finished (opacity 1) well before mid-screen.
-        // Exit: bottom travels 36% -> 4% (visible fade/slide out top).
-        // Elements that already sit in that exit zone at scroll 0 (the
-        // hero name and copy) must rest fully in — aligned with the
-        // text around them, no offset or blur — so their exit range
-        // starts at their own resting bottom instead of 36% of vh.
-        const enter = clamp01((vh * 0.94 - r.top) / (vh * 0.24));
-        const restingBottom = r.bottom + window.scrollY;
-        const exitStart = Math.min(vh * 0.36, restingBottom);
-        const exit = clamp01((r.bottom - vh * 0.04) / Math.max(1, exitStart - vh * 0.04));
-        // At the very bottom nothing can scroll further, so anything
-        // still on screen (the footer) rests fully in, never faded.
-        const atBottom = window.scrollY + vh >= document.documentElement.scrollHeight - 2;
-        const p = atBottom && r.top < vh && r.bottom > 0 ? 1 : ease(Math.min(enter, exit));
+        let p = shown.get(el);
+        if (p === undefined || !primed) p = target; // first paint: no lag, hero aligned
+        else if (Math.abs(target - p) < 0.0015) p = target;
+        else { p += (target - p) * alpha; unsettled = true; }
+        shown.set(el, p);
         const key = p.toFixed(3);
         if (el.dataset.scrubP === key) continue;
         el.dataset.scrubP = key;
@@ -120,47 +142,71 @@ export default function ScrollUx() {
         el.style.filter = !mobile && p > 0 && p < 1 ? `blur(${(3 * d).toFixed(2)}px)` : "none";
         el.classList.toggle("is-in", p > 0.5);
       }
+      primed = true;
+      // Keep animating while scrolling or while the chase settles.
+      if (unsettled || velocity !== 0) raf = requestAnimationFrame(frame);
     };
-    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
-    update();
-    const t1 = window.setTimeout(() => { collect(); update(); }, 300);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    const mo = new MutationObserver(() => { collect(); onScroll(); });
+    const kick = () => { if (!raf) { lastT = performance.now(); raf = requestAnimationFrame(frame); } };
+    kick();
+    const t1 = window.setTimeout(() => { collect(); kick(); }, 300);
+    window.addEventListener("scroll", kick, { passive: true });
+    window.addEventListener("resize", kick);
+    const mo = new MutationObserver(() => { collect(); kick(); });
     mo.observe(document.body, { childList: true, subtree: true });
     return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("scroll", kick);
+      window.removeEventListener("resize", kick);
       mo.disconnect();
       if (raf) cancelAnimationFrame(raf);
       window.clearTimeout(t1);
+      delete document.documentElement.dataset.scrollVelocity;
     };
   }, [pathname, lang]);
 
-  // Subtle scroll-scrubbed parallax for decorative [data-parallax]
-  // layers: position is a pure function of scroll, so it reverses
-  // exactly on scroll up and replays on scroll down.
+  // Velocity-aware parallax for decorative [data-parallax] layers:
+  // same chase as the reveal, so fast scrolling moves them quickly
+  // and slow scrolling drifts them, reversing exactly on scroll up.
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const els = [...document.querySelectorAll("[data-parallax]")];
     if (!els.length) return;
+    const shown = new WeakMap();
     let raf = 0;
-    const update = () => {
+    let lastY = window.scrollY;
+    let lastT = performance.now();
+    let velocity = 0;
+    const frame = (now) => {
       raf = 0;
+      const dt = Math.min(64, Math.max(1, now - lastT));
+      const y = window.scrollY;
+      const instant = ((y - lastY) / dt) * 1000;
+      lastY = y;
+      lastT = now;
+      velocity += (instant - velocity) * (Math.abs(instant) > Math.abs(velocity) ? 0.55 : 0.18);
+      if (Math.abs(velocity) < 4) velocity = 0;
+      const speed = Math.min(1, Math.abs(velocity) / 2400);
+      const alpha = 1 - Math.pow(1 - (0.10 + 0.52 * speed), dt / 16.7);
       const vh = window.innerHeight;
-      els.forEach((el) => {
+      let unsettled = false;
+      for (const el of els) {
         const r = el.getBoundingClientRect();
-        if (r.bottom < -80 || r.top > vh + 80) return;
-        const speed = Math.min(0.14, Math.abs(parseFloat(el.dataset.parallax) || 0.06));
-        const y = Math.max(-30, Math.min(30, (vh / 2 - (r.top + r.height / 2)) * speed));
-        el.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`;
-      });
+        if (r.bottom < -80 || r.top > vh + 80) continue;
+        const factor = Math.min(0.14, Math.abs(parseFloat(el.dataset.parallax) || 0.06));
+        const target = Math.max(-30, Math.min(30, (vh / 2 - (r.top + r.height / 2)) * factor));
+        let cur = shown.get(el);
+        if (cur === undefined) cur = target;
+        else if (Math.abs(target - cur) < 0.05) cur = target;
+        else { cur += (target - cur) * alpha; unsettled = true; }
+        shown.set(el, cur);
+        el.style.transform = `translate3d(0, ${cur.toFixed(1)}px, 0)`;
+      }
+      if (unsettled || velocity !== 0) raf = requestAnimationFrame(frame);
     };
-    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); if (raf) cancelAnimationFrame(raf); };
+    const kick = () => { if (!raf) { lastT = performance.now(); raf = requestAnimationFrame(frame); } };
+    kick();
+    window.addEventListener("scroll", kick, { passive: true });
+    window.addEventListener("resize", kick);
+    return () => { window.removeEventListener("scroll", kick); window.removeEventListener("resize", kick); if (raf) cancelAnimationFrame(raf); };
   }, [pathname, lang]);
 
   const toTop = () => {
