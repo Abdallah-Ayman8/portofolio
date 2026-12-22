@@ -23,7 +23,7 @@ export default function CaseStudyContent({ study, project }) {
         {ar ? "→" : "←"} {t.caseStudy.back}
       </Link>
 
-      <h1 dir="ltr" data-reveal="left" className="mt-2 text-start text-[clamp(2.1rem,5.6vw,4.2rem)] font-semibold leading-[.98] tracking-[-.045em] rtl:text-right">
+      <h1 dir="ltr" data-reveal="left" className="h1 mt-2 text-start rtl:text-right">
         {study.title}
         <span className="text-[#d98a68]">.</span>
       </h1>

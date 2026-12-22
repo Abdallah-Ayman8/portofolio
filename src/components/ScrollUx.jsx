@@ -87,17 +87,21 @@ export default function ScrollUx() {
           if (el.dataset.scrubP !== "0") { el.dataset.scrubP = "0"; el.style.opacity = "0"; }
           continue;
         }
-        // Enter: top travels 94% -> 64% of viewport height.
+        // Enter: top travels 94% -> 70% of viewport height, so the
+        // reveal is finished (opacity 1) well before mid-screen.
         // Exit: bottom travels 36% -> 4% (visible fade/slide out top).
         // Elements that already sit in that exit zone at scroll 0 (the
         // hero name and copy) must rest fully in — aligned with the
         // text around them, no offset or blur — so their exit range
         // starts at their own resting bottom instead of 36% of vh.
-        const enter = clamp01((vh * 0.94 - r.top) / (vh * 0.30));
+        const enter = clamp01((vh * 0.94 - r.top) / (vh * 0.24));
         const restingBottom = r.bottom + window.scrollY;
         const exitStart = Math.min(vh * 0.36, restingBottom);
         const exit = clamp01((r.bottom - vh * 0.04) / Math.max(1, exitStart - vh * 0.04));
-        const p = ease(Math.min(enter, exit));
+        // At the very bottom nothing can scroll further, so anything
+        // still on screen (the footer) rests fully in, never faded.
+        const atBottom = window.scrollY + vh >= document.documentElement.scrollHeight - 2;
+        const p = atBottom && r.top < vh && r.bottom > 0 ? 1 : ease(Math.min(enter, exit));
         const key = p.toFixed(3);
         if (el.dataset.scrubP === key) continue;
         el.dataset.scrubP = key;

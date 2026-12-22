@@ -32,6 +32,13 @@ html {
   --space-section: 64px;
 }
 @media (min-width: 1024px) { :root { --space-section: 96px; } }
+.h1 {
+  font-size: clamp(2.1rem, 5.6vw, 4.6rem);
+  line-height: 0.98;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+}
+html[dir="rtl"] .h1 { letter-spacing: 0; }
 .h2 {
   font-size: clamp(1.75rem, 3.5vw, 2.25rem);
   line-height: 1.15;

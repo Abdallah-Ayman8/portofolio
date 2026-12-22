@@ -43,9 +43,9 @@ export default function CvContent() {
   return (
     <>
       <Header absolute hideCv />
-      <main className="cv-page">
+      <main id="main" className="cv-page">
         <div className="shell pt-[34px] sm:pt-[52px]">
-          <h1 data-reveal="left" className="text-[clamp(2.1rem,5.6vw,4.2rem)] font-semibold leading-[.98] tracking-[-.045em]">
+          <h1 data-reveal="left" className="h1">
             <span dir="ltr">Abdallah Ayman<span className="text-[#d98a68]">.</span></span>
           </h1>
           <p data-reveal="up" className="mt-2.5 text-[17px] tracking-[-.012em] text-[#b5a898] sm:text-[clamp(1.125rem,2vw,1.55rem)]">

@@ -4,6 +4,7 @@ import PrefetchRoutes from "../components/PrefetchRoutes";
 import { LangProvider } from "../components/Lang";
 import Analytics from "../components/Analytics";
 import ScrollUx from "../components/ScrollUx";
+import SkipLink from "../components/SkipLink";
 
 const inter = Inter({
   variable: "--font-sans",
@@ -65,7 +66,7 @@ export default function RootLayout({ children }) {
       className={`${inter.variable} ${jetbrains.variable} h-full antialiased`}
     >
       <body className="min-h-full bg-[#1c1712] font-[family-name:var(--font-sans)] text-[#f1e8db]">
-        <LangProvider>{children}<ScrollUx /></LangProvider>
+        <LangProvider><SkipLink />{children}<ScrollUx /></LangProvider>
         <PrefetchRoutes />
         <Analytics />
       </body>

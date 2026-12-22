@@ -307,20 +307,24 @@ export function LangProvider({ children }) {
   const fxRef = useRef(null);
 
   useEffect(() => {
-    // /ar routes are the Arabic address (hreflang pair of the English one).
-    if (window.location.pathname === "/ar" || window.location.pathname.startsWith("/ar/")) {
-      langRef.current = "ar";
-      setLangState("ar");
-      return;
-    }
-    try {
-      const saved = window.localStorage.getItem("portfolio-lang");
-      if (saved === "ar" || saved === "en") {
-        langRef.current = saved;
-        setLangState(saved);
-      }
-    } catch {}
-  }, []);
+    // The URL is the language: /ar... is Arabic, everything else is
+    // English. A stored preference never overrides the address a
+    // visitor (or a shared link) actually opened.
+    const fromUrl = () =>
+      window.location.pathname === "/ar" || window.location.pathname.startsWith("/ar/") ? "ar" : "en";
+    const apply = () => {
+      const next = fromUrl();
+      langRef.current = next;
+      document.documentElement.lang = next;
+      document.documentElement.dir = next === "ar" ? "rtl" : "ltr";
+      setLangState(next);
+    };
+    apply();
+    // Back/forward after a language switch lands on the other
+    // language's URL; follow it.
+    window.addEventListener("popstate", apply);
+    return () => window.removeEventListener("popstate", apply);
+  }, [pathname]);
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -342,7 +346,7 @@ export function LangProvider({ children }) {
   const syncUrl = (next) => {
     const path = window.location.pathname.replace(/^\/ar(?=\/|$)/, "") || "/";
     const target = next === "ar" ? (path === "/" ? "/ar" : `/ar${path}`) : path;
-    window.history.replaceState(null, "", target + window.location.search + window.location.hash);
+    window.history.pushState(null, "", target + window.location.search + window.location.hash);
   };
 
   const setLang = (next) => {

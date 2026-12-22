@@ -33,9 +33,9 @@ function NavMenu() {
           <span className={`absolute left-0 top-[11px] block h-[2px] w-6 bg-current transition-all duration-300 ease-out ${open ? "-translate-y-[4px] -rotate-45" : ""}`} />
         </span>
       </button>
-      <div role="menu" className={`fixed inset-x-3 top-[72px] z-50 w-auto origin-top rounded-2xl border border-[#4a3e34] bg-[#241d17] p-2 shadow-lg transition-all duration-300 ease-out sm:top-[80px] ${open ? "pointer-events-auto translate-y-0 scale-100 opacity-100" : "pointer-events-none -translate-y-2 scale-95 opacity-0"}`}>
+      <div role="menu" aria-hidden={!open} inert={!open ? true : undefined} className={`fixed inset-x-3 top-[72px] z-50 w-auto origin-top rounded-2xl border border-[#4a3e34] bg-[#241d17] p-2 shadow-lg transition-all duration-300 ease-out sm:top-[80px] ${open ? "pointer-events-auto translate-y-0 scale-100 opacity-100" : "pointer-events-none -translate-y-2 scale-95 opacity-0"}`}>
         {items.map(([label, href], i) => (
-          <Link key={href} href={hrefFor(href)} role="menuitem" onClick={() => setOpen(false)}
+          <Link key={href} href={hrefFor(href)} role="menuitem" tabIndex={open ? 0 : -1} onClick={() => setOpen(false)}
             className="block rounded-xl px-4 py-2.5 text-sm transition-all duration-200 hover:bg-[#2c241c] hover:text-[#d98a68]"
             style={{ transitionDelay: open ? `${i * 25}ms` : "0ms", opacity: open ? 1 : 0, transform: open ? "none" : "translateY(4px)" }}>
             {t.nav[label] || label}

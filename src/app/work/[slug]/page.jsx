@@ -26,11 +26,14 @@ export async function generateMetadata({ params }) {
       url: `/work/${slug}`,
       title: `${study.title} | Abdallah Ayman`,
       description: study.intro,
+      locale: "en_US",
+      images: [{ url: "/og.png", width: 1200, height: 630, alt: "Abdallah Ayman, front-end developer in Qalyub, Egypt" }],
     },
     twitter: {
       card: "summary_large_image",
       title: `${study.title} | Abdallah Ayman`,
       description: study.intro,
+      images: ["/og.png"],
     },
   };
 }
@@ -44,7 +47,7 @@ export default async function CaseStudyPage({ params }) {
   return (
     <>
       <Header absolute />
-      <main>
+      <main id="main">
         <CaseStudyContent study={study} project={project} />
         <Contact />
       </main>

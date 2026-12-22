@@ -11,7 +11,10 @@ export const metadata = {
     title: "CV | Abdallah Ayman",
     description:
       "Profile, education, skills, experience and projects, with a PDF to download.",
+    locale: "en_US",
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Abdallah Ayman, front-end developer in Qalyub, Egypt" }],
   },
+  twitter: { card: "summary_large_image", title: "CV | Abdallah Ayman", description: "Profile, education, skills, experience and projects, with a PDF to download.", images: ["/og.png"] },
 };
 
 export default function CvPage() {

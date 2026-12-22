@@ -23,7 +23,7 @@ export default function Hero() {
       <div className="shell relative pt-[44px] sm:pt-[82px]">
         <div className="grid grid-cols-1 gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:gap-y-0">
           <div>
-            <h1 data-reveal="left" className="m-0 p-0 text-start text-[clamp(2.1rem,5.6vw,4.6rem)] font-semibold leading-[.98] tracking-[-.045em]">
+            <h1 data-reveal="left" className="h1 m-0 p-0 text-start">
               <span dir="ltr">Abdallah Ayman<span className="text-[#d98a68]">.</span></span>
             </h1>
             <p data-reveal="up" className="mt-2.5 text-[17px] tracking-[-.012em] text-[#b5a898] sm:text-[clamp(1.125rem,2vw,1.55rem)]">
