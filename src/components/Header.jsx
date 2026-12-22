@@ -41,7 +41,7 @@ function NavMenu({ open, setOpen }) {
           <span className={`absolute left-0 top-[11px] block h-[2px] w-6 bg-current transition-all duration-300 ease-out ${open ? "-translate-y-[4px] -rotate-45" : ""}`} />
         </span>
       </button>
-      <div role="menu" aria-hidden={!open} inert={!open ? true : undefined} className={`absolute inset-x-3 top-[calc(100%+8px)] z-50 w-auto origin-top rounded-2xl border border-[#4a3e34] bg-[#161616] p-2 shadow-lg transition-all duration-300 ease-out ${open ? "pointer-events-auto translate-y-0 scale-100 opacity-100" : "pointer-events-none -translate-y-2 scale-95 opacity-0"}`}>
+      <div role="menu" aria-hidden={!open} inert={!open ? true : undefined} className={`absolute inset-x-3 top-[calc(100%+8px)] z-50 w-auto origin-top rounded-2xl border border-[#333333] bg-[#1a1a1a] p-2 shadow-lg transition-all duration-300 ease-out ${open ? "pointer-events-auto translate-y-0 scale-100 opacity-100" : "pointer-events-none -translate-y-2 scale-95 opacity-0"}`}>
         {items.map(([label, href], i) => (
           <Link key={href} href={hrefFor(href)} role="menuitem" tabIndex={open ? 0 : -1} onClick={() => setOpen(false)}
             aria-current={!href.includes("#") && base === href ? "page" : undefined}
@@ -213,7 +213,7 @@ export default function Header({ absolute = false, hideCv = false }) {
       onPointerEnter={(e) => { if (e.pointerType === "mouse") { hoverWithin.current = true; clearHideTimer(); } }}
       onPointerLeave={(e) => { if (e.pointerType === "mouse") { hoverWithin.current = false; scheduleHide(); } }}
       data-slide-ms={slideMs}
-      className={`sticky top-0 z-50 border-b border-[#4a3e34] bg-[#111111] transition-transform ease-[cubic-bezier(0.22,0.61,0.36,1)] motion-reduce:transition-none ${scrolled && shown ? "shadow-[0_10px_30px_-18px_rgba(0,0,0,0.8)]" : ""}`}
+      className={`sticky top-0 z-50 border-b border-[#333333] bg-[#111111] transition-transform ease-[cubic-bezier(0.22,0.61,0.36,1)] motion-reduce:transition-none ${scrolled && shown ? "shadow-[0_10px_30px_-18px_rgba(0,0,0,0.8)]" : ""}`}
       style={{ transform: shown ? "none" : "translateY(-100%)", transitionDuration: `${slideMs}ms` }}
     >
       <div className="shell flex items-center justify-between gap-3 py-2.5 min-[480px]:gap-6 sm:py-5">

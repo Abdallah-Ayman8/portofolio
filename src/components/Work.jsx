@@ -11,7 +11,7 @@ const button =
   "card-button fill-button btn-mono inline-flex min-h-11 items-center rounded-full border border-[#f1e8db] px-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d98a68]";
 
 const quietButton =
-  "btn-mono inline-flex min-h-11 items-center rounded-full border border-[#4a3e34] px-4 text-[#a59788]";
+  "btn-mono inline-flex min-h-11 items-center rounded-full border border-[#333333] bg-[#161616] px-4 text-[#a59788]";
 
 const textLink =
   "mono-label inline-flex min-h-11 items-center text-[#d98a68] transition-colors hover:text-[#f1e8db] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d98a68]";
@@ -20,7 +20,7 @@ export default function Work() {
   const { lang, t, prefix } = useLang();
   return (
     <section id="work" className="shell scroll-mt-6 pb-2">
-      <div data-reveal="fade" className="flex items-baseline justify-between gap-5 border-t border-[#4a3e34] pb-[18px] pt-[22px] sm:pb-[22px] sm:pt-[26px]">
+      <div data-reveal="fade" className="flex items-baseline justify-between gap-5 border-t border-[#333333] pb-[18px] pt-[22px] sm:pb-[22px] sm:pt-[26px]">
         <h2 className="h2">
           {t.work.title}
         </h2>
@@ -29,7 +29,7 @@ export default function Work() {
       <div className="grid grid-cols-1 gap-[34px] sm:grid-cols-2 sm:gap-x-8 sm:gap-y-[42px] lg:gap-x-[42px]">
         {projects.map((project, i) => (
           <article key={project.title} data-reveal="tilt" data-reveal-delay={i * 130} className="group premium-card flex flex-col rounded-[4px] p-2 -m-2">
-            <div data-reveal="scale" data-reveal-delay={60 + i * 130} className="card-shine relative aspect-[3/2] overflow-hidden border border-[#4a3e34] bg-black transition-[border-color] duration-500 group-hover:border-[#d98a68]/60">
+            <div data-reveal="scale" data-reveal-delay={60 + i * 130} className="card-shine relative aspect-[3/2] overflow-hidden border border-[#333333] bg-black transition-[border-color] duration-500 group-hover:border-[#d98a68]/60">
               {project.demoUrl ? (
                 <LivePreview
                   src={project.demoUrl}
@@ -108,7 +108,7 @@ export default function Work() {
           </article>
         ))}
 
-        <aside data-reveal="up" data-reveal-delay="120" className="border-t border-[#4a3e34] pt-4">
+        <aside data-reveal="up" data-reveal-delay="120" className="border-t border-[#333333] pt-4">
           <p className="mono-label">{t.work.more}</p>
           <p className="body-copy mt-2.5">
             {t.work.moreText}

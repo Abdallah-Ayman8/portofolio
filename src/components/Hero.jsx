@@ -54,7 +54,7 @@ export default function Hero() {
               {spec.map(([key, value], i) => (
                 <div
                   key={key}
-                  data-reveal={i % 2 ? "left" : "right"} data-reveal-delay={240 + i * 130} data-reveal-speed={0.85 + i * 0.08} className="grid grid-cols-[88px_minmax(0,1fr)] items-baseline gap-3 border-t border-[#4a3e34] py-2.5 font-[family-name:var(--font-mono)] text-[13px] leading-[1.5] last:border-b"
+                  data-reveal={i % 2 ? "left" : "right"} data-reveal-delay={240 + i * 130} data-reveal-speed={0.85 + i * 0.08} className="grid grid-cols-[88px_minmax(0,1fr)] items-baseline gap-3 border-t border-[#333333] py-2.5 font-[family-name:var(--font-mono)] text-[13px] leading-[1.5] last:border-b last:border-[#333333]"
                 >
                   <dt data-reveal="fade" data-reveal-delay={300 + i * 130} className="mono-label text-[10.5px]">{key}</dt>
                   <dd data-reveal="up" data-reveal-delay={360 + i * 130} data-reveal-distance="0.6" dir="auto">{value}</dd>
@@ -64,7 +64,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="mt-9 grid grid-cols-1 gap-3.5 border-t border-[#4a3e34] py-6 sm:mt-11 sm:grid-cols-3 sm:gap-6 sm:py-4 sm:pb-8">
+        <div className="mt-9 grid grid-cols-1 gap-3.5 border-t border-[#333333] py-6 sm:mt-11 sm:grid-cols-3 sm:gap-6 sm:py-4 sm:pb-8">
           {strip.map(([label, value], i) => (
             <div key={label} data-reveal="tilt" data-reveal-delay={i * 140} className="text-[13.5px] text-[#b5a898]">
               <span data-reveal="fade" data-reveal-delay={70 + i * 140} className="mono-label mb-1.5 block text-[10.5px]">

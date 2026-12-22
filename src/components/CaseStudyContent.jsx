@@ -9,7 +9,7 @@ const button =
   "card-button fill-button btn-mono inline-flex min-h-11 items-center rounded-full border border-[#f1e8db] px-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d98a68]";
 
 const quietButton =
-  "btn-mono inline-flex min-h-11 items-center rounded-full border border-[#4a3e34] px-4 text-[#a59788]";
+  "btn-mono inline-flex min-h-11 items-center rounded-full border border-[#333333] bg-[#161616] px-4 text-[#a59788]";
 
 export default function CaseStudyContent({ study, project }) {
   const { lang, t, prefix } = useLang();
@@ -33,7 +33,7 @@ export default function CaseStudyContent({ study, project }) {
         <span data-reveal="fade" data-reveal-delay="250" dir="ltr" className="mono-label text-[10.5px]">{study.stack}</span>
       </div>
 
-      <div data-reveal="tilt" data-reveal-delay="120" className="relative mt-7 aspect-[3/2] overflow-hidden border border-[#4a3e34] bg-black sm:aspect-[2/1]">
+      <div data-reveal="tilt" data-reveal-delay="120" className="relative mt-7 aspect-[3/2] overflow-hidden border border-[#333333] bg-black sm:aspect-[2/1]">
         <LivePreview
           src={project.demoUrl}
           title={study.title}
@@ -50,7 +50,7 @@ export default function CaseStudyContent({ study, project }) {
         ))}
       </div>
 
-      <div data-reveal="pop" data-reveal-delay="140" className="mt-8 flex flex-wrap items-center gap-2.5 border-t border-[#4a3e34] pt-6">
+      <div data-reveal="pop" data-reveal-delay="140" className="mt-8 flex flex-wrap items-center gap-2.5 border-t border-[#333333] pt-6">
         <CardAction
           className={button}
           href={project.demoUrl}

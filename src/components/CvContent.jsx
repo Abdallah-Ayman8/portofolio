@@ -26,7 +26,7 @@ const contact = [
 
 function Section({ title, note, children, delay = 0 }) {
   return (
-    <section data-reveal="up" data-reveal-delay={delay} className="mt-9 border-t border-[#4a3e34] pt-[18px] sm:mt-11 sm:pt-[22px]">
+    <section data-reveal="up" data-reveal-delay={delay} className="mt-9 border-t border-[#333333] pt-[18px] sm:mt-11 sm:pt-[22px]">
       <div className="flex items-baseline justify-between gap-5">
         <h2 data-reveal="left" data-reveal-delay={delay + 60} className="text-[15px] font-semibold tracking-[-.01em]">{title}</h2>
         {note ? <p className="mono-label text-[10.5px]">{note}</p> : null}
@@ -194,7 +194,7 @@ export default function CvContent() {
             </p>
           </Section>
 
-          <div data-reveal="fade" className="mt-10 flex flex-wrap items-center gap-2.5 border-t border-[#4a3e34] pt-6">
+          <div data-reveal="fade" className="mt-10 flex flex-wrap items-center gap-2.5 border-t border-[#333333] pt-6">
             <CardAction
               className={downloadButton}
               href="/Abdallah-Ayman-CV.pdf?v=2"

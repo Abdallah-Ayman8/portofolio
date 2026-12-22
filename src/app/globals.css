@@ -5,10 +5,17 @@ html {
   background: #000;
 }
 
-/* Every section sits on the hero black; charcoal #111-#333 is only
-   for the header, menu sheet and card/panel surfaces above it. */
+/* Every section sits on the hero black. #333 is the contrast colour:
+   borders/dividers and lifted surfaces use it (or a close mix) wherever
+   two similar dark colours would otherwise blend into each other. */
 section, footer {
   background-color: #000;
+}
+
+/* The form is a panel sitting on the black section, so it lifts one
+   step toward #333 (with a #333 border) instead of blending in. */
+#contact-form {
+  background-color: #111111;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -31,9 +38,9 @@ section, footer {
 }
 
 :root {
-  --card: #161616;
+  --card: #1a1a1a;
   --raised: #222222;
-  --outline: #4a3e34;
+  --outline: #333333;
   --body: #cdbfb2;
   --muted: #b5a898;
   --space-section: 64px;
@@ -514,7 +521,7 @@ html.js-reveal [data-reveal].is-in { opacity: 1; transform: none; }
 
 /* Dark native controls: dropdown options, date/scroll widgets */
 :root { color-scheme: dark; }
-select option { background-color: #161616; color: #f1e8db; }
+select option { background-color: #1a1a1a; color: #f1e8db; }
 input, select, textarea { color-scheme: dark; }
 
 html.js-scrub [data-reveal] { transition: color 300ms ease, border-color 360ms ease, box-shadow 360ms cubic-bezier(0.22,0.61,0.36,1); }

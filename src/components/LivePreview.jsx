@@ -89,7 +89,7 @@ export default function LivePreview({
           role="status"
           aria-label={t.work.loadingPreviewOf(title)}
         >
-          <span className="h-8 w-8 animate-spin rounded-full border-2 border-[#4a3e34] border-t-[#d98a68] motion-reduce:animate-none" />
+          <span className="h-8 w-8 animate-spin rounded-full border-2 border-[#333333] border-t-[#d98a68] motion-reduce:animate-none" />
           <span className="mono-label text-[10px]">{t.work.loadingSite}</span>
         </div>
       )}

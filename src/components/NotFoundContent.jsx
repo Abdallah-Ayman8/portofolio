@@ -40,7 +40,7 @@ export default function NotFoundContent() {
             </div>
           </div>
         </div>
-        <div data-reveal="line" className="mt-14 border-t border-[#4a3e34]" />
+        <div data-reveal="line" className="mt-14 border-t border-[#333333]" />
       </main>
       <Footer />
     </div>
