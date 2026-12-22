@@ -46,6 +46,17 @@ const outlineButton =
 // simply shows in place. anchor "center" = stack centred on the grid
 // (Skills); anchor "start" = stack on the language side, left in
 // English / right in Arabic (How I Work, first grid cell).
+// Phone (<640px, Instinct retest 2026-12-22): the single-column group is
+// taller than the screen, so the 75% trigger fired while the stack was
+// still in the bottom quarter and the expansion played below the fold —
+// by the time the visitor arrived it read as a plain list. On phones the
+// stack therefore rests in view first: it expands when the group top
+// reaches ~50% of the viewport and re-stacks when it drops back below
+// ~65% (hysteresis, no flicker). Phone cards are full-width, so the 7px
+// offsets also clipped at the screen edge; the phone stack is centred
+// as a whole and scaled to 0.94 while stacked so every layered edge
+// stays inside the container, growing to full size as it expands.
+// Tablet/desktop behaviour is unchanged.
 function ExpandCards({ as: Tag = "div", itemAs: Item = "div", anchor = "center", lang, className = "", itemClassName, children }) {
   const boxRef = useRef(null);
   const itemRefs = useRef([]);
@@ -64,17 +75,32 @@ function ExpandCards({ as: Tag = "div", itemAs: Item = "div", anchor = "center",
       const els = itemRefs.current.filter(Boolean);
       if (els.length !== n) return;
       const first = els[0];
+      const phone = window.innerWidth < 640;
       setDeltas(els.map((el, i) => {
         const anchorLeft = anchor === "start" ? first.offsetLeft : (box.clientWidth - el.offsetWidth) / 2;
         return {
-          x: anchorLeft - el.offsetLeft + side * 7 * i,
+          // Phone: centre the whole stack extent (offsets peek toward
+          // the language side) instead of pushing full-width cards
+          // past the screen edge.
+          x: phone
+            ? side * 7 * i - (side * 7 * (n - 1)) / 2 - el.offsetLeft + first.offsetLeft
+            : anchorLeft - el.offsetLeft + side * 7 * i,
           y: first.offsetTop - el.offsetTop - 4 * i,
+          s: phone ? 0.94 : 1,
         };
       }));
     };
     const check = () => {
       const r = box.getBoundingClientRect();
-      setExpanded(r.top < window.innerHeight * 0.75);
+      if (window.innerWidth < 640) {
+        // Phone: let the stack rest in view, expand at ~50% of the
+        // viewport, re-stack below ~65% (see note above).
+        setExpanded((prev) =>
+          r.top < window.innerHeight * 0.5 ? true : r.top > window.innerHeight * 0.65 ? false : prev
+        );
+      } else {
+        setExpanded(r.top < window.innerHeight * 0.75);
+      }
     };
     measure();
     check();
@@ -101,7 +127,7 @@ function ExpandCards({ as: Tag = "div", itemAs: Item = "div", anchor = "center",
             data-expand-card={i}
             className={`relative ${itemClassName ? itemClassName(i) : ""}`}
             style={d ? {
-              transform: expanded ? "translate3d(0,0,0)" : `translate3d(${d.x}px, ${d.y}px, 0)`,
+              transform: expanded ? "translate3d(0,0,0) scale(1)" : `translate3d(${d.x}px, ${d.y}px, 0) scale(${d.s})`,
               opacity: expanded || i === 0 ? 1 : 0.9,
               zIndex: expanded ? undefined : n - i,
               transition: animate
