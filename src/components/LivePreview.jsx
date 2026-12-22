@@ -20,6 +20,7 @@ export default function LivePreview({
   const wrapRef = useRef(null);
   const [loaded, setLoaded] = useState(false);
   const [gaveUp, setGaveUp] = useState(false);
+  const [near, setNear] = useState(false);
   const [frame, setFrame] = useState({ scale: 0.45, width: 1280, height: 853 });
 
   useEffect(() => {
@@ -43,10 +44,18 @@ export default function LivePreview({
 
   // If the frame never reports a load, drop the spinner and let the still
   // underneath stand in. The card is never a blank box and never a dead end.
+  // Mount the live iframe only when the card approaches the viewport:
+  // three embedded sites on first load was the heaviest thing on the page.
   useEffect(() => {
+    const el = wrapRef.current; if (!el) return;
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setNear(true); io.disconnect(); } }, { rootMargin: "300px" });
+    io.observe(el); return () => io.disconnect();
+  }, []);
+  useEffect(() => {
+    if (!near) return;
     const id = setTimeout(() => setGaveUp(true), 9000);
     return () => clearTimeout(id);
-  }, []);
+  }, [near]);
 
   return (
     <div ref={wrapRef} dir="ltr" className="absolute inset-0 overflow-hidden bg-[#241d17]">
@@ -60,7 +69,7 @@ export default function LivePreview({
           className="object-cover object-left-top"
         />
       )}
-      <iframe
+      {near && <iframe
         src={src}
         title={t.work.livePreviewOf(title)}
         loading="lazy"
@@ -73,8 +82,8 @@ export default function LivePreview({
           opacity: loaded ? 1 : 0,
           transition: "opacity .5s ease",
         }}
-      />
-      {!loaded && !gaveUp && (
+      />}
+      {near && !loaded && !gaveUp && (
         <div
           className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-[#1c1712]/70"
           role="status"

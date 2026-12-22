@@ -511,7 +511,7 @@ html.js-reveal [data-reveal].is-in { opacity: 1; transform: none; filter: none; 
 select option { background-color: #241d17; color: #f1e8db; }
 input, select, textarea { color-scheme: dark; }
 
-html.js-scrub [data-reveal] { transition: color 300ms ease, border-color 500ms ease, box-shadow 520ms cubic-bezier(0.22,0.61,0.36,1); will-change: opacity, transform; }
+html.js-scrub [data-reveal] { transition: color 300ms ease, border-color 500ms ease, box-shadow 520ms cubic-bezier(0.22,0.61,0.36,1); }
 
 /* Decorative footer glow must never widen the page (services desktop +24px). */
 footer { position: relative; overflow-x: clip; }

@@ -1,7 +1,6 @@
 import { Inter, JetBrains_Mono, IBM_Plex_Sans_Arabic } from "next/font/google";
 import { headers } from "next/headers";
 import "./globals.css";
-import PrefetchRoutes from "../components/PrefetchRoutes";
 import { LangProvider } from "../components/Lang";
 import Analytics from "../components/Analytics";
 import ScrollUx from "../components/ScrollUx";
@@ -20,7 +19,7 @@ const plexArabic = IBM_Plex_Sans_Arabic({
   display: "swap",
   // Preload on every page (incl. English) so the first switch to
   // Arabic never paints in a fallback font.
-  preload: true,
+  preload: false,
 });
 
 const jetbrains = JetBrains_Mono({
@@ -28,6 +27,7 @@ const jetbrains = JetBrains_Mono({
   subsets: ["latin"],
   weight: ["400", "500"],
   display: "swap",
+  preload: false,
 });
 
 const title = "Abdallah Ayman | Front-End Developer";
@@ -82,7 +82,6 @@ export default async function RootLayout({ children }) {
     >
       <body className="min-h-full bg-[#1c1712] font-[family-name:var(--font-sans)] text-[#f1e8db]">
         <LangProvider initialLang={lang}><SkipLink />{children}<ScrollUx /></LangProvider>
-        <PrefetchRoutes />
         <Analytics />
       </body>
     </html>
