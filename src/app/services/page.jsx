@@ -25,9 +25,9 @@ function FillLabel({ children }) {
 // with a check when the group is complete.
 function GroupHead({ n, label, done }) {
   return (
-    <div className="flex items-center gap-2.5">
-      <span aria-hidden="true" className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-xs font-bold transition-[background-color,border-color,color] duration-300 motion-reduce:transition-none ${done ? "border-[#d98a68] bg-[#d98a68] text-[#1c1712]" : "border-[#333333] bg-[#222222] text-[#b5a898]"}`}>{done ? "✓" : n}</span>
-      <span className="text-sm font-bold">{label}</span>
+    <div className="flex items-center gap-2">
+      <span aria-hidden="true" className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border text-[11px] font-bold transition-[background-color,border-color,color] duration-300 motion-reduce:transition-none ${done ? "border-[#d98a68] bg-[#d98a68] text-[#1c1712]" : "border-[#333333] bg-[#222222] text-[#b5a898]"}`}>{done ? "✓" : n}</span>
+      <span className="text-[13px] font-bold">{label}</span>
     </div>
   );
 }
@@ -309,19 +309,24 @@ export default function Services() {
         </div>
       </section>
 
-      <section id="contact-form" data-reveal="scale" className="relative mt-[var(--space-section)] scroll-mt-6 rounded-3xl border border-[#333333] bg-[#101010] p-5 sm:p-7">
-        <p className="font-mono text-[11px] uppercase tracking-widest text-[#d98a68]">{s.eyebrow}</p>
-        <h2 data-reveal="left" className="h2 mt-2">{s.formTitle}</h2>
-        {/* Progress segments: one per group, filling in accent as each
-            group completes (approved form design). */}
-        <div aria-hidden="true" className="mt-5 flex gap-2">
+      <section id="contact-form" data-reveal="scale" className="relative mt-[var(--space-section)] scroll-mt-6 rounded-3xl border border-[#333333] bg-[#101010] p-4 sm:p-6">
+        <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+          <div>
+            <p className="font-mono text-[11px] uppercase tracking-widest text-[#d98a68]">{s.eyebrow}</p>
+            <h2 data-reveal="left" className="h2 mt-1">{s.formTitle}</h2>
+          </div>
+          {/* Progress segments: one per group, filling in accent as each
+              group completes (approved form design). Beside the title on
+              laptop so the panel stays short; full width on phone. */}
+          <div aria-hidden="true" className="flex w-full gap-1.5 sm:w-52 sm:pb-2">
           {groupProgress.map((v, i) => (
-            <span key={i} className="h-1 flex-1 overflow-hidden rounded-full bg-[#333333]">
+            <span key={i} className="h-[3px] flex-1 overflow-hidden rounded-full bg-[#333333]">
               <span className="block h-full origin-left rounded-full bg-[#d98a68] transition-transform duration-500 ease-out rtl:origin-right motion-reduce:transition-none" style={{ transform: `scaleX(${v})` }} />
             </span>
-          ))}
+            ))}
+          </div>
         </div>
-        <form noValidate className="mt-7" onSubmit={(e) => {
+        <form noValidate className="mt-5" onSubmit={(e) => {
             e.preventDefault();
             const errs = {};
             if (!nameOk) errs.name = s.formErrors.name;
@@ -336,58 +341,63 @@ export default function Services() {
             window.setTimeout(() => { sendingRef.current = false; setSending(false); }, 2000);
           }}>
           <GroupHead n={1} label={s.groupDetails} done={groupDone[0]} />
-          <div className="mt-4 grid gap-5 sm:grid-cols-2">
+          <div className="mt-3 grid gap-3 sm:grid-cols-2 sm:gap-4">
             <div>
-              <label htmlFor="field-name" className="block text-sm font-semibold">{s.fullName}</label>
-              <input id="field-name" name="name" maxLength={80} required autoComplete="name" aria-invalid={!!errors.name} aria-describedby={errors.name ? "error-name" : undefined} value={form.name} onChange={(e) => { setForm({ ...form, name: e.target.value }); setErrors((x) => ({ ...x, name: undefined })); }} className={`mt-2 min-h-14 w-full rounded-[14px] border-2 bg-[#1f1f1f] px-4 py-3.5 text-[#f1e8db] placeholder:text-[#a59788] outline-none transition-[border-color,background-color] duration-300 focus:border-[#d98a68] focus:bg-[#262626] motion-reduce:transition-none ${errors.name ? "border-[#ff8a75]" : "border-[#333333]"}`} placeholder={s.namePlaceholder} />
-              {errors.name && <span id="error-name" role="alert" className="mt-2 block text-sm text-[#ff8a75]">{errors.name}</span>}
+              <label htmlFor="field-name" className="block text-[13px] font-semibold">{s.fullName}</label>
+              <input id="field-name" name="name" maxLength={80} required autoComplete="name" aria-invalid={!!errors.name} aria-describedby={errors.name ? "error-name" : undefined} value={form.name} onChange={(e) => { setForm({ ...form, name: e.target.value }); setErrors((x) => ({ ...x, name: undefined })); }} className={`mt-1.5 min-h-11 w-full rounded-xl border-2 bg-[#1f1f1f] px-3.5 py-2.5 text-[#f1e8db] placeholder:text-[#a59788] outline-none transition-[border-color,background-color] duration-300 focus:border-[#d98a68] focus:bg-[#262626] motion-reduce:transition-none ${errors.name ? "border-[#ff8a75]" : "border-[#333333]"}`} placeholder={s.namePlaceholder} />
+              {errors.name && <span id="error-name" role="alert" className="mt-1.5 block text-[13px] text-[#ff8a75]">{errors.name}</span>}
             </div>
             <div>
-              <label htmlFor="field-phone" className="block text-sm font-semibold">{s.whatsappNumber}</label>
-              <input id="field-phone" name="phone" type="tel" required autoComplete="tel" inputMode="tel" dir="ltr" pattern="\+?[0-9 ]{8,16}" aria-invalid={!!errors.phone} aria-describedby={errors.phone ? "error-phone" : undefined} value={form.phone} onChange={(e) => { setForm({ ...form, phone: e.target.value }); setErrors((x) => ({ ...x, phone: undefined })); }} className={`mt-2 min-h-14 w-full rounded-[14px] border-2 bg-[#1f1f1f] px-4 py-3.5 text-left text-[#f1e8db] placeholder:text-[#a59788] outline-none transition-[border-color,background-color] duration-300 focus:border-[#d98a68] focus:bg-[#262626] motion-reduce:transition-none ${errors.phone ? "border-[#ff8a75]" : "border-[#333333]"}`} placeholder="+20 ..." />
-              {errors.phone && <span id="error-phone" role="alert" className="mt-2 block text-sm text-[#ff8a75]">{errors.phone}</span>}
+              <label htmlFor="field-phone" className="block text-[13px] font-semibold">{s.whatsappNumber}</label>
+              <input id="field-phone" name="phone" type="tel" required autoComplete="tel" inputMode="tel" dir="ltr" pattern="\+?[0-9 ]{8,16}" aria-invalid={!!errors.phone} aria-describedby={errors.phone ? "error-phone" : undefined} value={form.phone} onChange={(e) => { setForm({ ...form, phone: e.target.value }); setErrors((x) => ({ ...x, phone: undefined })); }} className={`mt-1.5 min-h-11 w-full rounded-xl border-2 bg-[#1f1f1f] px-3.5 py-2.5 text-left text-[#f1e8db] placeholder:text-[#a59788] outline-none transition-[border-color,background-color] duration-300 focus:border-[#d98a68] focus:bg-[#262626] motion-reduce:transition-none ${errors.phone ? "border-[#ff8a75]" : "border-[#333333]"}`} placeholder="+20 ..." />
+              {errors.phone && <span id="error-phone" role="alert" className="mt-1.5 block text-[13px] text-[#ff8a75]">{errors.phone}</span>}
             </div>
           </div>
 
-          <fieldset className="mt-8">
+          <fieldset className="mt-5">
             <legend className="sr-only">{s.packageLabel}</legend>
             <GroupHead n={2} label={s.packageLabel} done={groupDone[1]} />
-            <div className="mt-4 grid gap-3 sm:grid-cols-3" role="radiogroup" aria-label={s.packageLabel} aria-invalid={!!errors.pkg} aria-describedby={errors.pkg ? "error-package" : undefined}>
+            <div className="mt-3 grid gap-2 sm:grid-cols-3 sm:gap-3" role="radiogroup" aria-label={s.packageLabel} aria-invalid={!!errors.pkg} aria-describedby={errors.pkg ? "error-package" : undefined}>
               {s.packages.map((p, i) => (
                 <button key={p.name} id={`field-package-${i}`} type="button" name="package" role="radio" aria-checked={form.pkg === i} onClick={() => choosePkg(i)}
                   onKeyDown={(e) => { const d = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0; if (d) { e.preventDefault(); const n = (i + d + s.packages.length) % s.packages.length; choosePkg(n); document.getElementById(`field-package-${n}`)?.focus(); } }}
-                  className={`relative min-h-[104px] cursor-pointer rounded-2xl border-2 p-4 text-start transition-[border-color,background-color] duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d98a68] motion-reduce:transition-none ${form.pkg === i ? "border-[#d98a68] bg-[#261e1a]" : "border-[#333333] bg-[#161616] hover:border-[#d98a68]/60"}`}>
-                  <span aria-hidden="true" className={`flex h-6 w-6 items-center justify-center rounded-full border text-[11px] font-bold transition-[background-color,border-color,color] duration-300 motion-reduce:transition-none ${form.pkg === i ? "border-[#d98a68] bg-[#d98a68] text-[#1c1712]" : "border-[#333333] bg-[#222222] text-transparent"}`}>✓</span>
-                  {i === 1 && <span className="absolute end-3 top-3 rounded-full bg-[#d98a68] px-2.5 py-1 text-[11px] font-bold text-[#1c1712]">{s.mostRequested}</span>}
-                  <span className="mt-3 block font-bold">{p.name}</span>
-                  <span className="mt-1 block text-sm opacity-60">{p.days}</span>
+                  className={`relative flex min-h-14 cursor-pointer items-center gap-3 rounded-2xl border-2 px-3.5 py-2.5 text-start transition-[border-color,background-color] duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d98a68] motion-reduce:transition-none ${form.pkg === i ? "border-[#d98a68] bg-[#261e1a]" : "border-[#333333] bg-[#161616] hover:border-[#d98a68]/60"}`}>
+                  <span aria-hidden="true" className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border text-[10px] font-bold transition-[background-color,border-color,color] duration-300 motion-reduce:transition-none ${form.pkg === i ? "border-[#d98a68] bg-[#d98a68] text-[#1c1712]" : "border-[#333333] bg-[#222222] text-transparent"}`}>✓</span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate font-bold leading-tight">{p.name}</span>
+                    <span className="mt-0.5 block text-[13px] leading-tight opacity-60">{p.days}</span>
+                  </span>
+                  {i === 1 && <span className="shrink-0 rounded-full bg-[#d98a68] px-2 py-0.5 text-[10px] font-bold leading-tight text-[#1c1712]">{s.mostRequested}</span>}
                 </button>
               ))}
             </div>
-            {errors.pkg && <span id="error-package" role="alert" className="mt-2 block text-sm text-[#ff8a75]">{errors.pkg}</span>}
+            {errors.pkg && <span id="error-package" role="alert" className="mt-1.5 block text-[13px] text-[#ff8a75]">{errors.pkg}</span>}
           </fieldset>
 
-          <div className="mt-8">
+          <div className="mt-5">
             <GroupHead n={3} label={s.groupProject} done={groupDone[2]} />
-            <div className="mt-4 flex items-baseline justify-between gap-4">
-              <label htmlFor="field-details" className="text-sm font-semibold">{s.projectDetails}</label>
-              <span aria-hidden="true" dir="ltr" className="text-xs opacity-50">{form.msg.length} / 500</span>
+            <div className="mt-3 flex items-baseline justify-between gap-4">
+              <label htmlFor="field-details" className="text-[13px] font-semibold">{s.projectDetails} <span id="details-hint" className="font-normal opacity-50">· {s.detailsHint}</span></label>
+              <span aria-hidden="true" dir="ltr" className="shrink-0 whitespace-nowrap text-xs opacity-50">{form.msg.length} / 500</span>
             </div>
-            <textarea id="field-details" name="details" maxLength={500} aria-describedby="details-hint" value={form.msg} onChange={(e) => setForm({ ...form, msg: e.target.value })} rows={3} className="mt-2 min-h-24 w-full resize-y rounded-[14px] border-2 border-[#333333] bg-[#1f1f1f] px-4 py-3.5 text-[#f1e8db] placeholder:text-[#a59788] outline-none transition-[border-color,background-color] duration-300 focus:border-[#d98a68] focus:bg-[#262626] motion-reduce:transition-none" placeholder={s.detailsPlaceholder} />
-            <p id="details-hint" className="mt-2 text-xs opacity-50">{s.detailsHint}</p>
+            <textarea id="field-details" name="details" maxLength={500} aria-describedby="details-hint" value={form.msg} onChange={(e) => setForm({ ...form, msg: e.target.value })} rows={2} className="mt-1.5 min-h-[68px] w-full resize-y rounded-xl border-2 border-[#333333] bg-[#1f1f1f] px-3.5 py-2.5 text-[#f1e8db] placeholder:text-[#a59788] outline-none transition-[border-color,background-color] duration-300 focus:border-[#d98a68] focus:bg-[#262626] motion-reduce:transition-none" placeholder={s.detailsPlaceholder} />
           </div>
 
+          <div className="mt-4 grid gap-3 lg:grid-cols-[1fr_300px] lg:items-stretch">
           {detailsOk && (
-            <div className="mt-6 rounded-[14px] border border-[#333333] border-s-[3px] border-s-[#d98a68] bg-[#141414] px-4 py-3.5">
-              <p className="font-mono text-[11px] uppercase tracking-widest text-[#d98a68]">{s.previewLabel}</p>
-              <p className="mt-1.5 text-sm leading-relaxed opacity-90">{previewMsg}</p>
+            <div className="rounded-xl border border-[#333333] border-s-[3px] border-s-[#d98a68] bg-[#141414] px-3.5 py-2.5">
+              <p className="font-mono text-[10px] uppercase tracking-widest text-[#d98a68]">{s.previewLabel}</p>
+              <p className="mt-1 line-clamp-2 text-[13px] leading-snug opacity-90">{previewMsg}</p>
             </div>
           )}
 
-          <button type="submit" disabled={sending} aria-disabled={sending} className={`mt-6 flex min-h-14 w-full cursor-pointer items-center justify-center gap-2 rounded-[14px] border-2 py-4 text-base font-bold transition-[background-color,border-color,color] duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d98a68] motion-reduce:transition-none ${formReady ? "border-[#d98a68] bg-[#d98a68] text-[#1c1712] hover:bg-[#e29b7b]" : "border-[#333333] bg-[#222222] text-[#f1e8db] hover:border-[#d98a68]/60"}`}>
+          <div className={detailsOk ? "" : "lg:col-start-2"}>
+          <button type="submit" disabled={sending} aria-disabled={sending} className={`flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border-2 py-3 text-base font-bold transition-[background-color,border-color,color] duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d98a68] motion-reduce:transition-none ${formReady ? "border-[#d98a68] bg-[#d98a68] text-[#1c1712] hover:bg-[#e29b7b]" : "border-[#333333] bg-[#222222] text-[#f1e8db] hover:border-[#d98a68]/60"}`}>
             {formReady && <span aria-hidden="true">✓</span>}{s.sendWhatsapp}
           </button>
-          <p aria-live="polite" className={`mt-2.5 text-center text-sm text-[#d98a68] transition-opacity duration-300 motion-reduce:transition-none ${formReady ? "opacity-100" : "opacity-0"}`}>{formReady ? s.readyToSend : "\u00a0"}</p>
+          <p aria-live="polite" className={`mt-1.5 text-center text-[13px] leading-5 text-[#d98a68] transition-opacity duration-300 motion-reduce:transition-none ${formReady ? "opacity-100" : "opacity-0"}`}>{formReady ? s.readyToSend : "\u00a0"}</p>
+          </div>
+          </div>
         </form>
       </section>
       <p data-reveal="fade" className="mt-10 text-center opacity-60"><Link href={prefix || "/"} className="underline">{s.backHome}</Link></p>
