@@ -10,7 +10,7 @@ const cvButton =
 
 
 export default function Hero() {
-  const { t, prefix } = useLang();
+  const { t, prefix, lang } = useLang();
   const spec = t.hero.spec;
   const strip = t.hero.strip;
   return (
@@ -24,7 +24,7 @@ export default function Hero() {
         <div className="grid grid-cols-1 gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:gap-y-0">
           <div>
             <h1 data-reveal="left" className="h1 m-0 p-0 text-start">
-              <span dir="ltr">Abdallah Ayman<span className="text-[#d98a68]">.</span></span>
+              <span dir={lang === "ar" ? "rtl" : "ltr"} className={lang === "ar" ? "arabic-name" : undefined}>{t.name}<span className="text-[#d98a68]">.</span></span>
             </h1>
             <p data-reveal="up" className="mt-2.5 text-[17px] tracking-[-.012em] text-[#b5a898] sm:text-[clamp(1.125rem,2vw,1.55rem)]">
               {t.role}

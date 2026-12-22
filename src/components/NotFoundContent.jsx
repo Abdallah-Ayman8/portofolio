@@ -12,7 +12,7 @@ const action =
 export default function NotFoundContent() {
   const { lang, t, prefix } = useLang();
   useEffect(() => {
-    const title = lang === "ar" ? "الصفحة غير موجودة | عبد الله أيمن" : "Page not found | Abdallah Ayman";
+    const title = lang === "ar" ? "الصفحة غير موجودة | عبدالله أيمن" : "Page not found | Abdallah Ayman";
     document.title = title;
     const id = window.setTimeout(() => { document.title = title; }, 300);
     return () => window.clearTimeout(id);

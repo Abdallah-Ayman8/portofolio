@@ -213,10 +213,18 @@ a:focus-visible {
 
 /* Arabic: letter-spacing breaks letter joining, and the mono font has no
    Arabic glyphs, so labels fall back to the sans stack without tracking. */
+html[dir="rtl"] body {
+  font-family: var(--font-sans), var(--font-arabic), system-ui, sans-serif;
+}
+html[dir="rtl"] .h1 { line-height: 1.18; }
+.arabic-name {
+  font-family: var(--font-arabic), var(--font-sans), system-ui, sans-serif;
+  letter-spacing: 0;
+}
 html[dir="rtl"] .mono-label,
 html[dir="rtl"] .btn-mono,
 html[dir="rtl"] .mono-note {
-  font-family: var(--font-sans), system-ui, sans-serif;
+  font-family: var(--font-sans), var(--font-arabic), system-ui, sans-serif;
   letter-spacing: 0;
   text-transform: none;
 }

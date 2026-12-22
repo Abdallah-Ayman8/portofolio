@@ -60,8 +60,8 @@ export default function Header({ absolute = false, hideCv = false }) {
           href={root || "/"}
           className="flex shrink-0 items-baseline gap-2.5 py-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d98a68]"
         >
-          <span className="whitespace-nowrap text-[15px] font-semibold tracking-[-.01em]">
-            Abdallah Ayman
+          <span className={`whitespace-nowrap text-[15px] font-semibold ${lang === "ar" ? "arabic-name text-[16px]" : "tracking-[-.01em]"}`}>
+            {t.name}
           </span>
           <span className="mono-label hidden text-[11px] lg:inline">
             {t.roleSlash}

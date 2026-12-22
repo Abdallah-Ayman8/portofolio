@@ -8,6 +8,7 @@ import { flushSync } from "react-dom";
 // Arabic only appears once the visitor picks it (or returns with it saved).
 const dict = {
   en: {
+    name: "Abdallah Ayman",
     role: "Front-end developer",
     roleSlash: "/ front-end developer",
     nav: { home: "Home", work: "Work", about: "About", contact: "Contact", services: "Services", cv: "CV", showCv: "Show CV", openToWork: "Open to work", menu: "All pages menu", mainNav: "Main" },
@@ -139,6 +140,7 @@ const dict = {
     },
   },
   ar: {
+    name: "عبدالله أيمن",
     role: "مطوّر واجهات أمامية",
     roleSlash: "/ مطوّر واجهات أمامية",
     nav: { home: "الرئيسية", work: "الأعمال", about: "عني", contact: "تواصل", services: "الخدمات", cv: "السيرة الذاتية", showCv: "عرض السيرة الذاتية", openToWork: "متاح للعمل", menu: "قائمة كل الصفحات", mainNav: "التنقل الرئيسي" },
@@ -175,7 +177,7 @@ const dict = {
       title: "لنتحدث", email: "البريد الإلكتروني", whatsapp: "واتساب", github: "GitHub", linkedin: "LinkedIn",
       note: "// لا يوجد نموذج هنا. كل صف يفتح تطبيق البريد أو المحادثة لديك، وأرد خلال يوم.",
     },
-    footer: { left: "Abdallah Ayman · مطوّر واجهات أمامية", right: "مبني بـ Next.js وTailwind CSS" },
+    footer: { left: "عبدالله أيمن · مطوّر واجهات أمامية", right: "مبني بـ Next.js وTailwind CSS" },
     caseStudy: { back: "أعمال مختارة", liveDemo: "عرض مباشر", source: "الكود", sourcePrivate: "الكود خاص", repoPrivate: "المستودع خاص", allWork: "كل الأعمال" },
     notFound: {
       title: "هذه الصفحة غير موجودة",
