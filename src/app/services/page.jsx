@@ -60,6 +60,46 @@ export default function Services() {
     const fill = stepsFillRef.current;
     if (!list || !track || !fill) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Card expansion (approved video, 2026-12-22): cards rest as ONE
+    // stacked card — desktop on the language side (left EN / right AR,
+    // the first grid cell), mobile at the top — and expand respectively
+    // WITH SCROLLING, scrubbed to the same progress as the line fill:
+    // each card arrives in its own fifth of the scroll, and scrolling
+    // back up contracts them in reverse to the start card. Layout
+    // height is reserved, so nothing jumps; transform/opacity only.
+    const side = lang === "ar" ? -1 : 1;
+    const easeOut = (t) => 1 - Math.pow(1 - t, 5); // ~cubic-bezier(0.22,1,0.36,1)
+    const applyExpand = (items, p, mobile) => {
+      if (!items.length) return;
+      const first = items[0];
+      items.forEach((li, i) => {
+        if (reduced || p >= 1) {
+          li.style.transform = "";
+          li.style.opacity = "";
+          li.style.zIndex = "";
+          const circle = li.querySelector("[data-step-circle]");
+          if (circle) circle.style.opacity = "";
+          return;
+        }
+        const t = Math.min(1, Math.max(0, p * items.length - i));
+        const e = easeOut(t);
+        const dx = (mobile ? 0 : first.offsetLeft - li.offsetLeft) + side * 7 * i;
+        const dy = first.offsetTop - li.offsetTop - 4 * i;
+        li.style.transform = `translate3d(${(dx * (1 - e)).toFixed(1)}px, ${(dy * (1 - e)).toFixed(1)}px, 0)`;
+        li.style.opacity = i === 0 ? "1" : String(0.25 + 0.75 * e);
+        // Mobile numbered circles ride with their card; fade each in as
+        // its card arrives so the top stack shows only circle 1.
+        const circle = li.querySelector("[data-step-circle]");
+        if (circle) circle.style.opacity = mobile ? String(i === 0 ? 1 : e) : "";
+        li.style.zIndex = String(items.length - i);
+      });
+      list.dataset.expandProgress = p.toFixed(3);
+    };
+    const clearExpand = (items) => items.forEach((li) => {
+      li.style.transform = "";
+      li.style.opacity = "";
+      li.style.zIndex = "";
+    });
     let raf = 0;
     const update = () => {
       raf = 0;
@@ -95,24 +135,26 @@ export default function Services() {
           if (cards[i]) cards[i].dataset.lit = lit ? "true" : "false";
         });
         list.dataset.stepsProgress = p.toFixed(3);
+        applyExpand([...list.querySelectorAll(":scope > li")], p, false);
         return;
       }
       if (window.innerWidth >= 640) {
         // Tablet keeps the current design; clear any laptop lit state.
         document.querySelectorAll("[data-step-badge], [data-step-desk-circle], [data-step-card]").forEach((el) => { el.dataset.lit = "false"; });
+        clearExpand([...list.querySelectorAll(":scope > li")]);
         return;
       }
       const items = [...list.querySelectorAll(":scope > li")];
       const circles = [...list.querySelectorAll("[data-step-circle]")];
       if (!items.length) return;
       const listRect = list.getBoundingClientRect();
-      const centers = items.map((li) => {
-        const r = li.getBoundingClientRect();
-        return r.top + r.height / 2;
-      });
+      // Layout centres (offsetTop), not bounding rects: the expansion
+      // transform moves cards, but the rail/progress follow the final
+      // arranged places respectively.
+      const centers = items.map((li) => listRect.top + li.offsetTop + li.offsetHeight / 2);
       const first = centers[0];
       const last = centers[centers.length - 1];
-      track.style.top = `${first - listRect.top}px`;
+      track.style.top = `${items[0].offsetTop + items[0].offsetHeight / 2}px`;
       track.style.height = `${Math.max(0, last - first)}px`;
       const trigger = window.innerHeight * 0.65;
       const raw = reduced || last <= first ? 1 : Math.min(1, Math.max(0, (trigger - first) / (last - first)));
@@ -122,6 +164,7 @@ export default function Services() {
         c.dataset.lit = reduced || trigger >= centers[i] - 2 ? "true" : "false";
       });
       list.dataset.stepsProgress = p.toFixed(3);
+      applyExpand(items, p, true);
     };
     const kick = () => { if (!raf) raf = requestAnimationFrame(update); };
     kick();
@@ -259,7 +302,7 @@ export default function Services() {
               <span ref={stepsFillRef} className="steps-fill block h-full w-full origin-top bg-gradient-to-b from-[#d98a68] via-[#e29b7b] to-[#eec2ab]" style={{ transform: "scaleY(0)" }} />
             </span>
             {s.steps.map(([title, d], i) => (
-              <li key={title} data-reveal="up" data-reveal-delay={i * 180} className="relative max-sm:ps-[52px]">
+              <li key={title} data-expand-card={i} className="relative max-sm:ps-[52px]">
                 {/* Numbered circle on the mobile line, beside the card. */}
                 <span data-step-circle data-lit="false" aria-hidden="true" className="absolute start-0 top-1/2 z-10 hidden h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-[#333333] bg-[#161616] font-mono text-sm font-bold text-[#b5a898] transition-colors duration-350 max-sm:flex data-[lit=true]:border-[#d98a68] data-[lit=true]:bg-[#d98a68] data-[lit=true]:text-[#1c1712] motion-reduce:border-[#d98a68] motion-reduce:bg-[#d98a68] motion-reduce:text-[#1c1712] motion-reduce:transition-none">
                   {i + 1}

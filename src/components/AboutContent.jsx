@@ -1,5 +1,6 @@
 "use client";
 
+import { Children, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Header from "./Header";
 import Footer from "./Footer";
@@ -33,6 +34,88 @@ const accentButton =
   "fill-button inline-flex min-h-11 w-full items-center justify-center whitespace-nowrap rounded-full bg-[#d98a68] px-7 py-3.5 font-semibold text-[#1c1712] shadow-[0_4px_18px_-7px_rgba(217,138,104,0.186)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d98a68] sm:w-auto";
 const outlineButton =
   "fill-button inline-flex min-h-11 w-full items-center justify-center whitespace-nowrap rounded-full border border-[#333333] bg-[#161616] px-7 py-3.5 font-semibold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d98a68] sm:w-auto";
+
+
+// Stacked-card expansion (approved video, 2026-12-22): cards rest as ONE
+// stacked card (7px sideways / -4px up per card, no rotation) and expand
+// into their grid places in order when the section is reached (~75% of
+// the viewport), ~900ms cubic-bezier(0.22,1,0.36,1) with a 70ms stagger.
+// Scrolling back up past the trigger re-stacks them in reverse; scrolling
+// down replays. Transform/opacity only, grid height reserved from the
+// start so nothing jumps. Without JS (or reduced motion) every card
+// simply shows in place. anchor "center" = stack centred on the grid
+// (Skills); anchor "start" = stack on the language side, left in
+// English / right in Arabic (How I Work, first grid cell).
+function ExpandCards({ as: Tag = "div", itemAs: Item = "div", anchor = "center", lang, className = "", itemClassName, children }) {
+  const boxRef = useRef(null);
+  const itemRefs = useRef([]);
+  const [deltas, setDeltas] = useState(null);
+  const [expanded, setExpanded] = useState(false);
+  const [animate, setAnimate] = useState(false);
+  const items = Children.toArray(children);
+  const n = items.length;
+
+  useEffect(() => {
+    const box = boxRef.current;
+    if (!box) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const side = lang === "ar" ? -1 : 1;
+    const measure = () => {
+      const els = itemRefs.current.filter(Boolean);
+      if (els.length !== n) return;
+      const first = els[0];
+      setDeltas(els.map((el, i) => {
+        const anchorLeft = anchor === "start" ? first.offsetLeft : (box.clientWidth - el.offsetWidth) / 2;
+        return {
+          x: anchorLeft - el.offsetLeft + side * 7 * i,
+          y: first.offsetTop - el.offsetTop - 4 * i,
+        };
+      }));
+    };
+    const check = () => {
+      const r = box.getBoundingClientRect();
+      setExpanded(r.top < window.innerHeight * 0.75);
+    };
+    measure();
+    check();
+    const raf = requestAnimationFrame(() => setAnimate(true));
+    const onResize = () => { measure(); check(); };
+    window.addEventListener("scroll", check, { passive: true });
+    window.addEventListener("resize", onResize);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", check);
+      window.removeEventListener("resize", onResize);
+    };
+  }, [anchor, lang, n]);
+
+  return (
+    <Tag ref={boxRef} data-expand-group={anchor} data-expanded={expanded ? "true" : "false"} className={`relative ${className}`}>
+      {items.map((child, i) => {
+        const d = deltas?.[i];
+        const delay = (expanded ? i : n - 1 - i) * 70;
+        return (
+          <Item
+            key={child.key ?? i}
+            ref={(el) => { itemRefs.current[i] = el; }}
+            data-expand-card={i}
+            className={`relative ${itemClassName ? itemClassName(i) : ""}`}
+            style={d ? {
+              transform: expanded ? "translate3d(0,0,0)" : `translate3d(${d.x}px, ${d.y}px, 0)`,
+              opacity: expanded || i === 0 ? 1 : 0.9,
+              zIndex: expanded ? undefined : n - i,
+              transition: animate
+                ? `transform 900ms cubic-bezier(0.22,1,0.36,1) ${delay}ms, opacity 900ms cubic-bezier(0.22,1,0.36,1) ${delay}ms`
+                : "none",
+            } : undefined}
+          >
+            {child}
+          </Item>
+        );
+      })}
+    </Tag>
+  );
+}
 
 export default function AboutContent() {
   const { lang, t, prefix } = useLang();
@@ -87,9 +170,11 @@ export default function AboutContent() {
           {/* Detailed story */}
           <section className="mt-[var(--space-section)]">
             <h2 data-reveal="left" className="h2">{a.storyTitle}<span className="text-[#d98a68]">.</span></h2>
-            <div className="mt-6 grid gap-5 lg:grid-cols-3">
+            {/* About Me as a normal paragraph (approved video): one
+                flowing column, no boxes or columns. */}
+            <div className="mt-6 max-w-[760px] space-y-5">
               {a.story.map((p, i) => (
-                <p key={i} data-reveal="up" data-reveal-delay={i * 130} className="body-copy">
+                <p key={i} data-reveal="up" data-reveal-delay={i * 130} className={`text-[17px] text-[#cdbfb2] sm:text-[18px] ${lang === "ar" ? "leading-[1.9]" : "leading-[1.75]"}`}>
                   {p}
                 </p>
               ))}
@@ -99,14 +184,14 @@ export default function AboutContent() {
           {/* Skills & tools (the 6 CV rows) */}
           <section className="mt-[var(--space-section)]">
             <h2 data-reveal="left" className="h2">{t.cv.skills}<span className="text-[#d98a68]">.</span></h2>
-            <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            <ExpandCards anchor="center" lang={lang} className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
               {t.cv.skillRows.map(([label, value], i) => (
-                <div key={label} data-reveal="tilt" data-reveal-delay={(i % 3) * 130} className="premium-card rounded-3xl border border-[#333333] bg-[#161616] p-6 transition-[transform,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,0.61,0.36,1)] hover:-translate-y-1.5 hover:border-[#d98a68]/70 motion-reduce:transition-none">
+                <div key={label} className="premium-card h-full rounded-3xl border border-[#333333] bg-[#161616] p-6 transition-[transform,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,0.61,0.36,1)] hover:border-[#d98a68]/70 motion-reduce:transition-none">
                   <h3 className="mono-label text-[11px]">{label}</h3>
                   <p className="body-copy mt-3" dir="auto">{value}</p>
                 </div>
               ))}
-            </div>
+            </ExpandCards>
           </section>
 
           {/* What I build (Services packages, delivery days, no prices) */}
@@ -172,15 +257,15 @@ export default function AboutContent() {
           {/* How I work (the 5 Services steps) */}
           <section className="mt-[var(--space-section)]">
             <h2 data-reveal="left" className="h2">{s.howTitle}</h2>
-            <ol className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+            <ExpandCards as="ol" itemAs="li" anchor="start" lang={lang} className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-5" itemClassName={(i) => (i === 4 ? "sm:col-span-2 lg:col-span-1" : "")}>
               {s.steps.map(([title, d], i) => (
-                <li key={title} data-reveal="up" data-reveal-delay={i * 110} className={`premium-card rounded-3xl border border-[#333333] bg-[#161616] p-6 transition-[transform,border-color] duration-500 ease-[cubic-bezier(0.22,0.61,0.36,1)] hover:-translate-y-1.5 hover:border-[#d98a68]/70 motion-reduce:transition-none ${i === 4 ? "sm:col-span-2 lg:col-span-1" : ""}`}>
+                <div key={title} className="premium-card h-full rounded-3xl border border-[#333333] bg-[#161616] p-6 transition-[transform,border-color] duration-500 ease-[cubic-bezier(0.22,0.61,0.36,1)] hover:border-[#d98a68]/70 motion-reduce:transition-none">
                   <span aria-hidden="true" className="flex h-9 w-9 items-center justify-center rounded-full border border-[#333333] bg-[#222222] text-sm font-bold text-[#d98a68]">{i + 1}</span>
                   <h3 className="mt-4 text-[17px] font-bold">{title}</h3>
                   <p className="body-copy mt-2 text-[15px]">{d}</p>
-                </li>
+                </div>
               ))}
-            </ol>
+            </ExpandCards>
           </section>
 
           {/* Contacts */}
