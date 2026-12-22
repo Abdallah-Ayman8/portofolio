@@ -66,18 +66,18 @@ export default function Services() {
   return (<>
     <Header absolute />
     <main id="main">
-    <div className="relative mx-auto max-w-[1100px] px-4 py-12 sm:px-6 sm:py-16">
+    <div className="relative mx-auto max-w-[1100px] overflow-x-clip px-4 py-12 sm:px-6 sm:py-16">
       <div aria-hidden="true" data-parallax="0.07" className="pointer-events-none absolute -top-20 end-[-10%] h-72 w-72 rounded-full bg-[#d98a68]/[0.08] blur-3xl sm:h-96 sm:w-96" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "ProfessionalService", name: "Abdallah Ayman — Web Development", areaServed: "EG", url: "https://portfolio-tau-coral-97.vercel.app/services" }) }} />
       <p data-reveal="fade" className="relative font-mono text-xs tracking-widest text-[#d98a68]">{s.eyebrow}</p>
       <h1 data-reveal="left" className="h1 relative mt-4">{s.h1}</h1>
       <p data-reveal="up" className="body-copy relative mt-4">{s.lede}</p>
-      <div data-reveal="up" className="relative mt-8 flex flex-wrap gap-3">
-        <a href={waLink} target="_blank" rel="noreferrer" style={{ "--button-fill": "#f1e8db" }} className="fill-button inline-flex items-center justify-center rounded-full bg-[#d98a68] px-7 py-3.5 font-semibold text-[#1c1712] shadow-[0_4px_18px_-7px_rgba(217,138,104,0.186)]"><FillLabel>{s.startWhatsapp}</FillLabel></a>
-        <a href="#packages" style={{ "--button-fill": "#d98a68" }} className="fill-button inline-flex items-center justify-center rounded-full border px-7 py-3.5 font-semibold"><FillLabel>{s.seePackages}</FillLabel></a>
+      <div data-reveal="up" className="relative mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        <a href={waLink} target="_blank" rel="noreferrer" style={{ "--button-fill": "#f1e8db" }} className="fill-button inline-flex w-full items-center justify-center whitespace-nowrap rounded-full bg-[#d98a68] px-7 py-3.5 sm:w-auto font-semibold text-[#1c1712] shadow-[0_4px_18px_-7px_rgba(217,138,104,0.186)]"><FillLabel>{s.startWhatsapp}</FillLabel></a>
+        <a href="#packages" style={{ "--button-fill": "#d98a68" }} className="fill-button inline-flex w-full items-center justify-center whitespace-nowrap rounded-full border px-7 py-3.5 sm:w-auto font-semibold"><FillLabel>{s.seePackages}</FillLabel></a>
       </div>
 
-      <section id="packages" className="mt-[var(--space-section)] scroll-mt-6">
+      <section id="packages" className="mt-[var(--space-section)] scroll-mt-[68px]">
         <h2 data-reveal="left" className="h2">{s.packagesTitle}</h2>
         <p data-reveal="fade" className="body-copy mt-2">{s.packagesNote}</p>
         <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">

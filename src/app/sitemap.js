@@ -1,5 +1,5 @@
 const base = "https://portfolio-tau-coral-97.vercel.app";
-const paths = ["", "/services", "/cv", "/work/primestep", "/work/recipelab", "/work/bookify"];
+const paths = ["", "/services", "/cv", "/work/primestep", "/work/recipelab", "/work/bookify", "/privacy", "/terms"];
 
 export default function sitemap() {
   return paths.flatMap((path) => {

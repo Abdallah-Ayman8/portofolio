@@ -45,7 +45,7 @@ const dict = {
       title: "Let's talk", email: "Email", whatsapp: "WhatsApp", github: "GitHub", linkedin: "LinkedIn",
       note: "// No form here. Each row opens your own mail or chat app, and I answer within a day.",
     },
-    footer: { left: "Abdallah Ayman · Front-end developer", right: "Built with Next.js and Tailwind CSS" },
+    footer: { left: "Abdallah Ayman · Front-end developer", right: "Built with Next.js and Tailwind CSS", privacy: "Privacy", terms: "Terms" },
     caseStudy: { back: "Selected work", liveDemo: "Live demo", source: "Source", sourcePrivate: "Source private", repoPrivate: "The repository is private", allWork: "All work" },
     notFound: {
       title: "This page isn't here",
@@ -177,7 +177,7 @@ const dict = {
       title: "لنتحدث", email: "البريد الإلكتروني", whatsapp: "واتساب", github: "GitHub", linkedin: "LinkedIn",
       note: "// لا يوجد نموذج هنا. كل صف يفتح تطبيق البريد أو المحادثة لديك، وأرد خلال يوم.",
     },
-    footer: { left: "عبدالله أيمن · مطوّر واجهات أمامية", right: "مبني بـ Next.js وTailwind CSS" },
+    footer: { left: "عبدالله أيمن · مطوّر واجهات أمامية", right: "مبني بـ Next.js وTailwind CSS", privacy: "الخصوصية", terms: "الشروط" },
     caseStudy: { back: "أعمال مختارة", liveDemo: "عرض مباشر", source: "الكود", sourcePrivate: "الكود خاص", repoPrivate: "المستودع خاص", allWork: "كل الأعمال" },
     notFound: {
       title: "هذه الصفحة غير موجودة",
@@ -341,6 +341,14 @@ const routeMeta = {
   "/cv": {
     en: ["CV | Abdallah Ayman", "The CV of Abdallah Ayman, front-end developer in Qalyub, Egypt: profile, education, skills, experience and projects, with a PDF to download."],
     ar: ["السيرة الذاتية | عبدالله أيمن", "السيرة الذاتية لعبدالله أيمن، مطوّر واجهات أمامية في قليوب، مصر."],
+  },
+  "/privacy": {
+    en: ["Privacy | Abdallah Ayman", "How this portfolio handles analytics, language storage and contact messages."],
+    ar: ["الخصوصية | عبدالله أيمن", "كيف يتعامل هذا الموقع مع التحليلات وحفظ اللغة ورسائل التواصل."],
+  },
+  "/terms": {
+    en: ["Terms | Abdallah Ayman", "Simple terms for using this portfolio and ordering a website."],
+    ar: ["الشروط | عبدالله أيمن", "شروط بسيطة لاستخدام هذا الموقع وطلب موقع إلكتروني."],
   },
   "/work/primestep": {
     en: ["PRIME STEP | Abdallah Ayman", "PRIME STEP is a bilingual footwear store built for the Egyptian market."],

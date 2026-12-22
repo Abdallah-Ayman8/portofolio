@@ -30,11 +30,11 @@ export default function NotFoundContent() {
             <p data-reveal="up" className="mt-6 max-w-[46ch] text-[16px] leading-[1.6] text-[#b5a898] sm:text-[18px]">
               {t.notFound.text}
             </p>
-            <div data-reveal="up" className="mt-6 flex flex-wrap items-center gap-6">
-              <Link className={action} href={`${prefix}/#work`}>
+            <div className="mt-6 flex flex-wrap items-center gap-6">
+              <Link className={action} aria-label={t.notFound.seeWork} href={`${prefix}/#work`}>
                 {t.notFound.seeWork} ↗
               </Link>
-              <Link className={action} href={`${prefix}/#contact`}>
+              <Link className={action} aria-label={t.notFound.contact} href={`${prefix}/#contact`}>
                 {t.notFound.contact} ↗
               </Link>
             </div>
